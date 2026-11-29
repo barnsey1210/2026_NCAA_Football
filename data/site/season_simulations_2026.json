@@ -1,6 +1,6 @@
 {
   "schema_version": "season-simulations-2026-v2-dynamic",
-  "built_at": "2026-11-23T13:06:06.960282+00:00",
+  "built_at": "2026-11-28T13:19:27.528271+00:00",
   "season": 2026,
   "trials": 20000,
   "seed": 20260511,
@@ -17,10 +17,10 @@
   "results_source": "data/canonical/game_results_2026.json",
   "ratings_source": "data/ratings/ratings_master_latest.csv",
   "projection_source": "data/projections/game_projection_blend_2026.csv",
-  "simulation_input_rating_date": "2026-11-23",
+  "simulation_input_rating_date": "2026-11-28",
   "current_ratings_applied": 138,
-  "remaining_projections_applied": 70,
-  "completed_finals_frozen": 822,
+  "remaining_projections_applied": 54,
+  "completed_finals_frozen": 838,
   "conference_game_overrides_applied": 0,
   "projection_model_metadata": {
     "family": "Game Projection Consensus",
@@ -64,27 +64,27 @@
       "Sagarin Predictor Prediction"
     ],
     "total_fallback": "equal weight across available eligible production sources",
-    "updated_at": "2026-11-23T13:03:39.204759+00:00"
+    "updated_at": "2026-11-28T13:08:07.688598+00:00"
   },
   "simulation_model": "Dynamic Conference/Season Simulator v1: completed games are frozen; future games run chronologically from canonical projected margins with Normal game variance, weekly all-team latent shocks, antisymmetric surprise updates, and evolved-strength conference championship games.",
   "teams": [
     {
       "team": "Ohio State",
       "conference": "B1G",
-      "avg_total_wins": 7.8733,
-      "avg_conference_wins": 5.8733,
+      "avg_total_wins": 7.8764,
+      "avg_conference_wins": 5.8764,
       "bowl_eligibility_pct": 1.0,
-      "make_title_game_pct": 0.0026,
-      "conference_title_pct": 0.0017,
-      "lose_title_game_pct": 0.0009,
+      "make_title_game_pct": 0.0,
+      "conference_title_pct": 0.0,
+      "lose_title_game_pct": 0.0,
       "win_distribution": [
         {
           "wins": 7,
-          "probability": 0.1267
+          "probability": 0.1236
         },
         {
           "wins": 8,
-          "probability": 0.8733
+          "probability": 0.8763
         }
       ]
     },
@@ -92,15 +92,15 @@
       "team": "Oregon",
       "conference": "B1G",
       "avg_total_wins": 8.8227,
-      "avg_conference_wins": 6.8227,
+      "avg_conference_wins": 6.8228,
       "bowl_eligibility_pct": 1.0,
-      "make_title_game_pct": 0.5915,
-      "conference_title_pct": 0.3916,
-      "lose_title_game_pct": 0.1999,
+      "make_title_game_pct": 0.5884,
+      "conference_title_pct": 0.3965,
+      "lose_title_game_pct": 0.1919,
       "win_distribution": [
         {
           "wins": 8,
-          "probability": 0.1773
+          "probability": 0.1772
         },
         {
           "wins": 9,
@@ -111,7 +111,7 @@
     {
       "team": "Notre Dame",
       "conference": "Independent",
-      "avg_total_wins": 10.9414,
+      "avg_total_wins": 10.9416,
       "avg_conference_wins": 0.0,
       "bowl_eligibility_pct": 1.0,
       "make_title_game_pct": 0.0,
@@ -120,119 +120,111 @@
       "win_distribution": [
         {
           "wins": 10,
-          "probability": 0.0585
+          "probability": 0.0583
         },
         {
           "wins": 11,
-          "probability": 0.9415
+          "probability": 0.9416
         }
       ]
     },
     {
       "team": "Georgia",
       "conference": "SEC",
-      "avg_total_wins": 10.9882,
+      "avg_total_wins": 10.989,
       "avg_conference_wins": 8.0,
       "bowl_eligibility_pct": 1.0,
       "make_title_game_pct": 1.0,
-      "conference_title_pct": 0.6308,
-      "lose_title_game_pct": 0.3692,
+      "conference_title_pct": 0.6359,
+      "lose_title_game_pct": 0.3641,
       "win_distribution": [
         {
           "wins": 10,
-          "probability": 0.0118
+          "probability": 0.011
         },
         {
           "wins": 11,
-          "probability": 0.9882
+          "probability": 0.989
         }
       ]
     },
     {
       "team": "Indiana",
       "conference": "B1G",
-      "avg_total_wins": 9.9417,
-      "avg_conference_wins": 6.9417,
+      "avg_total_wins": 9.9443,
+      "avg_conference_wins": 6.9443,
       "bowl_eligibility_pct": 1.0,
-      "make_title_game_pct": 0.3503,
-      "conference_title_pct": 0.2192,
-      "lose_title_game_pct": 0.131,
+      "make_title_game_pct": 0.3408,
+      "conference_title_pct": 0.2135,
+      "lose_title_game_pct": 0.1273,
       "win_distribution": [
         {
           "wins": 9,
-          "probability": 0.0583
+          "probability": 0.0558
         },
         {
           "wins": 10,
-          "probability": 0.9417
+          "probability": 0.9443
         }
       ]
     },
     {
       "team": "Texas",
       "conference": "SEC",
-      "avg_total_wins": 9.7876,
-      "avg_conference_wins": 6.7877,
+      "avg_total_wins": 10.0,
+      "avg_conference_wins": 7.0,
       "bowl_eligibility_pct": 1.0,
-      "make_title_game_pct": 0.7017,
-      "conference_title_pct": 0.2713,
-      "lose_title_game_pct": 0.4304,
+      "make_title_game_pct": 0.8651,
+      "conference_title_pct": 0.3169,
+      "lose_title_game_pct": 0.5482,
       "win_distribution": [
         {
-          "wins": 9,
-          "probability": 0.2124
-        },
-        {
           "wins": 10,
-          "probability": 0.7876
+          "probability": 1.0
         }
       ]
     },
     {
       "team": "Texas Tech",
       "conference": "B12",
-      "avg_total_wins": 10.7921,
-      "avg_conference_wins": 7.7921,
+      "avg_total_wins": 11.0,
+      "avg_conference_wins": 8.0,
       "bowl_eligibility_pct": 1.0,
-      "make_title_game_pct": 0.8973,
-      "conference_title_pct": 0.4037,
-      "lose_title_game_pct": 0.4937,
+      "make_title_game_pct": 1.0,
+      "conference_title_pct": 0.4356,
+      "lose_title_game_pct": 0.5644,
       "win_distribution": [
         {
-          "wins": 10,
-          "probability": 0.2079
-        },
-        {
           "wins": 11,
-          "probability": 0.7921
+          "probability": 1.0
         }
       ]
     },
     {
       "team": "Miami-FL",
       "conference": "ACC",
-      "avg_total_wins": 10.9725,
-      "avg_conference_wins": 8.9725,
+      "avg_total_wins": 10.9742,
+      "avg_conference_wins": 8.9742,
       "bowl_eligibility_pct": 1.0,
       "make_title_game_pct": 1.0,
-      "conference_title_pct": 0.5563,
-      "lose_title_game_pct": 0.4437,
+      "conference_title_pct": 0.5595,
+      "lose_title_game_pct": 0.4405,
       "win_distribution": [
         {
           "wins": 10,
-          "probability": 0.0275
+          "probability": 0.0257
         },
         {
           "wins": 11,
-          "probability": 0.9725
+          "probability": 0.9742
         }
       ]
     },
     {
       "team": "Texas A&M",
       "conference": "SEC",
-      "avg_total_wins": 4.2123,
-      "avg_conference_wins": 1.2124,
+      "avg_total_wins": 4.0,
+      "avg_conference_wins": 1.0,
       "bowl_eligibility_pct": 0.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -240,19 +232,15 @@
       "win_distribution": [
         {
           "wins": 4,
-          "probability": 0.7876
-        },
-        {
-          "wins": 5,
-          "probability": 0.2124
+          "probability": 1.0
         }
       ]
     },
     {
       "team": "LSU",
       "conference": "SEC",
-      "avg_total_wins": 6.8551,
-      "avg_conference_wins": 3.8551,
+      "avg_total_wins": 6.8525,
+      "avg_conference_wins": 3.8525,
       "bowl_eligibility_pct": 1.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -260,39 +248,39 @@
       "win_distribution": [
         {
           "wins": 6,
-          "probability": 0.1449
+          "probability": 0.1475
         },
         {
           "wins": 7,
-          "probability": 0.8551
+          "probability": 0.8525
         }
       ]
     },
     {
       "team": "Alabama",
       "conference": "SEC",
-      "avg_total_wins": 9.8597,
-      "avg_conference_wins": 6.8597,
+      "avg_total_wins": 9.8584,
+      "avg_conference_wins": 6.8585,
       "bowl_eligibility_pct": 1.0,
-      "make_title_game_pct": 0.0495,
-      "conference_title_pct": 0.0209,
-      "lose_title_game_pct": 0.0286,
+      "make_title_game_pct": 0.0411,
+      "conference_title_pct": 0.0153,
+      "lose_title_game_pct": 0.0258,
       "win_distribution": [
         {
           "wins": 9,
-          "probability": 0.1403
+          "probability": 0.1416
         },
         {
           "wins": 10,
-          "probability": 0.8597
+          "probability": 0.8585
         }
       ]
     },
     {
       "team": "Oklahoma",
       "conference": "SEC",
-      "avg_total_wins": 7.4421,
-      "avg_conference_wins": 5.4421,
+      "avg_total_wins": 7.4408,
+      "avg_conference_wins": 5.4408,
       "bowl_eligibility_pct": 1.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -300,19 +288,19 @@
       "win_distribution": [
         {
           "wins": 7,
-          "probability": 0.5579
+          "probability": 0.5592
         },
         {
           "wins": 8,
-          "probability": 0.442
+          "probability": 0.4408
         }
       ]
     },
     {
       "team": "USC",
       "conference": "B1G",
-      "avg_total_wins": 8.3969,
-      "avg_conference_wins": 5.3968,
+      "avg_total_wins": 8.4001,
+      "avg_conference_wins": 5.4001,
       "bowl_eligibility_pct": 1.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -320,19 +308,19 @@
       "win_distribution": [
         {
           "wins": 8,
-          "probability": 0.6031
+          "probability": 0.5999
         },
         {
           "wins": 9,
-          "probability": 0.3968
+          "probability": 0.4001
         }
       ]
     },
     {
       "team": "Michigan",
       "conference": "B1G",
-      "avg_total_wins": 6.1267,
-      "avg_conference_wins": 3.1267,
+      "avg_total_wins": 6.1236,
+      "avg_conference_wins": 3.1237,
       "bowl_eligibility_pct": 1.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -340,98 +328,38 @@
       "win_distribution": [
         {
           "wins": 6,
-          "probability": 0.8733
+          "probability": 0.8763
         },
         {
           "wins": 7,
-          "probability": 0.1267
+          "probability": 0.1236
         }
       ]
     },
     {
       "team": "Tennessee",
       "conference": "SEC",
-      "avg_total_wins": 9.8816,
-      "avg_conference_wins": 6.8816,
+      "avg_total_wins": 9.8894,
+      "avg_conference_wins": 6.8894,
       "bowl_eligibility_pct": 1.0,
-      "make_title_game_pct": 0.2487,
-      "conference_title_pct": 0.077,
-      "lose_title_game_pct": 0.1717,
+      "make_title_game_pct": 0.0938,
+      "conference_title_pct": 0.0319,
+      "lose_title_game_pct": 0.0618,
       "win_distribution": [
         {
           "wins": 9,
-          "probability": 0.1184
+          "probability": 0.1106
         },
         {
           "wins": 10,
-          "probability": 0.8816
+          "probability": 0.8894
         }
       ]
     },
     {
       "team": "Ole Miss",
       "conference": "SEC",
-      "avg_total_wins": 7.8651,
-      "avg_conference_wins": 4.8651,
-      "bowl_eligibility_pct": 1.0,
-      "make_title_game_pct": 0.0,
-      "conference_title_pct": 0.0,
-      "lose_title_game_pct": 0.0,
-      "win_distribution": [
-        {
-          "wins": 7,
-          "probability": 0.1348
-        },
-        {
-          "wins": 8,
-          "probability": 0.8651
-        }
-      ]
-    },
-    {
-      "team": "Penn State",
-      "conference": "B1G",
-      "avg_total_wins": 6.7374,
-      "avg_conference_wins": 3.7374,
-      "bowl_eligibility_pct": 1.0,
-      "make_title_game_pct": 0.0,
-      "conference_title_pct": 0.0,
-      "lose_title_game_pct": 0.0,
-      "win_distribution": [
-        {
-          "wins": 6,
-          "probability": 0.2626
-        },
-        {
-          "wins": 7,
-          "probability": 0.7375
-        }
-      ]
-    },
-    {
-      "team": "BYU",
-      "conference": "B12",
-      "avg_total_wins": 9.8618,
-      "avg_conference_wins": 6.8618,
-      "bowl_eligibility_pct": 1.0,
-      "make_title_game_pct": 0.1027,
-      "conference_title_pct": 0.0432,
-      "lose_title_game_pct": 0.0594,
-      "win_distribution": [
-        {
-          "wins": 9,
-          "probability": 0.1382
-        },
-        {
-          "wins": 10,
-          "probability": 0.8618
-        }
-      ]
-    },
-    {
-      "team": "Florida",
-      "conference": "SEC",
-      "avg_total_wins": 7.6185,
+      "avg_total_wins": 8.0,
       "avg_conference_wins": 5.0,
       "bowl_eligibility_pct": 1.0,
       "make_title_game_pct": 0.0,
@@ -439,20 +367,72 @@
       "lose_title_game_pct": 0.0,
       "win_distribution": [
         {
-          "wins": 7,
-          "probability": 0.3816
+          "wins": 8,
+          "probability": 1.0
+        }
+      ]
+    },
+    {
+      "team": "Penn State",
+      "conference": "B1G",
+      "avg_total_wins": 6.7334,
+      "avg_conference_wins": 3.7334,
+      "bowl_eligibility_pct": 1.0,
+      "make_title_game_pct": 0.0,
+      "conference_title_pct": 0.0,
+      "lose_title_game_pct": 0.0,
+      "win_distribution": [
+        {
+          "wins": 6,
+          "probability": 0.2666
         },
         {
+          "wins": 7,
+          "probability": 0.7334
+        }
+      ]
+    },
+    {
+      "team": "BYU",
+      "conference": "B12",
+      "avg_total_wins": 9.8659,
+      "avg_conference_wins": 6.8659,
+      "bowl_eligibility_pct": 1.0,
+      "make_title_game_pct": 0.0,
+      "conference_title_pct": 0.0,
+      "lose_title_game_pct": 0.0,
+      "win_distribution": [
+        {
+          "wins": 9,
+          "probability": 0.1341
+        },
+        {
+          "wins": 10,
+          "probability": 0.8659
+        }
+      ]
+    },
+    {
+      "team": "Florida",
+      "conference": "SEC",
+      "avg_total_wins": 8.0,
+      "avg_conference_wins": 5.0,
+      "bowl_eligibility_pct": 1.0,
+      "make_title_game_pct": 0.0,
+      "conference_title_pct": 0.0,
+      "lose_title_game_pct": 0.0,
+      "win_distribution": [
+        {
           "wins": 8,
-          "probability": 0.6185
+          "probability": 1.0
         }
       ]
     },
     {
       "team": "Missouri",
       "conference": "SEC",
-      "avg_total_wins": 7.5579,
-      "avg_conference_wins": 4.5579,
+      "avg_total_wins": 7.5592,
+      "avg_conference_wins": 4.5592,
       "bowl_eligibility_pct": 1.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -460,19 +440,19 @@
       "win_distribution": [
         {
           "wins": 7,
-          "probability": 0.442
+          "probability": 0.4408
         },
         {
           "wins": 8,
-          "probability": 0.5579
+          "probability": 0.5592
         }
       ]
     },
     {
       "team": "Washington",
       "conference": "B1G",
-      "avg_total_wins": 7.1773,
-      "avg_conference_wins": 4.1773,
+      "avg_total_wins": 7.1772,
+      "avg_conference_wins": 4.1772,
       "bowl_eligibility_pct": 1.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -484,34 +464,30 @@
         },
         {
           "wins": 8,
-          "probability": 0.1773
+          "probability": 0.1772
         }
       ]
     },
     {
       "team": "Iowa",
       "conference": "B1G",
-      "avg_total_wins": 9.6055,
-      "avg_conference_wins": 6.6055,
+      "avg_total_wins": 10.0,
+      "avg_conference_wins": 7.0,
       "bowl_eligibility_pct": 1.0,
-      "make_title_game_pct": 0.0888,
-      "conference_title_pct": 0.0479,
-      "lose_title_game_pct": 0.0409,
+      "make_title_game_pct": 0.1252,
+      "conference_title_pct": 0.0647,
+      "lose_title_game_pct": 0.0605,
       "win_distribution": [
         {
-          "wins": 9,
-          "probability": 0.3945
-        },
-        {
           "wins": 10,
-          "probability": 0.6055
+          "probability": 1.0
         }
       ]
     },
     {
       "team": "Clemson",
       "conference": "ACC",
-      "avg_total_wins": 7.4229,
+      "avg_total_wins": 7.4261,
       "avg_conference_wins": 5.0,
       "bowl_eligibility_pct": 1.0,
       "make_title_game_pct": 0.0,
@@ -520,18 +496,18 @@
       "win_distribution": [
         {
           "wins": 7,
-          "probability": 0.5772
+          "probability": 0.5739
         },
         {
           "wins": 8,
-          "probability": 0.4229
+          "probability": 0.426
         }
       ]
     },
     {
       "team": "South Carolina",
       "conference": "SEC",
-      "avg_total_wins": 6.5771,
+      "avg_total_wins": 6.5739,
       "avg_conference_wins": 4.0,
       "bowl_eligibility_pct": 1.0,
       "make_title_game_pct": 0.0,
@@ -540,39 +516,35 @@
       "win_distribution": [
         {
           "wins": 6,
-          "probability": 0.4229
+          "probability": 0.426
         },
         {
           "wins": 7,
-          "probability": 0.5772
+          "probability": 0.5739
         }
       ]
     },
     {
       "team": "Utah",
       "conference": "B12",
-      "avg_total_wins": 11.9308,
-      "avg_conference_wins": 8.9308,
+      "avg_total_wins": 12.0,
+      "avg_conference_wins": 9.0,
       "bowl_eligibility_pct": 1.0,
       "make_title_game_pct": 1.0,
-      "conference_title_pct": 0.5531,
-      "lose_title_game_pct": 0.4469,
+      "conference_title_pct": 0.5644,
+      "lose_title_game_pct": 0.4356,
       "win_distribution": [
         {
-          "wins": 11,
-          "probability": 0.0692
-        },
-        {
           "wins": 12,
-          "probability": 0.9308
+          "probability": 1.0
         }
       ]
     },
     {
       "team": "Auburn",
       "conference": "SEC",
-      "avg_total_wins": 7.1403,
-      "avg_conference_wins": 4.1403,
+      "avg_total_wins": 7.1415,
+      "avg_conference_wins": 4.1415,
       "bowl_eligibility_pct": 1.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -580,18 +552,18 @@
       "win_distribution": [
         {
           "wins": 7,
-          "probability": 0.8597
+          "probability": 0.8585
         },
         {
           "wins": 8,
-          "probability": 0.1403
+          "probability": 0.1416
         }
       ]
     },
     {
       "team": "Louisville",
       "conference": "ACC",
-      "avg_total_wins": 8.6282,
+      "avg_total_wins": 8.6273,
       "avg_conference_wins": 7.0,
       "bowl_eligibility_pct": 1.0,
       "make_title_game_pct": 0.0,
@@ -600,19 +572,19 @@
       "win_distribution": [
         {
           "wins": 8,
-          "probability": 0.3718
+          "probability": 0.3726
         },
         {
           "wins": 9,
-          "probability": 0.6282
+          "probability": 0.6273
         }
       ]
     },
     {
       "team": "SMU",
       "conference": "ACC",
-      "avg_total_wins": 7.7591,
-      "avg_conference_wins": 5.7591,
+      "avg_total_wins": 7.7496,
+      "avg_conference_wins": 5.7496,
       "bowl_eligibility_pct": 1.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -620,19 +592,19 @@
       "win_distribution": [
         {
           "wins": 7,
-          "probability": 0.2409
+          "probability": 0.2504
         },
         {
           "wins": 8,
-          "probability": 0.7591
+          "probability": 0.7497
         }
       ]
     },
     {
       "team": "Kansas State",
       "conference": "B12",
-      "avg_total_wins": 4.4485,
-      "avg_conference_wins": 1.4485,
+      "avg_total_wins": 4.436,
+      "avg_conference_wins": 1.4361,
       "bowl_eligibility_pct": 0.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -640,19 +612,19 @@
       "win_distribution": [
         {
           "wins": 4,
-          "probability": 0.5515
+          "probability": 0.5639
         },
         {
           "wins": 5,
-          "probability": 0.4485
+          "probability": 0.436
         }
       ]
     },
     {
       "team": "Arizona",
       "conference": "B12",
-      "avg_total_wins": 8.7721,
-      "avg_conference_wins": 5.7721,
+      "avg_total_wins": 8.7698,
+      "avg_conference_wins": 5.7698,
       "bowl_eligibility_pct": 1.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -660,19 +632,19 @@
       "win_distribution": [
         {
           "wins": 8,
-          "probability": 0.2278
+          "probability": 0.2301
         },
         {
           "wins": 9,
-          "probability": 0.7722
+          "probability": 0.7699
         }
       ]
     },
     {
       "team": "Vanderbilt",
       "conference": "SEC",
-      "avg_total_wins": 4.1184,
-      "avg_conference_wins": 1.1184,
+      "avg_total_wins": 4.1106,
+      "avg_conference_wins": 1.1106,
       "bowl_eligibility_pct": 0.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -680,19 +652,19 @@
       "win_distribution": [
         {
           "wins": 4,
-          "probability": 0.8816
+          "probability": 0.8894
         },
         {
           "wins": 5,
-          "probability": 0.1184
+          "probability": 0.1106
         }
       ]
     },
     {
       "team": "Virginia Tech",
       "conference": "ACC",
-      "avg_total_wins": 6.5003,
-      "avg_conference_wins": 3.5003,
+      "avg_total_wins": 6.5088,
+      "avg_conference_wins": 3.5088,
       "bowl_eligibility_pct": 1.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -700,19 +672,19 @@
       "win_distribution": [
         {
           "wins": 6,
-          "probability": 0.4997
+          "probability": 0.4911
         },
         {
           "wins": 7,
-          "probability": 0.5003
+          "probability": 0.5089
         }
       ]
     },
     {
       "team": "Illinois",
       "conference": "B1G",
-      "avg_total_wins": 6.3494,
-      "avg_conference_wins": 4.3494,
+      "avg_total_wins": 6.3408,
+      "avg_conference_wins": 4.3408,
       "bowl_eligibility_pct": 1.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -720,59 +692,51 @@
       "win_distribution": [
         {
           "wins": 6,
-          "probability": 0.6506
+          "probability": 0.6592
         },
         {
           "wins": 7,
-          "probability": 0.3493
+          "probability": 0.3408
         }
       ]
     },
     {
       "team": "TCU",
       "conference": "B12",
-      "avg_total_wins": 5.2079,
-      "avg_conference_wins": 3.2079,
-      "bowl_eligibility_pct": 0.2079,
+      "avg_total_wins": 5.0,
+      "avg_conference_wins": 3.0,
+      "bowl_eligibility_pct": 0.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
       "lose_title_game_pct": 0.0,
       "win_distribution": [
         {
           "wins": 5,
-          "probability": 0.7921
-        },
-        {
-          "wins": 6,
-          "probability": 0.2079
+          "probability": 1.0
         }
       ]
     },
     {
       "team": "Florida State",
       "conference": "ACC",
-      "avg_total_wins": 5.3815,
+      "avg_total_wins": 5.0,
       "avg_conference_wins": 3.0,
-      "bowl_eligibility_pct": 0.3816,
+      "bowl_eligibility_pct": 0.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
       "lose_title_game_pct": 0.0,
       "win_distribution": [
         {
           "wins": 5,
-          "probability": 0.6185
-        },
-        {
-          "wins": 6,
-          "probability": 0.3816
+          "probability": 1.0
         }
       ]
     },
     {
       "team": "Houston",
       "conference": "B12",
-      "avg_total_wins": 8.5949,
-      "avg_conference_wins": 5.5949,
+      "avg_total_wins": 8.5966,
+      "avg_conference_wins": 5.5966,
       "bowl_eligibility_pct": 1.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -780,19 +744,19 @@
       "win_distribution": [
         {
           "wins": 8,
-          "probability": 0.4051
+          "probability": 0.4034
         },
         {
           "wins": 9,
-          "probability": 0.5949
+          "probability": 0.5966
         }
       ]
     },
     {
       "team": "Nebraska",
       "conference": "B1G",
-      "avg_total_wins": 7.3945,
-      "avg_conference_wins": 4.3945,
+      "avg_total_wins": 7.0,
+      "avg_conference_wins": 4.0,
       "bowl_eligibility_pct": 1.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -800,19 +764,15 @@
       "win_distribution": [
         {
           "wins": 7,
-          "probability": 0.6055
-        },
-        {
-          "wins": 8,
-          "probability": 0.3945
+          "probability": 1.0
         }
       ]
     },
     {
       "team": "Oklahoma State",
       "conference": "B12",
-      "avg_total_wins": 7.7134,
-      "avg_conference_wins": 5.7134,
+      "avg_total_wins": 7.7111,
+      "avg_conference_wins": 5.7111,
       "bowl_eligibility_pct": 1.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -820,39 +780,39 @@
       "win_distribution": [
         {
           "wins": 7,
-          "probability": 0.2867
+          "probability": 0.2889
         },
         {
           "wins": 8,
-          "probability": 0.7134
+          "probability": 0.7111
         }
       ]
     },
     {
       "team": "Boise State",
       "conference": "PAC12",
-      "avg_total_wins": 9.8116,
-      "avg_conference_wins": 6.8116,
+      "avg_total_wins": 9.8097,
+      "avg_conference_wins": 6.8098,
       "bowl_eligibility_pct": 1.0,
       "make_title_game_pct": 1.0,
-      "conference_title_pct": 0.7021,
-      "lose_title_game_pct": 0.2979,
+      "conference_title_pct": 0.6988,
+      "lose_title_game_pct": 0.3012,
       "win_distribution": [
         {
           "wins": 9,
-          "probability": 0.1884
+          "probability": 0.1903
         },
         {
           "wins": 10,
-          "probability": 0.8116
+          "probability": 0.8097
         }
       ]
     },
     {
       "team": "Virginia",
       "conference": "ACC",
-      "avg_total_wins": 6.4997,
-      "avg_conference_wins": 4.4997,
+      "avg_total_wins": 6.4912,
+      "avg_conference_wins": 4.4912,
       "bowl_eligibility_pct": 1.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -860,19 +820,19 @@
       "win_distribution": [
         {
           "wins": 6,
-          "probability": 0.5003
+          "probability": 0.5089
         },
         {
           "wins": 7,
-          "probability": 0.4997
+          "probability": 0.4911
         }
       ]
     },
     {
       "team": "Pittsburgh",
       "conference": "ACC",
-      "avg_total_wins": 6.8078,
-      "avg_conference_wins": 3.8078,
+      "avg_total_wins": 6.8057,
+      "avg_conference_wins": 3.8058,
       "bowl_eligibility_pct": 1.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -880,19 +840,19 @@
       "win_distribution": [
         {
           "wins": 6,
-          "probability": 0.1922
+          "probability": 0.1943
         },
         {
           "wins": 7,
-          "probability": 0.8078
+          "probability": 0.8057
         }
       ]
     },
     {
       "team": "Arizona State",
       "conference": "B12",
-      "avg_total_wins": 6.2279,
-      "avg_conference_wins": 4.2279,
+      "avg_total_wins": 6.2302,
+      "avg_conference_wins": 4.2302,
       "bowl_eligibility_pct": 1.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -900,18 +860,18 @@
       "win_distribution": [
         {
           "wins": 6,
-          "probability": 0.7722
+          "probability": 0.7699
         },
         {
           "wins": 7,
-          "probability": 0.2278
+          "probability": 0.2301
         }
       ]
     },
     {
       "team": "Georgia Tech",
       "conference": "ACC",
-      "avg_total_wins": 3.0118,
+      "avg_total_wins": 3.011,
       "avg_conference_wins": 2.0,
       "bowl_eligibility_pct": 0.0,
       "make_title_game_pct": 0.0,
@@ -920,19 +880,19 @@
       "win_distribution": [
         {
           "wins": 3,
-          "probability": 0.9882
+          "probability": 0.989
         },
         {
           "wins": 4,
-          "probability": 0.0118
+          "probability": 0.011
         }
       ]
     },
     {
       "team": "Duke",
       "conference": "ACC",
-      "avg_total_wins": 7.2275,
-      "avg_conference_wins": 4.2275,
+      "avg_total_wins": 7.2255,
+      "avg_conference_wins": 4.2255,
       "bowl_eligibility_pct": 1.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -940,19 +900,19 @@
       "win_distribution": [
         {
           "wins": 7,
-          "probability": 0.7724
+          "probability": 0.7745
         },
         {
           "wins": 8,
-          "probability": 0.2276
+          "probability": 0.2255
         }
       ]
     },
     {
       "team": "Minnesota",
       "conference": "B1G",
-      "avg_total_wins": 6.2089,
-      "avg_conference_wins": 4.2089,
+      "avg_total_wins": 6.0,
+      "avg_conference_wins": 4.0,
       "bowl_eligibility_pct": 1.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -960,39 +920,35 @@
       "win_distribution": [
         {
           "wins": 6,
-          "probability": 0.7911
-        },
-        {
-          "wins": 7,
-          "probability": 0.2089
+          "probability": 1.0
         }
       ]
     },
     {
       "team": "UCLA",
       "conference": "B1G",
-      "avg_total_wins": 10.6031,
-      "avg_conference_wins": 7.6032,
+      "avg_total_wins": 10.5999,
+      "avg_conference_wins": 7.5999,
       "bowl_eligibility_pct": 1.0,
-      "make_title_game_pct": 0.9669,
-      "conference_title_pct": 0.3397,
-      "lose_title_game_pct": 0.6273,
+      "make_title_game_pct": 0.9457,
+      "conference_title_pct": 0.3252,
+      "lose_title_game_pct": 0.6204,
       "win_distribution": [
         {
           "wins": 10,
-          "probability": 0.3968
+          "probability": 0.4001
         },
         {
           "wins": 11,
-          "probability": 0.6031
+          "probability": 0.5999
         }
       ]
     },
     {
       "team": "Arkansas",
       "conference": "SEC",
-      "avg_total_wins": 4.1449,
-      "avg_conference_wins": 2.1449,
+      "avg_total_wins": 4.1475,
+      "avg_conference_wins": 2.1475,
       "bowl_eligibility_pct": 0.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -1000,39 +956,39 @@
       "win_distribution": [
         {
           "wins": 4,
-          "probability": 0.8551
+          "probability": 0.8525
         },
         {
           "wins": 5,
-          "probability": 0.1449
+          "probability": 0.1475
         }
       ]
     },
     {
       "team": "NC State",
       "conference": "ACC",
-      "avg_total_wins": 5.3376,
-      "avg_conference_wins": 3.3376,
-      "bowl_eligibility_pct": 0.3376,
+      "avg_total_wins": 5.3394,
+      "avg_conference_wins": 3.3394,
+      "bowl_eligibility_pct": 0.3394,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
       "lose_title_game_pct": 0.0,
       "win_distribution": [
         {
           "wins": 5,
-          "probability": 0.6624
+          "probability": 0.6606
         },
         {
           "wins": 6,
-          "probability": 0.3376
+          "probability": 0.3394
         }
       ]
     },
     {
       "team": "Northwestern",
       "conference": "B1G",
-      "avg_total_wins": 6.6506,
-      "avg_conference_wins": 3.6507,
+      "avg_total_wins": 6.6592,
+      "avg_conference_wins": 3.6592,
       "bowl_eligibility_pct": 1.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -1040,19 +996,19 @@
       "win_distribution": [
         {
           "wins": 6,
-          "probability": 0.3493
+          "probability": 0.3408
         },
         {
           "wins": 7,
-          "probability": 0.6506
+          "probability": 0.6592
         }
       ]
     },
     {
       "team": "Baylor",
       "conference": "B12",
-      "avg_total_wins": 6.4051,
-      "avg_conference_wins": 4.4051,
+      "avg_total_wins": 6.4034,
+      "avg_conference_wins": 4.4034,
       "bowl_eligibility_pct": 1.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -1060,19 +1016,19 @@
       "win_distribution": [
         {
           "wins": 6,
-          "probability": 0.5949
+          "probability": 0.5966
         },
         {
           "wins": 7,
-          "probability": 0.4051
+          "probability": 0.4034
         }
       ]
     },
     {
       "team": "Cincinnati",
       "conference": "B12",
-      "avg_total_wins": 6.1382,
-      "avg_conference_wins": 3.1382,
+      "avg_total_wins": 6.1341,
+      "avg_conference_wins": 3.1341,
       "bowl_eligibility_pct": 1.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -1080,38 +1036,34 @@
       "win_distribution": [
         {
           "wins": 6,
-          "probability": 0.8618
+          "probability": 0.8659
         },
         {
           "wins": 7,
-          "probability": 0.1382
+          "probability": 0.1341
         }
       ]
     },
     {
       "team": "Mississippi State",
       "conference": "SEC",
-      "avg_total_wins": 5.1349,
-      "avg_conference_wins": 2.1349,
-      "bowl_eligibility_pct": 0.1348,
+      "avg_total_wins": 5.0,
+      "avg_conference_wins": 2.0,
+      "bowl_eligibility_pct": 0.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
       "lose_title_game_pct": 0.0,
       "win_distribution": [
         {
           "wins": 5,
-          "probability": 0.8651
-        },
-        {
-          "wins": 6,
-          "probability": 0.1348
+          "probability": 1.0
         }
       ]
     },
     {
       "team": "Kentucky",
       "conference": "SEC",
-      "avg_total_wins": 7.3718,
+      "avg_total_wins": 7.3727,
       "avg_conference_wins": 5.0,
       "bowl_eligibility_pct": 1.0,
       "make_title_game_pct": 0.0,
@@ -1120,19 +1072,19 @@
       "win_distribution": [
         {
           "wins": 7,
-          "probability": 0.6282
+          "probability": 0.6273
         },
         {
           "wins": 8,
-          "probability": 0.3718
+          "probability": 0.3726
         }
       ]
     },
     {
       "team": "Maryland",
       "conference": "B1G",
-      "avg_total_wins": 4.2626,
-      "avg_conference_wins": 2.2626,
+      "avg_total_wins": 4.2666,
+      "avg_conference_wins": 2.2666,
       "bowl_eligibility_pct": 0.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -1140,39 +1092,39 @@
       "win_distribution": [
         {
           "wins": 4,
-          "probability": 0.7375
+          "probability": 0.7334
         },
         {
           "wins": 5,
-          "probability": 0.2626
+          "probability": 0.2666
         }
       ]
     },
     {
       "team": "North Carolina",
       "conference": "ACC",
-      "avg_total_wins": 5.6624,
-      "avg_conference_wins": 2.6624,
-      "bowl_eligibility_pct": 0.6624,
+      "avg_total_wins": 5.6606,
+      "avg_conference_wins": 2.6606,
+      "bowl_eligibility_pct": 0.6606,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
       "lose_title_game_pct": 0.0,
       "win_distribution": [
         {
           "wins": 5,
-          "probability": 0.3376
+          "probability": 0.3394
         },
         {
           "wins": 6,
-          "probability": 0.6624
+          "probability": 0.6606
         }
       ]
     },
     {
       "team": "California",
       "conference": "ACC",
-      "avg_total_wins": 3.1922,
-      "avg_conference_wins": 2.1922,
+      "avg_total_wins": 3.1942,
+      "avg_conference_wins": 2.1942,
       "bowl_eligibility_pct": 0.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -1180,19 +1132,19 @@
       "win_distribution": [
         {
           "wins": 3,
-          "probability": 0.8078
+          "probability": 0.8057
         },
         {
           "wins": 4,
-          "probability": 0.1922
+          "probability": 0.1943
         }
       ]
     },
     {
       "team": "Kansas",
       "conference": "B12",
-      "avg_total_wins": 4.2866,
-      "avg_conference_wins": 2.2866,
+      "avg_total_wins": 4.2889,
+      "avg_conference_wins": 2.2889,
       "bowl_eligibility_pct": 0.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -1200,59 +1152,59 @@
       "win_distribution": [
         {
           "wins": 4,
-          "probability": 0.7134
+          "probability": 0.7111
         },
         {
           "wins": 5,
-          "probability": 0.2867
+          "probability": 0.2889
         }
       ]
     },
     {
       "team": "Wake Forest",
       "conference": "ACC",
-      "avg_total_wins": 10.7724,
-      "avg_conference_wins": 7.7725,
+      "avg_total_wins": 10.7745,
+      "avg_conference_wins": 7.7745,
       "bowl_eligibility_pct": 1.0,
       "make_title_game_pct": 1.0,
-      "conference_title_pct": 0.4437,
-      "lose_title_game_pct": 0.5563,
+      "conference_title_pct": 0.4405,
+      "lose_title_game_pct": 0.5595,
       "win_distribution": [
         {
           "wins": 10,
-          "probability": 0.2276
+          "probability": 0.2255
         },
         {
           "wins": 11,
-          "probability": 0.7724
+          "probability": 0.7745
         }
       ]
     },
     {
       "team": "UNLV",
       "conference": "MW",
-      "avg_total_wins": 7.6359,
-      "avg_conference_wins": 5.6359,
+      "avg_total_wins": 7.6262,
+      "avg_conference_wins": 5.6262,
       "bowl_eligibility_pct": 1.0,
-      "make_title_game_pct": 0.026,
-      "conference_title_pct": 0.0071,
-      "lose_title_game_pct": 0.0188,
+      "make_title_game_pct": 0.0221,
+      "conference_title_pct": 0.006,
+      "lose_title_game_pct": 0.0161,
       "win_distribution": [
         {
           "wins": 7,
-          "probability": 0.3641
+          "probability": 0.3738
         },
         {
           "wins": 8,
-          "probability": 0.6359
+          "probability": 0.6262
         }
       ]
     },
     {
       "team": "Central Florida",
       "conference": "B12",
-      "avg_total_wins": 6.5876,
-      "avg_conference_wins": 4.5876,
+      "avg_total_wins": 6.5845,
+      "avg_conference_wins": 4.5845,
       "bowl_eligibility_pct": 1.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -1260,19 +1212,19 @@
       "win_distribution": [
         {
           "wins": 6,
-          "probability": 0.4124
+          "probability": 0.4155
         },
         {
           "wins": 7,
-          "probability": 0.5876
+          "probability": 0.5845
         }
       ]
     },
     {
       "team": "Rutgers",
       "conference": "B1G",
-      "avg_total_wins": 3.415,
-      "avg_conference_wins": 2.415,
+      "avg_total_wins": 3.4146,
+      "avg_conference_wins": 2.4146,
       "bowl_eligibility_pct": 0.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -1280,83 +1232,79 @@
       "win_distribution": [
         {
           "wins": 3,
-          "probability": 0.585
+          "probability": 0.5854
         },
         {
           "wins": 4,
-          "probability": 0.4149
+          "probability": 0.4147
         }
       ]
     },
     {
       "team": "Wisconsin",
       "conference": "B1G",
-      "avg_total_wins": 7.7911,
-      "avg_conference_wins": 5.7911,
+      "avg_total_wins": 8.0,
+      "avg_conference_wins": 6.0,
       "bowl_eligibility_pct": 1.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
       "lose_title_game_pct": 0.0,
       "win_distribution": [
         {
-          "wins": 7,
-          "probability": 0.2089
-        },
-        {
           "wins": 8,
-          "probability": 0.7911
+          "probability": 1.0
         }
       ]
     },
     {
       "team": "Navy",
       "conference": "American",
-      "avg_total_wins": 5.3678,
-      "avg_conference_wins": 3.8748,
-      "bowl_eligibility_pct": 0.4382,
+      "avg_total_wins": 5.3726,
+      "avg_conference_wins": 3.876,
+      "bowl_eligibility_pct": 0.4445,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
       "lose_title_game_pct": 0.0,
       "win_distribution": [
         {
           "wins": 4,
-          "probability": 0.0704
+          "probability": 0.0718
         },
         {
           "wins": 5,
-          "probability": 0.4914
+          "probability": 0.4837
         },
         {
           "wins": 6,
-          "probability": 0.4382
+          "probability": 0.4445
         }
       ]
     },
     {
       "team": "Iowa State",
       "conference": "B12",
-      "avg_total_wins": 5.5515,
-      "avg_conference_wins": 3.5515,
-      "bowl_eligibility_pct": 0.5515,
+      "avg_total_wins": 5.564,
+      "avg_conference_wins": 3.564,
+      "bowl_eligibility_pct": 0.5639,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
       "lose_title_game_pct": 0.0,
       "win_distribution": [
         {
           "wins": 5,
-          "probability": 0.4485
+          "probability": 0.436
         },
         {
           "wins": 6,
-          "probability": 0.5515
+          "probability": 0.5639
         }
       ]
     },
     {
       "team": "Colorado",
       "conference": "B12",
-      "avg_total_wins": 4.4124,
-      "avg_conference_wins": 2.4124,
+      "avg_total_wins": 4.4155,
+      "avg_conference_wins": 2.4156,
       "bowl_eligibility_pct": 0.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -1364,39 +1312,35 @@
       "win_distribution": [
         {
           "wins": 4,
-          "probability": 0.5876
+          "probability": 0.5845
         },
         {
           "wins": 5,
-          "probability": 0.4124
+          "probability": 0.4155
         }
       ]
     },
     {
       "team": "West Virginia",
       "conference": "B12",
-      "avg_total_wins": 5.0692,
-      "avg_conference_wins": 2.0692,
-      "bowl_eligibility_pct": 0.0692,
+      "avg_total_wins": 5.0,
+      "avg_conference_wins": 2.0,
+      "bowl_eligibility_pct": 0.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
       "lose_title_game_pct": 0.0,
       "win_distribution": [
         {
           "wins": 5,
-          "probability": 0.9308
-        },
-        {
-          "wins": 6,
-          "probability": 0.0692
+          "probability": 1.0
         }
       ]
     },
     {
       "team": "Michigan State",
       "conference": "B1G",
-      "avg_total_wins": 3.585,
-      "avg_conference_wins": 1.5851,
+      "avg_total_wins": 3.5854,
+      "avg_conference_wins": 1.5854,
       "bowl_eligibility_pct": 0.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -1404,159 +1348,143 @@
       "win_distribution": [
         {
           "wins": 3,
-          "probability": 0.4149
+          "probability": 0.4147
         },
         {
           "wins": 4,
-          "probability": 0.585
+          "probability": 0.5854
         }
       ]
     },
     {
       "team": "New Mexico",
       "conference": "MW",
-      "avg_total_wins": 9.7177,
-      "avg_conference_wins": 6.7176,
+      "avg_total_wins": 10.0,
+      "avg_conference_wins": 7.0,
       "bowl_eligibility_pct": 1.0,
-      "make_title_game_pct": 0.9862,
-      "conference_title_pct": 0.619,
-      "lose_title_game_pct": 0.3672,
+      "make_title_game_pct": 1.0,
+      "conference_title_pct": 0.6559,
+      "lose_title_game_pct": 0.3441,
       "win_distribution": [
         {
-          "wins": 9,
-          "probability": 0.2823
-        },
-        {
           "wins": 10,
-          "probability": 0.7177
+          "probability": 1.0
         }
       ]
     },
     {
       "team": "Syracuse",
       "conference": "ACC",
-      "avg_total_wins": 5.0586,
+      "avg_total_wins": 5.0583,
       "avg_conference_wins": 3.0,
-      "bowl_eligibility_pct": 0.0585,
+      "bowl_eligibility_pct": 0.0583,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
       "lose_title_game_pct": 0.0,
       "win_distribution": [
         {
           "wins": 5,
-          "probability": 0.9415
+          "probability": 0.9416
         },
         {
           "wins": 6,
-          "probability": 0.0585
+          "probability": 0.0583
         }
       ]
     },
     {
       "team": "Memphis",
       "conference": "American",
-      "avg_total_wins": 8.9054,
-      "avg_conference_wins": 5.9054,
+      "avg_total_wins": 8.0,
+      "avg_conference_wins": 5.0,
       "bowl_eligibility_pct": 1.0,
-      "make_title_game_pct": 0.8462,
-      "conference_title_pct": 0.4921,
-      "lose_title_game_pct": 0.3541,
+      "make_title_game_pct": 0.1013,
+      "conference_title_pct": 0.0527,
+      "lose_title_game_pct": 0.0486,
       "win_distribution": [
         {
           "wins": 8,
-          "probability": 0.0946
-        },
-        {
-          "wins": 9,
-          "probability": 0.9053
+          "probability": 1.0
         }
       ]
     },
     {
       "team": "San Diego State",
       "conference": "PAC12",
-      "avg_total_wins": 6.2693,
-      "avg_conference_wins": 5.2693,
+      "avg_total_wins": 6.268,
+      "avg_conference_wins": 5.268,
       "bowl_eligibility_pct": 1.0,
-      "make_title_game_pct": 0.2962,
-      "conference_title_pct": 0.0529,
-      "lose_title_game_pct": 0.2433,
+      "make_title_game_pct": 0.2945,
+      "conference_title_pct": 0.0505,
+      "lose_title_game_pct": 0.244,
       "win_distribution": [
         {
           "wins": 6,
-          "probability": 0.7308
+          "probability": 0.7319
         },
         {
           "wins": 7,
-          "probability": 0.2692
+          "probability": 0.2681
         }
       ]
     },
     {
       "team": "North Dakota State",
       "conference": "MW",
-      "avg_total_wins": 9.7769,
+      "avg_total_wins": 10.0,
       "avg_conference_wins": 6.0,
       "bowl_eligibility_pct": 1.0,
-      "make_title_game_pct": 0.8796,
-      "conference_title_pct": 0.3241,
-      "lose_title_game_pct": 0.5555,
+      "make_title_game_pct": 0.9778,
+      "conference_title_pct": 0.3381,
+      "lose_title_game_pct": 0.6398,
       "win_distribution": [
         {
-          "wins": 9,
-          "probability": 0.223
-        },
-        {
           "wins": 10,
-          "probability": 0.777
+          "probability": 1.0
         }
       ]
     },
     {
       "team": "Boston College",
       "conference": "ACC",
-      "avg_total_wins": 5.0275,
-      "avg_conference_wins": 3.0275,
-      "bowl_eligibility_pct": 0.0275,
+      "avg_total_wins": 5.0258,
+      "avg_conference_wins": 3.0257,
+      "bowl_eligibility_pct": 0.0257,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
       "lose_title_game_pct": 0.0,
       "win_distribution": [
         {
           "wins": 5,
-          "probability": 0.9725
+          "probability": 0.9742
         },
         {
           "wins": 6,
-          "probability": 0.0275
+          "probability": 0.0257
         }
       ]
     },
     {
       "team": "UTSA",
       "conference": "American",
-      "avg_total_wins": 9.5161,
-      "avg_conference_wins": 6.5161,
+      "avg_total_wins": 10.0,
+      "avg_conference_wins": 7.0,
       "bowl_eligibility_pct": 1.0,
-      "make_title_game_pct": 0.9929,
-      "conference_title_pct": 0.4284,
-      "lose_title_game_pct": 0.5645,
+      "make_title_game_pct": 1.0,
+      "conference_title_pct": 0.546,
+      "lose_title_game_pct": 0.454,
       "win_distribution": [
         {
-          "wins": 9,
-          "probability": 0.4839
-        },
-        {
           "wins": 10,
-          "probability": 0.5161
+          "probability": 1.0
         }
       ]
     },
     {
       "team": "Stanford",
       "conference": "ACC",
-      "avg_total_wins": 6.2409,
-      "avg_conference_wins": 4.2409,
+      "avg_total_wins": 6.2504,
+      "avg_conference_wins": 4.2504,
       "bowl_eligibility_pct": 1.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -1564,59 +1492,59 @@
       "win_distribution": [
         {
           "wins": 6,
-          "probability": 0.7591
+          "probability": 0.7497
         },
         {
           "wins": 7,
-          "probability": 0.2409
+          "probability": 0.2504
         }
       ]
     },
     {
       "team": "East Carolina",
       "conference": "American",
-      "avg_total_wins": 7.5219,
-      "avg_conference_wins": 5.5219,
+      "avg_total_wins": 7.5229,
+      "avg_conference_wins": 5.5229,
       "bowl_eligibility_pct": 1.0,
-      "make_title_game_pct": 0.0199,
-      "conference_title_pct": 0.0075,
-      "lose_title_game_pct": 0.0125,
+      "make_title_game_pct": 0.1319,
+      "conference_title_pct": 0.0449,
+      "lose_title_game_pct": 0.087,
       "win_distribution": [
         {
           "wins": 7,
-          "probability": 0.4781
+          "probability": 0.477
         },
         {
           "wins": 8,
-          "probability": 0.5219
+          "probability": 0.523
         }
       ]
     },
     {
       "team": "James Madison",
       "conference": "Sun Belt",
-      "avg_total_wins": 8.8645,
-      "avg_conference_wins": 5.8646,
+      "avg_total_wins": 8.8651,
+      "avg_conference_wins": 5.8651,
       "bowl_eligibility_pct": 1.0,
-      "make_title_game_pct": 0.4444,
-      "conference_title_pct": 0.1852,
-      "lose_title_game_pct": 0.2591,
+      "make_title_game_pct": 0.4472,
+      "conference_title_pct": 0.1823,
+      "lose_title_game_pct": 0.2649,
       "win_distribution": [
         {
           "wins": 8,
-          "probability": 0.1354
+          "probability": 0.1348
         },
         {
           "wins": 9,
-          "probability": 0.8646
+          "probability": 0.8651
         }
       ]
     },
     {
       "team": "Fresno State",
       "conference": "PAC12",
-      "avg_total_wins": 6.7307,
-      "avg_conference_wins": 3.7308,
+      "avg_total_wins": 6.732,
+      "avg_conference_wins": 3.7319,
       "bowl_eligibility_pct": 1.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -1624,39 +1552,35 @@
       "win_distribution": [
         {
           "wins": 6,
-          "probability": 0.2692
+          "probability": 0.2681
         },
         {
           "wins": 7,
-          "probability": 0.7308
+          "probability": 0.7319
         }
       ]
     },
     {
       "team": "Air Force",
       "conference": "MW",
-      "avg_total_wins": 9.2823,
-      "avg_conference_wins": 5.2824,
+      "avg_total_wins": 9.0,
+      "avg_conference_wins": 5.0,
       "bowl_eligibility_pct": 1.0,
-      "make_title_game_pct": 0.1081,
-      "conference_title_pct": 0.0498,
-      "lose_title_game_pct": 0.0583,
+      "make_title_game_pct": 0.0,
+      "conference_title_pct": 0.0,
+      "lose_title_game_pct": 0.0,
       "win_distribution": [
         {
           "wins": 9,
-          "probability": 0.7177
-        },
-        {
-          "wins": 10,
-          "probability": 0.2823
+          "probability": 1.0
         }
       ]
     },
     {
       "team": "South Florida",
       "conference": "American",
-      "avg_total_wins": 6.6737,
-      "avg_conference_wins": 2.6736,
+      "avg_total_wins": 6.6768,
+      "avg_conference_wins": 2.6768,
       "bowl_eligibility_pct": 1.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -1664,39 +1588,35 @@
       "win_distribution": [
         {
           "wins": 6,
-          "probability": 0.3263
+          "probability": 0.3232
         },
         {
           "wins": 7,
-          "probability": 0.6736
+          "probability": 0.6768
         }
       ]
     },
     {
       "team": "Miami-OH",
       "conference": "MAC",
-      "avg_total_wins": 7.3392,
-      "avg_conference_wins": 5.3392,
+      "avg_total_wins": 8.0,
+      "avg_conference_wins": 6.0,
       "bowl_eligibility_pct": 1.0,
-      "make_title_game_pct": 0.0499,
-      "conference_title_pct": 0.019,
-      "lose_title_game_pct": 0.0309,
+      "make_title_game_pct": 0.0,
+      "conference_title_pct": 0.0,
+      "lose_title_game_pct": 0.0,
       "win_distribution": [
         {
-          "wins": 7,
-          "probability": 0.6609
-        },
-        {
           "wins": 8,
-          "probability": 0.3392
+          "probability": 1.0
         }
       ]
     },
     {
       "team": "Purdue",
       "conference": "B1G",
-      "avg_total_wins": 3.0583,
-      "avg_conference_wins": 2.0583,
+      "avg_total_wins": 3.0558,
+      "avg_conference_wins": 2.0558,
       "bowl_eligibility_pct": 0.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -1704,42 +1624,42 @@
       "win_distribution": [
         {
           "wins": 3,
-          "probability": 0.9417
+          "probability": 0.9443
         },
         {
           "wins": 4,
-          "probability": 0.0583
+          "probability": 0.0558
         }
       ]
     },
     {
       "team": "Army",
       "conference": "American",
-      "avg_total_wins": 6.2417,
-      "avg_conference_wins": 4.7347,
-      "bowl_eligibility_pct": 0.8567,
-      "make_title_game_pct": 0.0001,
+      "avg_total_wins": 6.2421,
+      "avg_conference_wins": 4.7387,
+      "bowl_eligibility_pct": 0.8578,
+      "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
-      "lose_title_game_pct": 0.0001,
+      "lose_title_game_pct": 0.0,
       "win_distribution": [
         {
           "wins": 5,
-          "probability": 0.1434
+          "probability": 0.1422
         },
         {
           "wins": 6,
-          "probability": 0.4716
+          "probability": 0.4735
         },
         {
           "wins": 7,
-          "probability": 0.3851
+          "probability": 0.3843
         }
       ]
     },
     {
       "team": "Hawaii",
       "conference": "MW",
-      "avg_total_wins": 3.8722,
+      "avg_total_wins": 3.8674,
       "avg_conference_wins": 2.0,
       "bowl_eligibility_pct": 0.0,
       "make_title_game_pct": 0.0,
@@ -1748,19 +1668,19 @@
       "win_distribution": [
         {
           "wins": 3,
-          "probability": 0.1278
+          "probability": 0.1326
         },
         {
           "wins": 4,
-          "probability": 0.8722
+          "probability": 0.8673
         }
       ]
     },
     {
       "team": "Washington State",
       "conference": "PAC12",
-      "avg_total_wins": 2.2994,
-      "avg_conference_wins": 1.2994,
+      "avg_total_wins": 2.3027,
+      "avg_conference_wins": 1.3027,
       "bowl_eligibility_pct": 0.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -1768,19 +1688,19 @@
       "win_distribution": [
         {
           "wins": 2,
-          "probability": 0.7006
+          "probability": 0.6973
         },
         {
           "wins": 3,
-          "probability": 0.2994
+          "probability": 0.3027
         }
       ]
     },
     {
       "team": "Western Kentucky",
       "conference": "CUSA",
-      "avg_total_wins": 4.4444,
-      "avg_conference_wins": 3.4444,
+      "avg_total_wins": 4.4491,
+      "avg_conference_wins": 3.4491,
       "bowl_eligibility_pct": 0.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -1788,19 +1708,19 @@
       "win_distribution": [
         {
           "wins": 4,
-          "probability": 0.5556
+          "probability": 0.5509
         },
         {
           "wins": 5,
-          "probability": 0.4444
+          "probability": 0.4491
         }
       ]
     },
     {
       "team": "Tulane",
       "conference": "American",
-      "avg_total_wins": 6.3263,
-      "avg_conference_wins": 4.3263,
+      "avg_total_wins": 6.3232,
+      "avg_conference_wins": 4.3232,
       "bowl_eligibility_pct": 1.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -1808,19 +1728,19 @@
       "win_distribution": [
         {
           "wins": 6,
-          "probability": 0.6736
+          "probability": 0.6768
         },
         {
           "wins": 7,
-          "probability": 0.3263
+          "probability": 0.3232
         }
       ]
     },
     {
       "team": "Old Dominion",
       "conference": "Sun Belt",
-      "avg_total_wins": 3.6218,
-      "avg_conference_wins": 2.6218,
+      "avg_total_wins": 3.6172,
+      "avg_conference_wins": 2.6172,
       "bowl_eligibility_pct": 0.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -1828,39 +1748,39 @@
       "win_distribution": [
         {
           "wins": 3,
-          "probability": 0.3782
+          "probability": 0.3829
         },
         {
           "wins": 4,
-          "probability": 0.6218
+          "probability": 0.6171
         }
       ]
     },
     {
       "team": "Texas State",
       "conference": "PAC12",
-      "avg_total_wins": 7.8778,
-      "avg_conference_wins": 5.8778,
+      "avg_total_wins": 7.8777,
+      "avg_conference_wins": 5.8777,
       "bowl_eligibility_pct": 1.0,
-      "make_title_game_pct": 0.6748,
-      "conference_title_pct": 0.2358,
-      "lose_title_game_pct": 0.439,
+      "make_title_game_pct": 0.6761,
+      "conference_title_pct": 0.2417,
+      "lose_title_game_pct": 0.4345,
       "win_distribution": [
         {
           "wins": 7,
-          "probability": 0.1221
+          "probability": 0.1223
         },
         {
           "wins": 8,
-          "probability": 0.8779
+          "probability": 0.8777
         }
       ]
     },
     {
       "team": "Troy",
       "conference": "Sun Belt",
-      "avg_total_wins": 4.3796,
-      "avg_conference_wins": 2.3796,
+      "avg_total_wins": 4.3838,
+      "avg_conference_wins": 2.3838,
       "bowl_eligibility_pct": 0.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -1868,59 +1788,59 @@
       "win_distribution": [
         {
           "wins": 4,
-          "probability": 0.6204
+          "probability": 0.6161
         },
         {
           "wins": 5,
-          "probability": 0.3795
+          "probability": 0.3839
         }
       ]
     },
     {
       "team": "Oregon State",
       "conference": "PAC12",
-      "avg_total_wins": 6.7007,
-      "avg_conference_wins": 4.7007,
+      "avg_total_wins": 6.6973,
+      "avg_conference_wins": 4.6973,
       "bowl_eligibility_pct": 1.0,
-      "make_title_game_pct": 0.029,
-      "conference_title_pct": 0.0092,
-      "lose_title_game_pct": 0.0198,
+      "make_title_game_pct": 0.0294,
+      "conference_title_pct": 0.009,
+      "lose_title_game_pct": 0.0204,
       "win_distribution": [
         {
           "wins": 6,
-          "probability": 0.2994
+          "probability": 0.3027
         },
         {
           "wins": 7,
-          "probability": 0.7006
+          "probability": 0.6973
         }
       ]
     },
     {
       "team": "Liberty",
       "conference": "CUSA",
-      "avg_total_wins": 10.9159,
-      "avg_conference_wins": 7.9158,
+      "avg_total_wins": 10.9132,
+      "avg_conference_wins": 7.9132,
       "bowl_eligibility_pct": 1.0,
       "make_title_game_pct": 1.0,
-      "conference_title_pct": 0.8198,
-      "lose_title_game_pct": 0.1802,
+      "conference_title_pct": 0.8197,
+      "lose_title_game_pct": 0.1803,
       "win_distribution": [
         {
           "wins": 10,
-          "probability": 0.0842
+          "probability": 0.0867
         },
         {
           "wins": 11,
-          "probability": 0.9159
+          "probability": 0.9133
         }
       ]
     },
     {
       "team": "Marshall",
       "conference": "Sun Belt",
-      "avg_total_wins": 6.6589,
-      "avg_conference_wins": 3.6589,
+      "avg_total_wins": 6.6695,
+      "avg_conference_wins": 3.6695,
       "bowl_eligibility_pct": 1.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -1928,19 +1848,19 @@
       "win_distribution": [
         {
           "wins": 6,
-          "probability": 0.3412
+          "probability": 0.3305
         },
         {
           "wins": 7,
-          "probability": 0.6589
+          "probability": 0.6695
         }
       ]
     },
     {
       "team": "Florida Atlantic",
       "conference": "American",
-      "avg_total_wins": 7.4781,
-      "avg_conference_wins": 4.4781,
+      "avg_total_wins": 7.4771,
+      "avg_conference_wins": 4.4771,
       "bowl_eligibility_pct": 1.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -1948,43 +1868,171 @@
       "win_distribution": [
         {
           "wins": 7,
-          "probability": 0.5219
+          "probability": 0.523
         },
         {
           "wins": 8,
-          "probability": 0.4781
+          "probability": 0.477
         }
       ]
     },
     {
       "team": "Western Michigan",
       "conference": "MAC",
-      "avg_total_wins": 8.6608,
-      "avg_conference_wins": 6.6608,
+      "avg_total_wins": 8.0,
+      "avg_conference_wins": 6.0,
       "bowl_eligibility_pct": 1.0,
-      "make_title_game_pct": 0.6582,
-      "conference_title_pct": 0.351,
-      "lose_title_game_pct": 0.3072,
+      "make_title_game_pct": 0.0,
+      "conference_title_pct": 0.0,
+      "lose_title_game_pct": 0.0,
       "win_distribution": [
         {
           "wins": 8,
-          "probability": 0.3392
-        },
-        {
-          "wins": 9,
-          "probability": 0.6609
+          "probability": 1.0
         }
       ]
     },
     {
       "team": "Tulsa",
       "conference": "American",
-      "avg_total_wins": 7.4839,
-      "avg_conference_wins": 4.4839,
+      "avg_total_wins": 7.0,
+      "avg_conference_wins": 4.0,
       "bowl_eligibility_pct": 1.0,
-      "make_title_game_pct": 0.0003,
-      "conference_title_pct": 0.0002,
-      "lose_title_game_pct": 0.0001,
+      "make_title_game_pct": 0.0,
+      "conference_title_pct": 0.0,
+      "lose_title_game_pct": 0.0,
+      "win_distribution": [
+        {
+          "wins": 7,
+          "probability": 1.0
+        }
+      ]
+    },
+    {
+      "team": "Jacksonville State",
+      "conference": "CUSA",
+      "avg_total_wins": 8.5539,
+      "avg_conference_wins": 6.5538,
+      "bowl_eligibility_pct": 1.0,
+      "make_title_game_pct": 1.0,
+      "conference_title_pct": 0.1803,
+      "lose_title_game_pct": 0.8197,
+      "win_distribution": [
+        {
+          "wins": 8,
+          "probability": 0.4461
+        },
+        {
+          "wins": 9,
+          "probability": 0.5538
+        }
+      ]
+    },
+    {
+      "team": "Utah State",
+      "conference": "PAC12",
+      "avg_total_wins": 4.1902,
+      "avg_conference_wins": 3.1902,
+      "bowl_eligibility_pct": 0.0,
+      "make_title_game_pct": 0.0,
+      "conference_title_pct": 0.0,
+      "lose_title_game_pct": 0.0,
+      "win_distribution": [
+        {
+          "wins": 4,
+          "probability": 0.8097
+        },
+        {
+          "wins": 5,
+          "probability": 0.1903
+        }
+      ]
+    },
+    {
+      "team": "Colorado State",
+      "conference": "PAC12",
+      "avg_total_wins": 3.1223,
+      "avg_conference_wins": 1.1223,
+      "bowl_eligibility_pct": 0.0,
+      "make_title_game_pct": 0.0,
+      "conference_title_pct": 0.0,
+      "lose_title_game_pct": 0.0,
+      "win_distribution": [
+        {
+          "wins": 3,
+          "probability": 0.8777
+        },
+        {
+          "wins": 4,
+          "probability": 0.1223
+        }
+      ]
+    },
+    {
+      "team": "Louisiana Tech",
+      "conference": "Sun Belt",
+      "avg_total_wins": 9.516,
+      "avg_conference_wins": 7.516,
+      "bowl_eligibility_pct": 1.0,
+      "make_title_game_pct": 1.0,
+      "conference_title_pct": 0.5158,
+      "lose_title_game_pct": 0.4842,
+      "win_distribution": [
+        {
+          "wins": 9,
+          "probability": 0.4839
+        },
+        {
+          "wins": 10,
+          "probability": 0.5161
+        }
+      ]
+    },
+    {
+      "team": "Arkansas State",
+      "conference": "Sun Belt",
+      "avg_total_wins": 4.6162,
+      "avg_conference_wins": 2.6162,
+      "bowl_eligibility_pct": 0.0,
+      "make_title_game_pct": 0.0,
+      "conference_title_pct": 0.0,
+      "lose_title_game_pct": 0.0,
+      "win_distribution": [
+        {
+          "wins": 4,
+          "probability": 0.3839
+        },
+        {
+          "wins": 5,
+          "probability": 0.6161
+        }
+      ]
+    },
+    {
+      "team": "Temple",
+      "conference": "American",
+      "avg_total_wins": 3.0,
+      "avg_conference_wins": 2.0,
+      "bowl_eligibility_pct": 0.0,
+      "make_title_game_pct": 0.0,
+      "conference_title_pct": 0.0,
+      "lose_title_game_pct": 0.0,
+      "win_distribution": [
+        {
+          "wins": 3,
+          "probability": 1.0
+        }
+      ]
+    },
+    {
+      "team": "Georgia Southern",
+      "conference": "Sun Belt",
+      "avg_total_wins": 7.484,
+      "avg_conference_wins": 6.484,
+      "bowl_eligibility_pct": 1.0,
+      "make_title_game_pct": 0.5366,
+      "conference_title_pct": 0.2964,
+      "lose_title_game_pct": 0.2402,
       "win_distribution": [
         {
           "wins": 7,
@@ -1997,209 +2045,69 @@
       ]
     },
     {
-      "team": "Jacksonville State",
-      "conference": "CUSA",
-      "avg_total_wins": 8.5467,
-      "avg_conference_wins": 6.5467,
-      "bowl_eligibility_pct": 1.0,
-      "make_title_game_pct": 1.0,
-      "conference_title_pct": 0.1802,
-      "lose_title_game_pct": 0.8198,
-      "win_distribution": [
-        {
-          "wins": 8,
-          "probability": 0.4533
-        },
-        {
-          "wins": 9,
-          "probability": 0.5467
-        }
-      ]
-    },
-    {
-      "team": "Utah State",
-      "conference": "PAC12",
-      "avg_total_wins": 4.1884,
-      "avg_conference_wins": 3.1884,
-      "bowl_eligibility_pct": 0.0,
-      "make_title_game_pct": 0.0,
-      "conference_title_pct": 0.0,
-      "lose_title_game_pct": 0.0,
-      "win_distribution": [
-        {
-          "wins": 4,
-          "probability": 0.8116
-        },
-        {
-          "wins": 5,
-          "probability": 0.1884
-        }
-      ]
-    },
-    {
-      "team": "Colorado State",
-      "conference": "PAC12",
-      "avg_total_wins": 3.1221,
-      "avg_conference_wins": 1.1221,
-      "bowl_eligibility_pct": 0.0,
-      "make_title_game_pct": 0.0,
-      "conference_title_pct": 0.0,
-      "lose_title_game_pct": 0.0,
-      "win_distribution": [
-        {
-          "wins": 3,
-          "probability": 0.8779
-        },
-        {
-          "wins": 4,
-          "probability": 0.1221
-        }
-      ]
-    },
-    {
-      "team": "Louisiana Tech",
-      "conference": "Sun Belt",
-      "avg_total_wins": 9.515,
-      "avg_conference_wins": 7.515,
-      "bowl_eligibility_pct": 1.0,
-      "make_title_game_pct": 1.0,
-      "conference_title_pct": 0.5116,
-      "lose_title_game_pct": 0.4884,
-      "win_distribution": [
-        {
-          "wins": 9,
-          "probability": 0.485
-        },
-        {
-          "wins": 10,
-          "probability": 0.515
-        }
-      ]
-    },
-    {
-      "team": "Arkansas State",
-      "conference": "Sun Belt",
-      "avg_total_wins": 4.6204,
-      "avg_conference_wins": 2.6204,
-      "bowl_eligibility_pct": 0.0,
-      "make_title_game_pct": 0.0,
-      "conference_title_pct": 0.0,
-      "lose_title_game_pct": 0.0,
-      "win_distribution": [
-        {
-          "wins": 4,
-          "probability": 0.3795
-        },
-        {
-          "wins": 5,
-          "probability": 0.6204
-        }
-      ]
-    },
-    {
-      "team": "Temple",
-      "conference": "American",
-      "avg_total_wins": 2.0947,
-      "avg_conference_wins": 1.0946,
-      "bowl_eligibility_pct": 0.0,
-      "make_title_game_pct": 0.0,
-      "conference_title_pct": 0.0,
-      "lose_title_game_pct": 0.0,
-      "win_distribution": [
-        {
-          "wins": 2,
-          "probability": 0.9053
-        },
-        {
-          "wins": 3,
-          "probability": 0.0946
-        }
-      ]
-    },
-    {
-      "team": "Georgia Southern",
-      "conference": "Sun Belt",
-      "avg_total_wins": 7.485,
-      "avg_conference_wins": 6.485,
-      "bowl_eligibility_pct": 1.0,
-      "make_title_game_pct": 0.54,
-      "conference_title_pct": 0.2984,
-      "lose_title_game_pct": 0.2417,
-      "win_distribution": [
-        {
-          "wins": 7,
-          "probability": 0.515
-        },
-        {
-          "wins": 8,
-          "probability": 0.485
-        }
-      ]
-    },
-    {
       "team": "Louisiana",
       "conference": "Sun Belt",
-      "avg_total_wins": 8.6479,
-      "avg_conference_wins": 5.6479,
+      "avg_total_wins": 8.6468,
+      "avg_conference_wins": 5.6468,
       "bowl_eligibility_pct": 1.0,
-      "make_title_game_pct": 0.0157,
-      "conference_title_pct": 0.0049,
-      "lose_title_game_pct": 0.0108,
+      "make_title_game_pct": 0.0162,
+      "conference_title_pct": 0.0056,
+      "lose_title_game_pct": 0.0106,
       "win_distribution": [
         {
           "wins": 8,
-          "probability": 0.3521
+          "probability": 0.3532
         },
         {
           "wins": 9,
-          "probability": 0.6479
+          "probability": 0.6468
         }
       ]
     },
     {
       "team": "Kennesaw State",
       "conference": "CUSA",
-      "avg_total_wins": 5.5556,
-      "avg_conference_wins": 4.5556,
-      "bowl_eligibility_pct": 0.5556,
+      "avg_total_wins": 5.5509,
+      "avg_conference_wins": 4.5509,
+      "bowl_eligibility_pct": 0.5509,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
       "lose_title_game_pct": 0.0,
       "win_distribution": [
         {
           "wins": 5,
-          "probability": 0.4444
+          "probability": 0.4491
         },
         {
           "wins": 6,
-          "probability": 0.5556
+          "probability": 0.5509
         }
       ]
     },
     {
       "team": "Wyoming",
       "conference": "MW",
-      "avg_total_wins": 7.4065,
+      "avg_total_wins": 7.4068,
       "avg_conference_wins": 6.0,
       "bowl_eligibility_pct": 1.0,
       "make_title_game_pct": 0.0001,
       "conference_title_pct": 0.0001,
-      "lose_title_game_pct": 0.0001,
+      "lose_title_game_pct": 0.0,
       "win_distribution": [
         {
           "wins": 7,
-          "probability": 0.5936
+          "probability": 0.5932
         },
         {
           "wins": 8,
-          "probability": 0.4064
+          "probability": 0.4068
         }
       ]
     },
     {
       "team": "Connecticut",
       "conference": "Independent",
-      "avg_total_wins": 6.5935,
+      "avg_total_wins": 6.5932,
       "avg_conference_wins": 0.0,
       "bowl_eligibility_pct": 1.0,
       "make_title_game_pct": 0.0,
@@ -2208,79 +2116,71 @@
       "win_distribution": [
         {
           "wins": 6,
-          "probability": 0.4064
+          "probability": 0.4068
         },
         {
           "wins": 7,
-          "probability": 0.5936
+          "probability": 0.5932
         }
       ]
     },
     {
       "team": "Toledo",
       "conference": "MAC",
-      "avg_total_wins": 9.5943,
-      "avg_conference_wins": 6.5942,
+      "avg_total_wins": 10.0,
+      "avg_conference_wins": 7.0,
       "bowl_eligibility_pct": 1.0,
-      "make_title_game_pct": 0.593,
-      "conference_title_pct": 0.3397,
-      "lose_title_game_pct": 0.2533,
+      "make_title_game_pct": 1.0,
+      "conference_title_pct": 0.6946,
+      "lose_title_game_pct": 0.3054,
       "win_distribution": [
         {
-          "wins": 9,
-          "probability": 0.4057
-        },
-        {
           "wins": 10,
-          "probability": 0.5942
+          "probability": 1.0
         }
       ]
     },
     {
       "team": "North Texas",
       "conference": "American",
-      "avg_total_wins": 7.7835,
-      "avg_conference_wins": 5.7835,
+      "avg_total_wins": 7.7857,
+      "avg_conference_wins": 5.7857,
       "bowl_eligibility_pct": 1.0,
-      "make_title_game_pct": 0.1406,
-      "conference_title_pct": 0.0719,
-      "lose_title_game_pct": 0.0687,
+      "make_title_game_pct": 0.7669,
+      "conference_title_pct": 0.3565,
+      "lose_title_game_pct": 0.4103,
       "win_distribution": [
         {
           "wins": 7,
-          "probability": 0.2165
+          "probability": 0.2143
         },
         {
           "wins": 8,
-          "probability": 0.7835
+          "probability": 0.7857
         }
       ]
     },
     {
       "team": "Buffalo",
       "conference": "MAC",
-      "avg_total_wins": 8.7512,
-      "avg_conference_wins": 6.7511,
+      "avg_total_wins": 9.0,
+      "avg_conference_wins": 7.0,
       "bowl_eligibility_pct": 1.0,
-      "make_title_game_pct": 0.3428,
-      "conference_title_pct": 0.1288,
-      "lose_title_game_pct": 0.214,
+      "make_title_game_pct": 1.0,
+      "conference_title_pct": 0.3054,
+      "lose_title_game_pct": 0.6946,
       "win_distribution": [
         {
-          "wins": 8,
-          "probability": 0.2488
-        },
-        {
           "wins": 9,
-          "probability": 0.7511
+          "probability": 1.0
         }
       ]
     },
     {
       "team": "Appalachian State",
       "conference": "Sun Belt",
-      "avg_total_wins": 7.4435,
-      "avg_conference_wins": 4.4435,
+      "avg_total_wins": 7.0,
+      "avg_conference_wins": 4.0,
       "bowl_eligibility_pct": 1.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -2288,59 +2188,55 @@
       "win_distribution": [
         {
           "wins": 7,
-          "probability": 0.5565
-        },
-        {
-          "wins": 8,
-          "probability": 0.4435
+          "probability": 1.0
         }
       ]
     },
     {
       "team": "Nevada",
       "conference": "MW",
-      "avg_total_wins": 5.3641,
-      "avg_conference_wins": 4.3641,
-      "bowl_eligibility_pct": 0.3641,
+      "avg_total_wins": 5.3738,
+      "avg_conference_wins": 4.3738,
+      "bowl_eligibility_pct": 0.3738,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
       "lose_title_game_pct": 0.0,
       "win_distribution": [
         {
           "wins": 5,
-          "probability": 0.6359
+          "probability": 0.6262
         },
         {
           "wins": 6,
-          "probability": 0.3641
+          "probability": 0.3738
         }
       ]
     },
     {
       "team": "Central Michigan",
       "conference": "MAC",
-      "avg_total_wins": 5.6323,
-      "avg_conference_wins": 3.6324,
-      "bowl_eligibility_pct": 0.6323,
+      "avg_total_wins": 5.6372,
+      "avg_conference_wins": 3.6372,
+      "bowl_eligibility_pct": 0.6372,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
       "lose_title_game_pct": 0.0,
       "win_distribution": [
         {
           "wins": 5,
-          "probability": 0.3676
+          "probability": 0.3628
         },
         {
           "wins": 6,
-          "probability": 0.6323
+          "probability": 0.6372
         }
       ]
     },
     {
       "team": "Delaware",
       "conference": "CUSA",
-      "avg_total_wins": 6.4533,
-      "avg_conference_wins": 4.4533,
+      "avg_total_wins": 6.4462,
+      "avg_conference_wins": 4.4462,
       "bowl_eligibility_pct": 1.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -2348,19 +2244,19 @@
       "win_distribution": [
         {
           "wins": 6,
-          "probability": 0.5467
+          "probability": 0.5538
         },
         {
           "wins": 7,
-          "probability": 0.4533
+          "probability": 0.4461
         }
       ]
     },
     {
       "team": "Bowling Green",
       "conference": "MAC",
-      "avg_total_wins": 3.498,
-      "avg_conference_wins": 3.498,
+      "avg_total_wins": 3.4973,
+      "avg_conference_wins": 3.4973,
       "bowl_eligibility_pct": 0.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -2368,59 +2264,51 @@
       "win_distribution": [
         {
           "wins": 3,
-          "probability": 0.502
+          "probability": 0.5027
         },
         {
           "wins": 4,
-          "probability": 0.498
+          "probability": 0.4974
         }
       ]
     },
     {
       "team": "South Alabama",
       "conference": "Sun Belt",
-      "avg_total_wins": 6.5565,
-      "avg_conference_wins": 4.5565,
+      "avg_total_wins": 7.0,
+      "avg_conference_wins": 5.0,
       "bowl_eligibility_pct": 1.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
       "lose_title_game_pct": 0.0,
       "win_distribution": [
         {
-          "wins": 6,
-          "probability": 0.4435
-        },
-        {
           "wins": 7,
-          "probability": 0.5565
+          "probability": 1.0
         }
       ]
     },
     {
       "team": "Ohio",
       "conference": "MAC",
-      "avg_total_wins": 8.4057,
-      "avg_conference_wins": 6.4058,
+      "avg_total_wins": 8.0,
+      "avg_conference_wins": 6.0,
       "bowl_eligibility_pct": 1.0,
-      "make_title_game_pct": 0.3561,
-      "conference_title_pct": 0.1615,
-      "lose_title_game_pct": 0.1946,
+      "make_title_game_pct": 0.0,
+      "conference_title_pct": 0.0,
+      "lose_title_game_pct": 0.0,
       "win_distribution": [
         {
           "wins": 8,
-          "probability": 0.5942
-        },
-        {
-          "wins": 9,
-          "probability": 0.4057
+          "probability": 1.0
         }
       ]
     },
     {
       "team": "Florida International",
       "conference": "CUSA",
-      "avg_total_wins": 4.814,
-      "avg_conference_wins": 2.814,
+      "avg_total_wins": 4.818,
+      "avg_conference_wins": 2.818,
       "bowl_eligibility_pct": 0.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -2428,19 +2316,19 @@
       "win_distribution": [
         {
           "wins": 4,
-          "probability": 0.186
+          "probability": 0.182
         },
         {
           "wins": 5,
-          "probability": 0.814
+          "probability": 0.818
         }
       ]
     },
     {
       "team": "Coastal Carolina",
       "conference": "Sun Belt",
-      "avg_total_wins": 4.1354,
-      "avg_conference_wins": 3.1355,
+      "avg_total_wins": 4.1349,
+      "avg_conference_wins": 3.1349,
       "bowl_eligibility_pct": 0.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -2448,19 +2336,19 @@
       "win_distribution": [
         {
           "wins": 4,
-          "probability": 0.8646
+          "probability": 0.8651
         },
         {
           "wins": 5,
-          "probability": 0.1354
+          "probability": 0.1348
         }
       ]
     },
     {
       "team": "Rice",
       "conference": "American",
-      "avg_total_wins": 2.2654,
-      "avg_conference_wins": 1.2653,
+      "avg_total_wins": 2.2613,
+      "avg_conference_wins": 1.2613,
       "bowl_eligibility_pct": 0.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -2468,59 +2356,51 @@
       "win_distribution": [
         {
           "wins": 2,
-          "probability": 0.7347
+          "probability": 0.7387
         },
         {
           "wins": 3,
-          "probability": 0.2653
+          "probability": 0.2613
         }
       ]
     },
     {
       "team": "Eastern Michigan",
       "conference": "MAC",
-      "avg_total_wins": 4.6827,
-      "avg_conference_wins": 3.6827,
+      "avg_total_wins": 5.0,
+      "avg_conference_wins": 4.0,
       "bowl_eligibility_pct": 0.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
       "lose_title_game_pct": 0.0,
       "win_distribution": [
         {
-          "wins": 4,
-          "probability": 0.3173
-        },
-        {
           "wins": 5,
-          "probability": 0.6827
+          "probability": 1.0
         }
       ]
     },
     {
       "team": "San Jose State",
       "conference": "MW",
-      "avg_total_wins": 5.223,
+      "avg_total_wins": 5.0,
       "avg_conference_wins": 3.0,
-      "bowl_eligibility_pct": 0.223,
+      "bowl_eligibility_pct": 0.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
       "lose_title_game_pct": 0.0,
       "win_distribution": [
         {
           "wins": 5,
-          "probability": 0.777
-        },
-        {
-          "wins": 6,
-          "probability": 0.223
+          "probability": 1.0
         }
       ]
     },
     {
       "team": "New Mexico State",
       "conference": "CUSA",
-      "avg_total_wins": 3.389,
-      "avg_conference_wins": 2.389,
+      "avg_total_wins": 3.3901,
+      "avg_conference_wins": 2.3901,
       "bowl_eligibility_pct": 0.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -2528,19 +2408,19 @@
       "win_distribution": [
         {
           "wins": 3,
-          "probability": 0.611
+          "probability": 0.6099
         },
         {
           "wins": 4,
-          "probability": 0.389
+          "probability": 0.3901
         }
       ]
     },
     {
       "team": "UAB",
       "conference": "American",
-      "avg_total_wins": 6.2165,
-      "avg_conference_wins": 4.2165,
+      "avg_total_wins": 6.2143,
+      "avg_conference_wins": 4.2143,
       "bowl_eligibility_pct": 1.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -2548,19 +2428,19 @@
       "win_distribution": [
         {
           "wins": 6,
-          "probability": 0.7835
+          "probability": 0.7857
         },
         {
           "wins": 7,
-          "probability": 0.2165
+          "probability": 0.2143
         }
       ]
     },
     {
       "team": "Northern Illinois",
       "conference": "MW",
-      "avg_total_wins": 0.5919,
-      "avg_conference_wins": 0.5919,
+      "avg_total_wins": 0.5907,
+      "avg_conference_wins": 0.5907,
       "bowl_eligibility_pct": 0.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -2568,19 +2448,19 @@
       "win_distribution": [
         {
           "wins": 0,
-          "probability": 0.4081
+          "probability": 0.4093
         },
         {
           "wins": 1,
-          "probability": 0.5919
+          "probability": 0.5907
         }
       ]
     },
     {
       "team": "Missouri State",
       "conference": "CUSA",
-      "avg_total_wins": 4.0842,
-      "avg_conference_wins": 3.0842,
+      "avg_total_wins": 4.0868,
+      "avg_conference_wins": 3.0867,
       "bowl_eligibility_pct": 0.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -2588,78 +2468,18 @@
       "win_distribution": [
         {
           "wins": 4,
-          "probability": 0.9159
+          "probability": 0.9133
         },
         {
           "wins": 5,
-          "probability": 0.0842
+          "probability": 0.0867
         }
       ]
     },
     {
       "team": "Akron",
       "conference": "MAC",
-      "avg_total_wins": 2.2489,
-      "avg_conference_wins": 1.2489,
-      "bowl_eligibility_pct": 0.0,
-      "make_title_game_pct": 0.0,
-      "conference_title_pct": 0.0,
-      "lose_title_game_pct": 0.0,
-      "win_distribution": [
-        {
-          "wins": 2,
-          "probability": 0.7511
-        },
-        {
-          "wins": 3,
-          "probability": 0.2488
-        }
-      ]
-    },
-    {
-      "team": "Kent State",
-      "conference": "MAC",
-      "avg_total_wins": 3.3173,
-      "avg_conference_wins": 2.3173,
-      "bowl_eligibility_pct": 0.0,
-      "make_title_game_pct": 0.0,
-      "conference_title_pct": 0.0,
-      "lose_title_game_pct": 0.0,
-      "win_distribution": [
-        {
-          "wins": 3,
-          "probability": 0.6827
-        },
-        {
-          "wins": 4,
-          "probability": 0.3173
-        }
-      ]
-    },
-    {
-      "team": "UTEP",
-      "conference": "MW",
-      "avg_total_wins": 1.4081,
-      "avg_conference_wins": 0.4081,
-      "bowl_eligibility_pct": 0.0,
-      "make_title_game_pct": 0.0,
-      "conference_title_pct": 0.0,
-      "lose_title_game_pct": 0.0,
-      "win_distribution": [
-        {
-          "wins": 1,
-          "probability": 0.5919
-        },
-        {
-          "wins": 2,
-          "probability": 0.4081
-        }
-      ]
-    },
-    {
-      "team": "Sacramento State",
-      "conference": "MAC",
-      "avg_total_wins": 2.1278,
+      "avg_total_wins": 2.0,
       "avg_conference_wins": 1.0,
       "bowl_eligibility_pct": 0.0,
       "make_title_game_pct": 0.0,
@@ -2668,19 +2488,15 @@
       "win_distribution": [
         {
           "wins": 2,
-          "probability": 0.8722
-        },
-        {
-          "wins": 3,
-          "probability": 0.1278
+          "probability": 1.0
         }
       ]
     },
     {
-      "team": "Southern Miss",
-      "conference": "Sun Belt",
-      "avg_total_wins": 3.3782,
-      "avg_conference_wins": 2.3782,
+      "team": "Kent State",
+      "conference": "MAC",
+      "avg_total_wins": 3.0,
+      "avg_conference_wins": 2.0,
       "bowl_eligibility_pct": 0.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -2688,19 +2504,35 @@
       "win_distribution": [
         {
           "wins": 3,
-          "probability": 0.6218
-        },
-        {
-          "wins": 4,
-          "probability": 0.3782
+          "probability": 1.0
         }
       ]
     },
     {
-      "team": "UL-Monroe",
-      "conference": "Sun Belt",
-      "avg_total_wins": 2.3411,
-      "avg_conference_wins": 2.3411,
+      "team": "UTEP",
+      "conference": "MW",
+      "avg_total_wins": 1.4092,
+      "avg_conference_wins": 0.4093,
+      "bowl_eligibility_pct": 0.0,
+      "make_title_game_pct": 0.0,
+      "conference_title_pct": 0.0,
+      "lose_title_game_pct": 0.0,
+      "win_distribution": [
+        {
+          "wins": 1,
+          "probability": 0.5907
+        },
+        {
+          "wins": 2,
+          "probability": 0.4093
+        }
+      ]
+    },
+    {
+      "team": "Sacramento State",
+      "conference": "MAC",
+      "avg_total_wins": 2.1326,
+      "avg_conference_wins": 1.0,
       "bowl_eligibility_pct": 0.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -2708,39 +2540,19 @@
       "win_distribution": [
         {
           "wins": 2,
-          "probability": 0.6589
+          "probability": 0.8673
         },
         {
           "wins": 3,
-          "probability": 0.3412
+          "probability": 0.1326
         }
       ]
     },
     {
-      "team": "Georgia State",
+      "team": "Southern Miss",
       "conference": "Sun Belt",
-      "avg_total_wins": 5.3521,
-      "avg_conference_wins": 2.3521,
-      "bowl_eligibility_pct": 0.3521,
-      "make_title_game_pct": 0.0,
-      "conference_title_pct": 0.0,
-      "lose_title_game_pct": 0.0,
-      "win_distribution": [
-        {
-          "wins": 5,
-          "probability": 0.6479
-        },
-        {
-          "wins": 6,
-          "probability": 0.3521
-        }
-      ]
-    },
-    {
-      "team": "Ball State",
-      "conference": "MAC",
-      "avg_total_wins": 3.3676,
-      "avg_conference_wins": 2.3676,
+      "avg_total_wins": 3.3828,
+      "avg_conference_wins": 2.3828,
       "bowl_eligibility_pct": 0.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -2748,19 +2560,79 @@
       "win_distribution": [
         {
           "wins": 3,
-          "probability": 0.6323
+          "probability": 0.6171
         },
         {
           "wins": 4,
-          "probability": 0.3676
+          "probability": 0.3829
+        }
+      ]
+    },
+    {
+      "team": "UL-Monroe",
+      "conference": "Sun Belt",
+      "avg_total_wins": 2.3305,
+      "avg_conference_wins": 2.3305,
+      "bowl_eligibility_pct": 0.0,
+      "make_title_game_pct": 0.0,
+      "conference_title_pct": 0.0,
+      "lose_title_game_pct": 0.0,
+      "win_distribution": [
+        {
+          "wins": 2,
+          "probability": 0.6695
+        },
+        {
+          "wins": 3,
+          "probability": 0.3305
+        }
+      ]
+    },
+    {
+      "team": "Georgia State",
+      "conference": "Sun Belt",
+      "avg_total_wins": 5.3532,
+      "avg_conference_wins": 2.3532,
+      "bowl_eligibility_pct": 0.3532,
+      "make_title_game_pct": 0.0,
+      "conference_title_pct": 0.0,
+      "lose_title_game_pct": 0.0,
+      "win_distribution": [
+        {
+          "wins": 5,
+          "probability": 0.6468
+        },
+        {
+          "wins": 6,
+          "probability": 0.3532
+        }
+      ]
+    },
+    {
+      "team": "Ball State",
+      "conference": "MAC",
+      "avg_total_wins": 3.3628,
+      "avg_conference_wins": 2.3628,
+      "bowl_eligibility_pct": 0.0,
+      "make_title_game_pct": 0.0,
+      "conference_title_pct": 0.0,
+      "lose_title_game_pct": 0.0,
+      "win_distribution": [
+        {
+          "wins": 3,
+          "probability": 0.6372
+        },
+        {
+          "wins": 4,
+          "probability": 0.3628
         }
       ]
     },
     {
       "team": "Middle Tennessee",
       "conference": "CUSA",
-      "avg_total_wins": 6.611,
-      "avg_conference_wins": 4.611,
+      "avg_total_wins": 6.6099,
+      "avg_conference_wins": 4.6099,
       "bowl_eligibility_pct": 1.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -2768,19 +2640,19 @@
       "win_distribution": [
         {
           "wins": 6,
-          "probability": 0.389
+          "probability": 0.3901
         },
         {
           "wins": 7,
-          "probability": 0.611
+          "probability": 0.6099
         }
       ]
     },
     {
       "team": "Sam Houston",
       "conference": "CUSA",
-      "avg_total_wins": 1.186,
-      "avg_conference_wins": 0.186,
+      "avg_total_wins": 1.182,
+      "avg_conference_wins": 0.182,
       "bowl_eligibility_pct": 0.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -2788,39 +2660,39 @@
       "win_distribution": [
         {
           "wins": 1,
-          "probability": 0.814
+          "probability": 0.818
         },
         {
           "wins": 2,
-          "probability": 0.186
+          "probability": 0.182
         }
       ]
     },
     {
       "team": "Massachusetts",
       "conference": "MAC",
-      "avg_total_wins": 5.502,
-      "avg_conference_wins": 2.502,
-      "bowl_eligibility_pct": 0.502,
+      "avg_total_wins": 5.5027,
+      "avg_conference_wins": 2.5027,
+      "bowl_eligibility_pct": 0.5027,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
       "lose_title_game_pct": 0.0,
       "win_distribution": [
         {
           "wins": 5,
-          "probability": 0.498
+          "probability": 0.4974
         },
         {
           "wins": 6,
-          "probability": 0.502
+          "probability": 0.5027
         }
       ]
     },
     {
       "team": "Charlotte",
       "conference": "American",
-      "avg_total_wins": 1.1252,
-      "avg_conference_wins": 1.1252,
+      "avg_total_wins": 1.124,
+      "avg_conference_wins": 1.124,
       "bowl_eligibility_pct": 0.0,
       "make_title_game_pct": 0.0,
       "conference_title_pct": 0.0,
@@ -2828,11 +2700,11 @@
       "win_distribution": [
         {
           "wins": 1,
-          "probability": 0.8749
+          "probability": 0.876
         },
         {
           "wins": 2,
-          "probability": 0.1252
+          "probability": 0.124
         }
       ]
     }
@@ -2841,7 +2713,7 @@
     {
       "conference": "ACC",
       "num_teams": 17,
-      "average_strength": 5.9468,
+      "average_strength": 5.8997,
       "championship_game": {
         "date": "2026-12-05",
         "neutral_site": true,
@@ -2859,25 +2731,25 @@
     {
       "conference": "American",
       "num_teams": 14,
-      "average_strength": -5.788,
+      "average_strength": -5.7934,
       "championship_game": {
         "date": "2026-12-05",
         "neutral_site": false,
         "site_type": "Home/Host",
         "template": "AAC No. 2 at AAC No. 1",
         "projected_matchup": {
-          "away_team": "Memphis",
+          "away_team": "North Texas",
           "home_team": "UTSA"
         },
-        "projected_spread": -1.5,
-        "projected_total": 59.5,
-        "home_win_pct": 0.4425623670886927
+        "projected_spread": 1.9,
+        "projected_total": 59.8,
+        "home_win_pct": 0.5725610001160457
       }
     },
     {
       "conference": "B12",
       "num_teams": 16,
-      "average_strength": 8.7009,
+      "average_strength": 8.715,
       "championship_game": {
         "date": "2026-12-04",
         "neutral_site": true,
@@ -2887,15 +2759,15 @@
           "away_team": "Texas Tech",
           "home_team": "Utah"
         },
-        "projected_spread": 2.7,
+        "projected_spread": 2.4,
         "projected_total": 53.2,
-        "home_win_pct": 0.6023783030854877
+        "home_win_pct": 0.591273092090993
       }
     },
     {
       "conference": "B1G",
       "num_teams": 18,
-      "average_strength": 10.583,
+      "average_strength": 10.5789,
       "championship_game": {
         "date": "2026-12-05",
         "neutral_site": true,
@@ -2931,25 +2803,25 @@
     {
       "conference": "MAC",
       "num_teams": 13,
-      "average_strength": -14.8457,
+      "average_strength": -14.8342,
       "championship_game": {
         "date": "2026-12-05",
         "neutral_site": true,
         "site_type": "Neutral",
         "template": "MAC No. 2 at MAC No. 1",
         "projected_matchup": {
-          "away_team": "Toledo",
-          "home_team": "Western Michigan"
+          "away_team": "Buffalo",
+          "home_team": "Toledo"
         },
-        "projected_spread": -0.8,
-        "projected_total": 44.7,
-        "home_win_pct": 0.4692695513285567
+        "projected_spread": 8.0,
+        "projected_total": 44.2,
+        "home_win_pct": 0.7739531792866866
       }
     },
     {
       "conference": "MW",
       "num_teams": 10,
-      "average_strength": -8.3804,
+      "average_strength": -8.3729,
       "championship_game": {
         "date": "2026-12-05",
         "neutral_site": false,
@@ -2959,16 +2831,16 @@
           "away_team": "North Dakota State",
           "home_team": "New Mexico"
         },
-        "projected_spread": 5.7,
+        "projected_spread": 6.3,
         "projected_total": 51.0,
-        "home_win_pct": 0.7061842015185128,
+        "home_win_pct": 0.7249661472328346,
         "eligibility_note": "North Dakota State excluded: First-year Mountain West member; not eligible for 2026 MW title."
       }
     },
     {
       "conference": "PAC12",
       "num_teams": 8,
-      "average_strength": -1.6945,
+      "average_strength": -1.707,
       "championship_game": {
         "date": "2026-12-04",
         "neutral_site": false,
@@ -2978,15 +2850,15 @@
           "away_team": "Texas State",
           "home_team": "Boise State"
         },
-        "projected_spread": 6.4,
+        "projected_spread": 6.3,
         "projected_total": 61.1,
-        "home_win_pct": 0.7280230489882112
+        "home_win_pct": 0.7249661472328346
       }
     },
     {
       "conference": "SEC",
       "num_teams": 16,
-      "average_strength": 14.7595,
+      "average_strength": 14.7955,
       "championship_game": {
         "date": "2026-12-05",
         "neutral_site": true,
@@ -2996,15 +2868,15 @@
           "away_team": "Texas",
           "home_team": "Georgia"
         },
-        "projected_spread": 5.4,
+        "projected_spread": 5.5,
         "projected_total": 51.7,
-        "home_win_pct": 0.6965175550537138
+        "home_win_pct": 0.6997597020563492
       }
     },
     {
       "conference": "Sun Belt",
       "num_teams": 14,
-      "average_strength": -8.9293,
+      "average_strength": -8.9328,
       "championship_game": {
         "date": "2026-12-05",
         "neutral_site": false,
@@ -3014,9 +2886,9 @@
           "away_team": "Georgia Southern",
           "home_team": "Louisiana Tech"
         },
-        "projected_spread": 5.2,
+        "projected_spread": 5.3,
         "projected_total": 54.1,
-        "home_win_pct": 0.6899744811276125
+        "home_win_pct": 0.6932557447190044
       }
     }
   ]
