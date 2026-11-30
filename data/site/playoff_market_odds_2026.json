@@ -2,32 +2,56 @@
   "season": 2026,
   "book": "DraftKings",
   "jurisdiction": "Ohio",
-  "captured_at": "2026-11-23T10:21:56-05:00",
-  "capture_method": "manual_visual_capture",
+  "captured_at": "2026-11-30T10:02:00-05:00",
+  "capture_method": "user_provided_visual_capture",
+  "market_scope": "national_championship_only",
   "markets": {
     "quarterfinal": {
       "label": "Reach Quarterfinal",
       "slots": 8,
-      "source_url": "https://sportsbook.draftkings.com/leagues/football/ncaaf?category=futures&subcategory=college-football-playoff&nav_1=quarterfinal",
-      "prices": {"Utah":-1500,"Texas":-1000,"Miami-FL":-550,"Alabama":-500,"Wake Forest":-140,"Tennessee":-105,"Texas Tech":110,"Indiana":220,"Oregon":220,"BYU":300,"Iowa":400,"UCLA":800,"Boise State":1200,"USC":1600,"UTSA":10000,"Liberty":12000,"New Mexico":12000,"Louisiana Tech":15000,"Louisville":40000}
+      "status": "UNAVAILABLE_NOT_LISTED",
+      "source_url": "https://sportsbook.draftkings.com/leagues/football/ncaaf?category=futures&subcategory=college-football-playoff",
+      "prices": {}
     },
     "semifinal": {
       "label": "Reach Semifinal",
       "slots": 4,
-      "source_url": "https://sportsbook.draftkings.com/leagues/football/ncaaf?category=futures&subcategory=college-football-playoff&nav_1=semifinal",
-      "prices": {"Georgia":-320,"Notre Dame":-190,"Texas":-115,"Utah":120,"Alabama":120,"Miami-FL":130,"Wake Forest":290,"Tennessee":450,"Texas Tech":500,"Indiana":650,"Oregon":700,"BYU":1000,"Iowa":1300,"UCLA":3000,"USC":5000,"Boise State":8000,"Liberty":50000,"UTSA":50000,"New Mexico":50000,"Louisville":60000,"Louisiana Tech":60000}
+      "status": "UNAVAILABLE_NOT_LISTED",
+      "source_url": "https://sportsbook.draftkings.com/leagues/football/ncaaf?category=futures&subcategory=college-football-playoff",
+      "prices": {}
     },
     "championship": {
       "label": "Reach Championship",
       "slots": 2,
-      "source_url": "https://sportsbook.draftkings.com/leagues/football/ncaaf?category=futures&subcategory=college-football-playoff&nav_1=championship-game",
-      "prices": {"Georgia":-120,"Notre Dame":158,"Texas":260,"Alabama":295,"Miami-FL":400,"Utah":480,"Wake Forest":750,"Tennessee":1200,"Indiana":1600,"Texas Tech":1600,"Oregon":1600,"BYU":2500,"Iowa":3300,"USC":10000,"UCLA":13000,"Boise State":30000,"Louisville":80000,"New Mexico":100000,"Louisiana Tech":100000,"Liberty":100000,"UTSA":100000}
+      "status": "UNAVAILABLE_NOT_LISTED",
+      "source_url": "https://sportsbook.draftkings.com/leagues/football/ncaaf?category=futures&subcategory=college-football-playoff",
+      "prices": {}
     },
     "title": {
       "label": "Win Championship",
       "slots": 1,
+      "status": "CURRENT_VISUAL_CAPTURE",
       "source_url": "https://sportsbook.draftkings.com/leagues/football/ncaaf?category=futures&subcategory=champion&nav_1=national-championship",
-      "prices": {"Georgia":190,"Notre Dame":390,"Alabama":600,"Texas":650,"Miami-FL":1100,"Tennessee":2000,"Oregon":2200,"Wake Forest":2200,"Indiana":2300,"Utah":2900,"Texas Tech":7000,"BYU":11000,"Iowa":13000,"USC":19000,"UCLA":20000,"Boise State":60000,"Louisville":100000,"New Mexico":200000,"Louisiana Tech":200000,"UTSA":200000,"Liberty":200000}
+      "prices": {
+        "Georgia": 150,
+        "Notre Dame": 350,
+        "Texas": 600,
+        "Miami-FL": 1000,
+        "Indiana": 2000,
+        "Tennessee": 2100,
+        "Wake Forest": 2200,
+        "Utah": 2300,
+        "Alabama": 3500,
+        "Iowa": 5000,
+        "Texas Tech": 5000,
+        "BYU": 6000,
+        "USC": 20000,
+        "UCLA": 25000,
+        "Boise State": 50000,
+        "New Mexico": 150000,
+        "UTSA": 200000,
+        "Liberty": 200000
+      }
     }
   }
 }

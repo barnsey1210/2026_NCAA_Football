@@ -59,8 +59,8 @@ class PlayoffCustomModeTest(unittest.TestCase):
         page = (ROOT / "playoff_v2.html").read_text()
         self.assertIn("playoff_custom.css", page)
         self.assertIn("playoff_custom.js", page)
-        self.assertIn("playoff_custom.css?v=cfp-custom-v31", page)
-        self.assertIn("playoff_custom.js?v=cfp-custom-v31", page)
+        self.assertIn("playoff_custom.css?v=cfp-custom-v32", page)
+        self.assertIn("playoff_custom.js?v=cfp-custom-v32", page)
         self.assertIn("Projected CFP Field", page)
         self.assertIn("P.projected_field", page)
         self.assertIn("document.getElementById('rankings')", page)
@@ -93,7 +93,7 @@ class PlayoffCustomModeTest(unittest.TestCase):
             "refreshOdds",
             "Current Market Odds",
             "marketFairProbabilities",
-            "Market % is proportional de-vigged probability",
+            "Model advancement probabilities remain available for every round",
             "playoff_market_odds_2026.json",
         ):
             self.assertIn(marker, self.js)
@@ -106,10 +106,12 @@ class PlayoffCustomModeTest(unittest.TestCase):
         self.assertEqual(market["book"], "DraftKings")
         self.assertEqual(set(market["markets"]), {"quarterfinal", "semifinal", "championship", "title"})
         self.assertEqual([market["markets"][x]["slots"] for x in ("quarterfinal", "semifinal", "championship", "title")], [8, 4, 2, 1])
-        self.assertEqual(market["captured_at"][:10], "2026-11-23")
-        self.assertEqual(market["capture_method"], "manual_visual_capture")
-        self.assertEqual(market["markets"]["title"]["prices"]["Georgia"], 190)
-        self.assertEqual(market["markets"]["quarterfinal"]["prices"]["Utah"], -1500)
+        self.assertEqual(market["captured_at"][:10], "2026-11-30")
+        self.assertEqual(market["capture_method"], "user_provided_visual_capture")
+        self.assertEqual(market["markets"]["title"]["prices"]["Georgia"], 150)
+        self.assertEqual(market["markets"]["quarterfinal"]["status"], "UNAVAILABLE_NOT_LISTED")
+        self.assertEqual(market["markets"]["quarterfinal"]["prices"], {})
+        self.assertIn("NO CURRENT MARKET", self.js)
         for marker in ("edgeCell", "edge-positive", "edge-negative", "Edge</th>", "marketEdge"):
             self.assertIn(marker, self.js)
 
@@ -167,6 +169,8 @@ class PlayoffCustomModeTest(unittest.TestCase):
     def test_weekly_committee_snapshot_and_top_twenty_market_contract(self):
         snapshot = json.loads((ROOT / "data/site/cfp_committee_rankings_2026.json").read_text())
         self.assertEqual(snapshot["poll"], "Playoff Committee Rankings")
+        self.assertEqual(snapshot["week"], 13)
+        self.assertEqual(snapshot["ranking_date"], "2026-11-24")
         self.assertEqual(len(snapshot["rankings"]), 25)
         self.assertEqual(len(snapshot["field"]), 12)
         self.assertEqual(len(snapshot["next_out"]), 8)
@@ -223,9 +227,9 @@ class PlayoffCustomModeTest(unittest.TestCase):
 
     def test_current_committee_field_is_the_custom_default(self):
         module = self.js
-        for seed, team in enumerate(("Georgia", "Utah", "Alabama", "UCLA", "Texas", "Notre Dame", "Miami-FL", "Indiana", "Tennessee", "BYU", "Wake Forest", "Boise State"), 1):
+        for seed, team in enumerate(("Georgia", "Utah", "Texas", "Notre Dame", "Tennessee", "Alabama", "Miami-FL", "Wake Forest", "UCLA", "BYU", "Texas Tech", "Boise State"), 1):
             self.assertIn(f"{seed}:'{team}'", module)
-        for team in ("Texas Tech", "Oregon", "Ohio State", "Iowa", "Kentucky", "USC", "Arizona", "Houston"):
+        for team in ("Oregon", "Iowa", "Indiana", "USC", "Arizona", "Oklahoma", "Houston", "Louisville"):
             self.assertIn(f"'{team}'", module)
 
 
