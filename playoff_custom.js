@@ -16,8 +16,8 @@ const GAME_DEFS=[
  {id:'championship',round:'championship',a:{winner:'sf_1'},b:{winner:'sf_2'},next:null,label:'National Championship'}
 ];
 const ROUND_LABELS={first:'First Round',quarterfinal:'Quarterfinals',semifinal:'Semifinals',championship:'Championship'};
-const CURRENT_CFP_FIELD={1:'Georgia',2:'Utah',3:'Texas',4:'Notre Dame',5:'Tennessee',6:'Alabama',7:'Miami-FL',8:'Wake Forest',9:'UCLA',10:'BYU',11:'Texas Tech',12:'Boise State'};
-const CURRENT_CFP_NEXT_OUT=['Oregon','Iowa','Indiana','USC','Arizona','Oklahoma','Houston','Louisville'];
+const CURRENT_CFP_FIELD={1:'Georgia',2:'Utah',3:'Texas',4:'Notre Dame',5:'Tennessee',6:'Miami-FL',7:'Wake Forest',8:'BYU',9:'Texas Tech',10:'Iowa',11:'Indiana',12:'Boise State'};
+const CURRENT_CFP_NEXT_OUT=['USC','Alabama','UCLA','Oklahoma','Arizona','Oregon','Houston','Florida'];
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function modelSeeds(model){const out={};for(const row of model.projected_field||[])out[Number(row.seed)]=row.team||'';return out}
 function currentCfpSeeds(snapshot){if(snapshot?.field?.length)return Object.fromEntries(snapshot.field.map(row=>[Number(row.seed),row.team]));return{...CURRENT_CFP_FIELD}}
