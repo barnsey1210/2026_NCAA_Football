@@ -1,56 +1,63 @@
 {
   "season": 2026,
-  "book": "DraftKings",
+  "book": "FanDuel",
   "jurisdiction": "Ohio",
-  "captured_at": "2026-11-30T10:02:00-05:00",
+  "captured_at": "2026-12-03T08:18:57-05:00",
   "capture_method": "user_provided_visual_capture",
-  "market_scope": "national_championship_only",
+  "market_scope": "reach_championship_and_national_championship",
   "markets": {
     "quarterfinal": {
       "label": "Reach Quarterfinal",
       "slots": 8,
       "status": "UNAVAILABLE_NOT_LISTED",
-      "source_url": "https://sportsbook.draftkings.com/leagues/football/ncaaf?category=futures&subcategory=college-football-playoff",
+      "source_url": "https://sportsbook.fanduel.com/navigation/ncaaf",
       "prices": {}
     },
     "semifinal": {
       "label": "Reach Semifinal",
       "slots": 4,
       "status": "UNAVAILABLE_NOT_LISTED",
-      "source_url": "https://sportsbook.draftkings.com/leagues/football/ncaaf?category=futures&subcategory=college-football-playoff",
+      "source_url": "https://sportsbook.fanduel.com/navigation/ncaaf",
       "prices": {}
     },
     "championship": {
       "label": "Reach Championship",
       "slots": 2,
-      "status": "UNAVAILABLE_NOT_LISTED",
-      "source_url": "https://sportsbook.draftkings.com/leagues/football/ncaaf?category=futures&subcategory=college-football-playoff",
-      "prices": {}
+      "status": "CURRENT_VISUAL_CAPTURE",
+      "source_url": "https://sportsbook.fanduel.com/navigation/ncaaf",
+      "prices": {
+        "Georgia": -150,
+        "Notre Dame": 150,
+        "Texas": 270,
+        "Miami-FL": 350,
+        "Tennessee": 600,
+        "Utah": 700,
+        "Wake Forest": 700,
+        "Indiana": 700,
+        "Iowa": 1300,
+        "Texas Tech": 1500,
+        "BYU": 1500,
+        "Boise State": 12500
+      }
     },
     "title": {
       "label": "Win Championship",
       "slots": 1,
       "status": "CURRENT_VISUAL_CAPTURE",
-      "source_url": "https://sportsbook.draftkings.com/leagues/football/ncaaf?category=futures&subcategory=champion&nav_1=national-championship",
+      "source_url": "https://sportsbook.fanduel.com/navigation/ncaaf",
       "prices": {
-        "Georgia": 150,
-        "Notre Dame": 350,
-        "Texas": 600,
-        "Miami-FL": 1000,
-        "Indiana": 2000,
-        "Tennessee": 2100,
-        "Wake Forest": 2200,
-        "Utah": 2300,
-        "Alabama": 3500,
-        "Iowa": 5000,
-        "Texas Tech": 5000,
-        "BYU": 6000,
-        "USC": 20000,
-        "UCLA": 25000,
-        "Boise State": 50000,
-        "New Mexico": 150000,
-        "UTSA": 200000,
-        "Liberty": 200000
+        "Georgia": 125,
+        "Notre Dame": 310,
+        "Texas": 700,
+        "Miami-FL": 850,
+        "Tennessee": 1600,
+        "Indiana": 1600,
+        "Wake Forest": 1800,
+        "Utah": 2200,
+        "Iowa": 3500,
+        "Texas Tech": 4000,
+        "BYU": 5000,
+        "Boise State": 25000
       }
     }
   }

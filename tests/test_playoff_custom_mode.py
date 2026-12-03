@@ -59,8 +59,8 @@ class PlayoffCustomModeTest(unittest.TestCase):
         page = (ROOT / "playoff_v2.html").read_text()
         self.assertIn("playoff_custom.css", page)
         self.assertIn("playoff_custom.js", page)
-        self.assertIn("playoff_custom.css?v=cfp-custom-v33", page)
-        self.assertIn("playoff_custom.js?v=cfp-custom-v33", page)
+        self.assertIn("playoff_custom.css?v=cfp-custom-v34", page)
+        self.assertIn("playoff_custom.js?v=cfp-custom-v34", page)
         self.assertIn("Projected CFP Field", page)
         self.assertIn("P.projected_field", page)
         self.assertIn("document.getElementById('rankings')", page)
@@ -93,7 +93,7 @@ class PlayoffCustomModeTest(unittest.TestCase):
             "refreshOdds",
             "Current Market Odds",
             "marketFairProbabilities",
-            "Model advancement probabilities remain available for every round",
+            "Model advancement probabilities are available for every round",
             "playoff_market_odds_2026.json",
         ):
             self.assertIn(marker, self.js)
@@ -103,12 +103,14 @@ class PlayoffCustomModeTest(unittest.TestCase):
 
     def test_market_snapshot_and_round_edge_contract(self):
         market = json.loads((ROOT / "data/site/playoff_market_odds_2026.json").read_text())
-        self.assertEqual(market["book"], "DraftKings")
+        self.assertEqual(market["book"], "FanDuel")
         self.assertEqual(set(market["markets"]), {"quarterfinal", "semifinal", "championship", "title"})
         self.assertEqual([market["markets"][x]["slots"] for x in ("quarterfinal", "semifinal", "championship", "title")], [8, 4, 2, 1])
-        self.assertEqual(market["captured_at"][:10], "2026-11-30")
+        self.assertEqual(market["captured_at"][:10], "2026-12-03")
         self.assertEqual(market["capture_method"], "user_provided_visual_capture")
-        self.assertEqual(market["markets"]["title"]["prices"]["Georgia"], 150)
+        self.assertEqual(market["markets"]["title"]["prices"]["Georgia"], 125)
+        self.assertEqual(market["markets"]["championship"]["prices"]["Georgia"], -150)
+        self.assertEqual(len(market["markets"]["championship"]["prices"]), 12)
         self.assertEqual(market["markets"]["quarterfinal"]["status"], "UNAVAILABLE_NOT_LISTED")
         self.assertEqual(market["markets"]["quarterfinal"]["prices"], {})
         self.assertIn("NO CURRENT MARKET", self.js)
