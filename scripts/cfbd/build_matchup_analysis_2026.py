@@ -21,7 +21,7 @@ BRAND_COLORS = ROOT / "data/canonical/espn_team_brand_colors.json"
 RATINGS = ROOT / "data/site/ratings_view.json"
 MODEL_FIT = ROOT / "data/site/team_game_evaluations_2026.json"
 MARKET_MATRIX = ROOT / "data/site/war_room_market_matrix.json"
-MATCHUPS_VIEW = ROOT / "data/site/matchups_public_view.json"
+MATCHUPS_VIEW = ROOT / "data/site/matchups_view.json"
 SITE_TO_CFBD = {
     "Appalachian State": "App State",
     "Central Florida": "UCF",
