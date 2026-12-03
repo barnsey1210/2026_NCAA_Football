@@ -11,7 +11,7 @@ from statistics import mean
 
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_AUDIT = ROOT / "research/cfbd_tier1_adjusted_preview_audit_2026w12"
+DEFAULT_AUDIT = ROOT / "data/canonical/cfbd_matchup_analysis_sources_2026"
 OUT = ROOT / "data/site/matchup_analysis_2026.json"
 PROFILE_OVERLAYS = ROOT / "data/canonical/matchup_analysis_profile_overlays_2026.json"
 CFBDEPTH_TEAMS = ROOT / "data/site/cfbdepth_teams_2026.json"
@@ -122,9 +122,10 @@ def main():
     parser.add_argument("--audit-dir", type=Path, default=DEFAULT_AUDIT)
     parser.add_argument("--adjusted", type=Path)
     parser.add_argument("--advanced", type=Path)
-    parser.add_argument("--passing", type=Path, required=True)
-    parser.add_argument("--rushing", type=Path, required=True)
-    parser.add_argument("--kicking", type=Path, required=True)
+    parser.add_argument("--passing", type=Path, default=DEFAULT_AUDIT / "related/wepa_players_passing_2026.json")
+    parser.add_argument("--rushing", type=Path, default=DEFAULT_AUDIT / "related/wepa_players_rushing_2026.json")
+    parser.add_argument("--kicking", type=Path, default=DEFAULT_AUDIT / "related/wepa_players_kicking_2026.json")
+    parser.add_argument("--through-week", type=int, default=13)
     parser.add_argument("--output", type=Path, default=OUT)
     args = parser.parse_args()
 
@@ -203,7 +204,7 @@ def main():
         SITE_TO_CFBD.get(row["team"], row["team"]): row
         for row in model_fit_source.get("team_aggregates", [])
     }
-    recent_games = completed_games_by_team(model_fit_source.get("team_games", []), 11)
+    recent_games = completed_games_by_team(model_fit_source.get("team_games", []), args.through_week)
     last2_rank = rank_rows(
         [{"team": team, "value": rolling_average(rows, 2)} for team, rows in recent_games.items()],
         "value",
@@ -223,7 +224,7 @@ def main():
     games_payload = load(MARKET_MATRIX)
     scheduled_counts = defaultdict(int)
     for game in games_payload.get("games", []):
-        if (game.get("week") or 999) <= 11:
+        if (game.get("week") or 999) <= args.through_week:
             scheduled_counts[SITE_TO_CFBD.get(game["away_team"], game["away_team"])] += 1
             scheduled_counts[SITE_TO_CFBD.get(game["home_team"], game["home_team"])] += 1
     pace_rows = []
@@ -403,7 +404,7 @@ def main():
         "schema_version": "matchup-analysis-v1",
         "built_at": datetime.now(timezone.utc).isoformat(),
         "season": 2026,
-        "through_week": 11,
+            "through_week": args.through_week,
         "rank_policy": {
             "teams": "ordinal rank among 138 FBS teams within the same offense/defense metric",
             "players": "ordinal rank within the same CFBD metric and listed position among qualified players",
