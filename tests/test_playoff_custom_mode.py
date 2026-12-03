@@ -59,8 +59,8 @@ class PlayoffCustomModeTest(unittest.TestCase):
         page = (ROOT / "playoff_v2.html").read_text()
         self.assertIn("playoff_custom.css", page)
         self.assertIn("playoff_custom.js", page)
-        self.assertIn("playoff_custom.css?v=cfp-custom-v34", page)
-        self.assertIn("playoff_custom.js?v=cfp-custom-v34", page)
+        self.assertIn("playoff_custom.css?v=cfp-custom-v35", page)
+        self.assertIn("playoff_custom.js?v=cfp-custom-v35", page)
         self.assertIn("Projected CFP Field", page)
         self.assertIn("P.projected_field", page)
         self.assertIn("document.getElementById('rankings')", page)
@@ -114,8 +114,10 @@ class PlayoffCustomModeTest(unittest.TestCase):
         self.assertEqual(market["markets"]["quarterfinal"]["status"], "UNAVAILABLE_NOT_LISTED")
         self.assertEqual(market["markets"]["quarterfinal"]["prices"], {})
         self.assertIn("NO CURRENT MARKET", self.js)
-        for marker in ("edgeCell", "edge-positive", "edge-negative", "Edge</th>", "marketEdge"):
+        for marker in ("edgeCell", "edge-positive", "edge-negative", "marketEdge"):
             self.assertIn(marker, self.js)
+        self.assertIn("Edge / Mkt", self.js)
+        self.assertIn("${displayAmerican(price)}</small>", self.js)
 
     def test_drag_swap_inline_lines_and_variable_simulated_scores(self):
         for marker in ("swapSeeds", "drag-handle", "data-seed-row", "simulateGame", "normalRandom", "state.scores", "2000/(events.length+4)", "notre-dame", "Number(a.overall_rank)-Number(b.overall_rank)"):
