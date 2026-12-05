@@ -16,7 +16,7 @@ class BowlCommandCenterTest(unittest.TestCase):
 
     def test_bowl_board_is_loaded_as_one_scope(self):
         self.assertEqual(self.board["week_label"], "Bowls")
-        self.assertGreaterEqual(len(self.board["games"]), 40)
+        self.assertGreaterEqual(len(self.board["games"]), 39)
         rows = [row for row in self.matrix["games"] if str(row.get("week")) == "99"]
         self.assertEqual(len(rows), len(self.board["games"]))
         self.assertTrue(all(row.get("bowl_name") for row in rows))
@@ -25,6 +25,17 @@ class BowlCommandCenterTest(unittest.TestCase):
         if self.board["board_status"] == "PROJECTED":
             self.assertTrue(all(row["assignment_status"] == "PROJECTED" for row in self.board["games"]))
         self.assertIn("PROJECTED", self.page)
+
+    def test_confirmed_puerto_rico_bowl_replaces_projections(self):
+        rows = [row for row in self.board["games"] if "Puerto Rico Bowl" in row["bowl_name"]]
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["away_team"], "Delaware")
+        self.assertEqual(rows[0]["home_team"], "Miami-OH")
+        self.assertEqual(rows[0]["kickoff_time"], "2026-12-22T18:30:00Z")
+        self.assertEqual(rows[0]["assignment_status"], "OFFICIAL")
+        teams = [team for row in self.board["games"] for team in (row["away_team"], row["home_team"])]
+        self.assertEqual(teams.count("Miami-OH"), 1)
+        self.assertEqual(teams.count("Delaware"), 1)
 
     def test_portal_counts_cover_every_bowl_team(self):
         requested = self.portal["coverage"]["requested"]

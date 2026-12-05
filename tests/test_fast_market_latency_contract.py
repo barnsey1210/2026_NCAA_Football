@@ -34,7 +34,20 @@ class FastMarketLatencyContractTests(unittest.TestCase):
             )
             self.assertEqual(start, datetime(2026, 10, 2, tzinfo=timezone.utc))
             self.assertEqual(latest, datetime(2026, 12, 12, 20, tzinfo=timezone.utc))
-            self.assertEqual(end, datetime(2026, 12, 13, 20, tzinfo=timezone.utc))
+            self.assertEqual(end, datetime(2027, 1, 4, 5, tzinfo=timezone.utc))
+
+    def test_horizon_keeps_later_cfp_dates_beyond_january_third(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            schedule = Path(tmp) / "schedule.json"
+            schedule.write_text(json.dumps({"games": [
+                {"start_date": "2027-01-11T00:30:00Z"},
+            ]}))
+            _, end, latest = remaining_season_horizon(
+                schedule,
+                now=datetime(2026, 12, 5, tzinfo=timezone.utc),
+            )
+            self.assertEqual(latest, datetime(2027, 1, 11, 0, 30, tzinfo=timezone.utc))
+            self.assertEqual(end, datetime(2027, 1, 12, 0, 30, tzinfo=timezone.utc))
 
     def test_every_fast_pull_records_durable_history(self):
         source = (ROOT / "scripts/war_room/run_fast_market_refresh.py").read_text()

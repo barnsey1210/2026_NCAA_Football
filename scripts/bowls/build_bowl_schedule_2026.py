@@ -14,6 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "data/canonical/bowl_schedule_2026.json"
 CFBD = ROOT / "data/canonical/cfbd_schedule_2026.json"
+CONFIRMED = ROOT / "data/canonical/bowl_confirmed_assignments_2026.json"
 
 SOURCES = [
     "https://sports.yahoo.com/college-football/articles/college-football-bowl-projections-updated-090001819.html",
@@ -71,10 +72,10 @@ def slug(value: str) -> str:
 
 
 def official_rows() -> list[dict]:
-    if not CFBD.is_file():
-        return []
-    payload = json.loads(CFBD.read_text(encoding="utf-8"))
-    return [
+    rows = []
+    if CFBD.is_file():
+        payload = json.loads(CFBD.read_text(encoding="utf-8"))
+        rows.extend([
         {
             "game_id": f"cfbd-{row['cfbd_game_id']}",
             "season": 2026,
@@ -91,39 +92,70 @@ def official_rows() -> list[dict]:
         for row in payload.get("games", [])
         if str(row.get("season_type") or "").lower() == "postseason"
         and row.get("away_team") and row.get("home_team")
+        ])
+    if CONFIRMED.is_file():
+        payload = json.loads(CONFIRMED.read_text(encoding="utf-8"))
+        rows.extend(payload.get("games", []))
+    deduped = {}
+    for row in rows:
+        matchup = tuple(sorted((str(row.get("away_team")), str(row.get("home_team")))))
+        deduped[matchup] = row
+    return list(deduped.values())
+
+
+def projected_rows() -> list[dict]:
+    return [
+        {
+            "game_id": f"bowl-2026-{slug(name)}",
+            "season": 2026,
+            "week": 99,
+            "date": date,
+            "kickoff_time": None,
+            "away_team": away,
+            "home_team": home,
+            "neutral_site": neutral,
+            "bowl_name": name,
+            "assignment_status": "PROJECTED",
+            "source": "CBS Sports bowl projections",
+        }
+        for name, date, away, home, neutral in PROJECTED
     ]
+
+
+def merge_assignments(projected: list[dict], official: list[dict]) -> list[dict]:
+    """Let each confirmed assignment replace conflicting projections."""
+    confirmed_bowls = {slug(row.get("bowl_name") or "") for row in official}
+    confirmed_teams = {
+        team
+        for row in official
+        for team in (row.get("away_team"), row.get("home_team"))
+        if team
+    }
+    remaining = [
+        row for row in projected
+        if not any(
+            slug(row.get("bowl_name") or "") == name
+            or name.endswith("-" + slug(row.get("bowl_name") or ""))
+            for name in confirmed_bowls
+        )
+        and row.get("away_team") not in confirmed_teams
+        and row.get("home_team") not in confirmed_teams
+    ]
+    return remaining + official
 
 
 def main() -> None:
     official = official_rows()
-    if official:
-        games = official
-        board_status = "OFFICIAL"
-    else:
-        games = [
-            {
-                "game_id": f"bowl-2026-{slug(name)}",
-                "season": 2026,
-                "week": 99,
-                "date": date,
-                "kickoff_time": None,
-                "away_team": away,
-                "home_team": home,
-                "neutral_site": neutral,
-                "bowl_name": name,
-                "assignment_status": "PROJECTED",
-                "source": "CBS Sports bowl projections",
-            }
-            for name, date, away, home, neutral in PROJECTED
-        ]
-        board_status = "PROJECTED"
+    games = merge_assignments(projected_rows(), official)
+    statuses = {row["assignment_status"] for row in games}
+    board_status = "MIXED" if len(statuses) > 1 else next(iter(statuses))
     payload = {
         "schema_version": "bowl-schedule-2026-v1",
         "built_at": datetime.now(timezone.utc).isoformat(),
         "week_key": 99,
         "week_label": "Bowls",
         "board_status": board_status,
-        "sources": SOURCES,
+        "sources": SOURCES + ([str(CONFIRMED.relative_to(ROOT))] if CONFIRMED.is_file() else []),
         "games": sorted(games, key=lambda row: (row.get("date") or "", row["bowl_name"])),
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
