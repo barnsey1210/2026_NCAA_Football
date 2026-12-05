@@ -3542,6 +3542,8 @@ def main():
                 "home": bowl_availability_by_team.get(game.get("home_team"), {}),
                 "source": "bowl_player_availability_2026",
                 "built_at": bowl_availability_payload.get("built_at"),
+                "source_updated_at": bowl_availability_payload.get("source_updated_at"),
+                "checked_at": bowl_availability_payload.get("checked_at"),
             },
             "transfer_portal": {
                 "away": bowl_transfer_by_team.get(game.get("away_team"), {}),

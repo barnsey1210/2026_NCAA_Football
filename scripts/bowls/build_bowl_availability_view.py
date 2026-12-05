@@ -35,6 +35,7 @@ def main() -> None:
         "schema_version": "bowl-player-availability-view-v1",
         "built_at": datetime.now(timezone.utc).isoformat(),
         "source_updated_at": payload.get("updated_at"),
+        "checked_at": payload.get("checked_at"),
         "sources": payload.get("sources", []),
         "players": players,
         "teams": {
