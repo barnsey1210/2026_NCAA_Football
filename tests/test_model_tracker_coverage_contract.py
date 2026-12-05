@@ -129,6 +129,21 @@ def test_schema_covers_normalized_ledgers_and_missing_audit_is_truthful(tmp_path
     assert audit["ledgers"]["scores.jsonl"]["rows"] is None
 
 
+def test_large_ledgers_are_streamed_and_audited_without_raw_copy(tmp_path):
+    ledger = tmp_path / "scores.jsonl"
+    ledger.write_text('{"row":1}\n\n{"row":2}\n')
+    old_store = MODULE.STORE
+    try:
+        MODULE.STORE = tmp_path
+        assert list(MODULE.iter_rows("scores.jsonl")) == [{"row": 1}, {"row": 2}]
+        audit = MODULE.ledger_audit(["scores.jsonl"])
+    finally:
+        MODULE.STORE = old_store
+    assert audit["ledgers"]["scores.jsonl"]["rows"] == 2
+    source = (ROOT / "scripts/model_tracking/build_model_performance_view.py").read_text()
+    assert ".read_text().splitlines()" not in source
+
+
 def test_prediction_and_final_without_market_scores_accuracy_only():
     accuracy = [score("g1")]
     metrics = MODULE.coverage_metrics(

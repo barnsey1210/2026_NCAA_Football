@@ -6,6 +6,11 @@ import json
 import math
 import hashlib
 import tempfile
+import fcntl
+import os
+import resource
+import time
+from contextlib import contextmanager
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
@@ -22,6 +27,11 @@ W0_STANDARD_SPREAD_COMPONENTS = (
     "week0_standard_spread_component_snapshots_2026.json"
 )
 PREDICTIONTRACKER_REFERENCE = ROOT / "data/model_tracking/predictiontracker_reference_2026.json"
+RESOURCE_STATUS = ROOT / "data/control/model_performance_resource_usage.json"
+RESOURCE_LOCK_ROOT = Path(os.environ.get(
+    "NCAA_AUTOMATION_STATE_ROOT",
+    Path.home() / ".local/state/ncaa_automation",
+))
 
 SCORE_PRIORITY = {
     "settlement_v4_frozen_close": 4,
@@ -29,17 +39,47 @@ SCORE_PRIORITY = {
 }
 
 
-def load(name):
+def peak_rss_bytes():
+    value=int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+    return value if value>10_000_000 else value*1024
+
+
+@contextmanager
+def resource_guard(timeout_seconds=1800):
+    RESOURCE_LOCK_ROOT.mkdir(parents=True,exist_ok=True);RESOURCE_STATUS.parent.mkdir(parents=True,exist_ok=True)
+    started=time.monotonic();started_at=datetime.now(timezone.utc).isoformat();handles=[];status="COMPLETED";waited=0.0
+    try:
+        duplicate=(RESOURCE_LOCK_ROOT/"job-ncaaf_model_performance.lock").open("a+");handles.append(duplicate)
+        fcntl.flock(duplicate.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
+        heavy=(RESOURCE_LOCK_ROOT/"heavy.lock").open("a+");handles.append(heavy)
+        while True:
+            try:fcntl.flock(heavy.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB);break
+            except BlockingIOError:
+                if time.monotonic()-started>=timeout_seconds:raise TimeoutError("cross-project heavy-job lock timed out")
+                time.sleep(2);waited=time.monotonic()-started
+        yield
+    except Exception:
+        status="FAILED";raise
+    finally:
+        payload={"schema_version":1,"job":"ncaaf_model_performance","status":status,"pid":os.getpid(),"started_at":started_at,"completed_at":datetime.now(timezone.utc).isoformat(),"elapsed_seconds":round(time.monotonic()-started,3),"lock_wait_seconds":round(waited,3),"peak_rss_bytes":peak_rss_bytes()}
+        tmp=RESOURCE_STATUS.with_suffix(".json.tmp");tmp.write_text(json.dumps(payload,indent=2,sort_keys=True)+"\n");tmp.replace(RESOURCE_STATUS)
+        for handle in reversed(handles):
+            try:fcntl.flock(handle.fileno(),fcntl.LOCK_UN);handle.close()
+            except OSError:pass
+
+
+def iter_rows(name):
     path = STORE / name
-
     if not path.exists():
-        return []
+        return
+    with path.open() as handle:
+        for line in handle:
+            if line.strip():
+                yield json.loads(line)
 
-    return [
-        json.loads(line)
-        for line in path.read_text().splitlines()
-        if line.strip()
-    ]
+
+def load(name, predicate=None):
+    return [row for row in iter_rows(name) if predicate is None or predicate(row)]
 
 
 def load_json(path, default):
@@ -56,11 +96,14 @@ def ledger_audit(names):
         if not path.exists():
             evidence[name] = {"status": "UNAVAILABLE", "rows": None, "sha256": None}
             continue
-        raw = path.read_bytes()
+        digest=hashlib.sha256();rows=0
+        with path.open('rb') as handle:
+            for line in handle:
+                digest.update(line);rows+=bool(line.strip())
         evidence[name] = {
             "status": "AVAILABLE",
-            "rows": sum(bool(line.strip()) for line in raw.splitlines()),
-            "sha256": hashlib.sha256(raw).hexdigest(),
+            "rows": rows,
+            "sha256": digest.hexdigest(),
         }
     return {"status": "AVAILABLE" if any(v["status"] == "AVAILABLE" for v in evidence.values()) else "UNAVAILABLE", "ledgers": evidence}
 
@@ -431,10 +474,10 @@ def authoritative_prediction_scores(rows):
 
 
 
-def normalized_decisions():
+def normalized_decisions(allowed_game_ids=None):
     states = {
         row["decision_state_id"]: row
-        for row in load("decision_states.jsonl")
+        for row in load("decision_states.jsonl",lambda row:allowed_game_ids is None or str(row.get("canonical_game_id")) in allowed_game_ids)
     }
 
     confirmations = load(
@@ -487,13 +530,6 @@ def main():
         (STORE / "model_registry.json").read_text()
     )["models"]
 
-    predictions = load("prediction_observations.jsonl")
-    checkpoints = load("checkpoint_observations.jsonl")
-    decisions = normalized_decisions()
-    scores_all = load("scores.jsonl")
-    scores = authoritative_scores(scores_all)
-    prediction_scores_all = load("prediction_scores.jsonl")
-    prediction_scores = authoritative_prediction_scores(prediction_scores_all)
     fbs_teams = {
         str(row.get("team"))
         for row in load_json(PRESEASON_DB, {}).get("teams", [])
@@ -510,6 +546,27 @@ def main():
         for game in schedule_games
         if game.get("game_id")
     }
+    checkpoints = load("checkpoint_observations.jsonl",lambda row:str(row.get("canonical_game_id")) in fbs_game_ids)
+    decisions = normalized_decisions(fbs_game_ids)
+    prediction_scores = authoritative_prediction_scores(load("prediction_scores.jsonl",lambda row:str(row.get("canonical_game_id")) in fbs_game_ids))
+    referenced_prediction_ids={str(row.get("prediction_observation_id")) for row in checkpoints+decisions+prediction_scores if row.get("prediction_observation_id")}
+    scores_all=load("scores.jsonl")
+    referenced_prediction_ids.update(str(row.get("prediction_observation_id")) for row in scores_all if row.get("prediction_observation_id"))
+    latest_predictions={};predictions_by_reference={};prediction_summaries={}
+    for row in iter_rows("prediction_observations.jsonl"):
+        if str(row.get("canonical_game_id")) not in fbs_game_ids:continue
+        observation_id=str(row.get("observation_id") or "")
+        if observation_id in referenced_prediction_ids:
+            predictions_by_reference[observation_id]=row
+        else:
+            prediction_summaries[observation_id]={key:row.get(key) for key in (
+                "observation_id","canonical_game_id","model_id","model_version",
+                "market_type","week","availability_status","source_updated_at",
+                "away_team","home_team")}
+        latest_predictions[(row.get("model_id"),row.get("model_version"))]=row
+    predictions=list({**prediction_summaries,**{str(row.get("observation_id")):row for row in latest_predictions.values()},**predictions_by_reference}.values())
+    fbs_prediction_ids={str(row.get("observation_id")) for row in predictions}
+    scores=authoritative_scores([row for row in scores_all if str(row.get("prediction_observation_id")) in fbs_prediction_ids])
     reconstructed_predictions, reconstructed_scores = reconstructed_w0_standard_spread_scores(
         schedule_games, load_json(RESULTS_CONTRACT, {})
     )
@@ -528,12 +585,6 @@ def main():
         if row["observation_id"] in reconstructed_ids
     )
     prediction_scores.extend(reconstructed_scores)
-    predictions = [row for row in predictions if str(row.get("canonical_game_id")) in fbs_game_ids]
-    fbs_prediction_ids = {str(row.get("observation_id")) for row in predictions}
-    checkpoints = [row for row in checkpoints if str(row.get("canonical_game_id")) in fbs_game_ids]
-    decisions = [row for row in decisions if str(row.get("canonical_game_id")) in fbs_game_ids]
-    scores = [row for row in scores if str(row.get("prediction_observation_id")) in fbs_prediction_ids]
-    prediction_scores = [row for row in prediction_scores if str(row.get("canonical_game_id")) in fbs_game_ids]
 
     latest = {}
 
@@ -549,11 +600,8 @@ def main():
         str(row["observation_id"]): row
         for row in predictions
     }
-    legacy_markets_by_id = {
-        str(row.get("observation_id")): row
-        for row in load("market_observations.jsonl")
-        if row.get("observation_id")
-    }
+    needed_market_ids={str(row.get("market_observation_id")) for row in checkpoints+decisions if row.get("market_observation_id")}
+    legacy_markets_by_id = {str(row.get("observation_id")):row for row in iter_rows("market_observations.jsonl") if str(row.get("observation_id")) in needed_market_ids}
     openers = canonical_openers(load_json(MATCHUP_LINE_HISTORY, {}))
     predictiontracker_reference = load_json(PREDICTIONTRACKER_REFERENCE, {})
 
@@ -1272,4 +1320,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    with resource_guard():main()
