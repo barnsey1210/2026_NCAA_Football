@@ -2600,10 +2600,10 @@ td.model-fit-col,td.state-col{border-left:1px solid rgba(220,230,238,.42)}
 </div>
 
 <script>
-const MATRIX_URL = 'data/site/war_room_market_matrix.json';
-const HEALTH_URL = 'data/site/war_room_health.json';
-const ACTIVITY_URL = 'data/site/war_room_activity.json';
-const MATCHUPS_CONTEXT_URL = 'data/site/matchups_view.json';
+const MATRIX_URL = 'data/site/war_room_market_matrix.json?v=20261205T162055Z';
+const HEALTH_URL = 'data/site/war_room_health.json?v=20261205T162055Z';
+const ACTIVITY_URL = 'data/site/war_room_activity.json?v=20261205T162055Z';
+const MATCHUPS_CONTEXT_URL = 'data/site/matchups_public_view.json?v=20261205T162055Z';
 const LIVE_VERSION_URL = 'https://control.barnseywr.com/war-room/live/version';
 const LIVE_MATRIX_URL = 'https://control.barnseywr.com/war-room/live/market-matrix';
 const LIVE_HEALTH_URL = 'https://control.barnseywr.com/war-room/live/health';
@@ -2621,9 +2621,7 @@ let SELECTED_GAME_ACTIVITY = null;
 let ACTIVITY_VERSION = null;
 const GAME_ACTIVITY_CACHE = new Map();
 let ACTIVE_MARKET = 'spread';
-// Bowl season opens directly to the provisional/official postseason board.
-// A later user selection remains active for the life of the page session.
-let ACTIVE_WEEK = '99';
+let ACTIVE_WEEK = 'AUTO';
 let ACTIVE_SCOPE = 'FBS';
 const INITIAL_MOBILE_VIEW = window.matchMedia('(max-width:900px)').matches;
 let SORT_KEY = INITIAL_MOBILE_VIEW ? 'spread_edge' : 'best_edge';
@@ -2688,11 +2686,6 @@ function totalQuoteText(q){
 
 function fmtKickoffDateET(value){
   if(!value) return '—';
-
-  // A canonical date without a time is a calendar date, not midnight UTC.
-  // Parsing YYYY-MM-DD with Date() shifts it to the prior day in US time zones.
-  const dateOnly=String(value).match(/^(\d{4})-(\d{2})-(\d{2})$/);
-  if(dateOnly) return `${Number(dateOnly[2])}/${Number(dateOnly[3])}`;
 
   const d = new Date(value);
   if(Number.isNaN(d.getTime())) return '—';
@@ -5496,9 +5489,7 @@ function renderSignalsPanel(game){
 function renderAvailabilityPanel(game){
   if(!game) return '<div class="context-empty">Select a bowl game to view player availability.</div>';
   const renderTeam=(team,data)=>{
-    const rows=Array.isArray(data?.players)
-      ? data.players.slice().sort((a,b)=>Number(b.rating||0)-Number(a.rating||0))
-      : [];
+    const rows=Array.isArray(data?.players)?data.players:[];
     const impact=[
       Number(data?.spread_impact||0)?`Spread ${Number(data.spread_impact)>0?'+':''}${Number(data.spread_impact).toFixed(1)}`:'',
       Number(data?.total_impact||0)?`Total ${Number(data.total_impact)>0?'+':''}${Number(data.total_impact).toFixed(1)}`:''
@@ -5506,7 +5497,7 @@ function renderAvailabilityPanel(game){
     return `<div class="availability-team-card">
       <div class="availability-team-head"><span>${esc(team)}</span><span class="availability-impact">${esc(impact)}</span></div>
       ${rows.length?rows.map(row=>`<div class="availability-player">
-        <strong>${esc(row.player)} · ${esc(row.position||'—')}</strong><span>${row.rating!=null?`${esc(row.rating)} · `:''}${esc(String(row.status||'').replaceAll('_',' '))}</span>
+        <strong>${esc(row.player)} · ${esc(row.position||'—')}</strong><span>${esc(String(row.status||'').replaceAll('_',' '))}</span>
         <small>${esc(row.reason||'')} ${row.reported_at?`· ${esc(fmtDateTimeET(row.reported_at))}`:''}</small>
       </div>`).join(''):'<div class="context-empty">No verified opt-outs reported.</div>'}
     </div>`;
@@ -5515,7 +5506,7 @@ function renderAvailabilityPanel(game){
     <div class="context-title">BOWL PLAYER AVAILABILITY</div>
     ${renderTeam(game.away_team,game.bowl_availability?.away)}
     ${renderTeam(game.home_team,game.bowl_availability?.home)}
-    <div class="context-empty">Source checked ${esc(fmtDateTimeET(game.bowl_availability?.checked_at || game.bowl_availability?.source_updated_at || game.bowl_availability?.built_at))}. Only sourced reports are shown. Unverified rumors do not change projections.</div>
+    <div class="context-empty">Only sourced reports are shown. Unverified rumors do not change projections.</div>
   </div></div>`;
 }
 
