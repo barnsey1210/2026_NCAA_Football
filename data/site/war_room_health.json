@@ -1,11 +1,11 @@
 {
   "schema_version": "war-room-health-v1",
-  "built_at": "2026-12-01T13:35:56.052298+00:00",
+  "built_at": "2026-12-05T14:29:56.430674+00:00",
   "fast_market_refresh": {
-    "refresh_id": "theodds_20261201T133555Z",
-    "last_fast_pull_at": "2026-12-01T13:35:55.618459+00:00",
+    "refresh_id": "theodds_20261205T142955Z",
+    "last_fast_pull_at": "2026-12-05T14:29:55.811966+00:00",
     "source": "The Odds API",
-    "upcoming_games_in_pull": 11,
+    "upcoming_games_in_pull": 6,
     "participation_policy": "Book participation remains tied to the most recent fast market pull until another fast pull occurs. No elapsed-time cutoff changes participation.",
     "display_policy": {
       "GREEN": "Participated in latest fast pull and returned structurally healthy spread/total coverage across the games the venue currently offers.",
@@ -17,38 +17,38 @@
     "status": "HEALTHY",
     "color": "GREEN",
     "monthly_limit_configured": 20000,
-    "credits_used": 82,
-    "credits_remaining": 19918,
+    "credits_used": 668,
+    "credits_remaining": 19332,
     "last_call_cost": 2,
     "emergency_reserve": 2000,
-    "available_operating_credits": 17918,
-    "estimated_fast_pulls_remaining": 9959,
-    "estimated_operating_pulls_before_reserve": 8959,
+    "available_operating_credits": 17332,
+    "estimated_fast_pulls_remaining": 9666,
+    "estimated_operating_pulls_before_reserve": 8666,
     "calendar_month": "2026-12",
     "period_timezone": "UTC",
-    "quota_observed_at": "2026-12-01T13:35:55.618459+00:00",
+    "quota_observed_at": "2026-12-05T14:29:55.811966+00:00",
     "quota_observed_period": "2026-12",
     "rollover_reconciliation_required": false,
     "prior_period_credits_remaining": null,
     "reset_at_utc": "2027-01-01T00:00:00+00:00",
-    "days_until_reset": 31,
-    "daily_operating_credit_budget": 578.0,
-    "daily_operating_pull_budget": 289.0,
+    "days_until_reset": 27,
+    "daily_operating_credit_budget": 641.9,
+    "daily_operating_pull_budget": 321.0,
     "scheduled_refresh_allowed": true,
     "policy": "Command Center quota is budgeted by UTC calendar month. Scheduled fast refreshes protect the configured emergency reserve. A prior-period header permits one normal guarded request to reconcile the new period; its response headers then become the runtime source of truth."
   },
   "ratings_health": {
     "status": "AVAILABLE",
-    "generated_at": "2026-12-01T13:13:35.398369+00:00",
+    "generated_at": "2026-12-05T13:11:21.076883+00:00",
     "sources": {
       "SP+": {
         "source": "SP+",
         "color": "GREEN",
         "status": "CURRENT",
         "teams": 138,
-        "snapshot_date": "2026-12-01",
-        "pulled_at": "2026-12-01T13:03:21Z",
-        "latest_pull_at": "2026-12-01T13:03:21Z",
+        "snapshot_date": "2026-12-05",
+        "pulled_at": "2026-12-05T13:02:21Z",
+        "latest_pull_at": "2026-12-05T13:02:21Z",
         "last_changed_at": "2026-11-29T16:50:41Z",
         "change_status": "NO_CHANGE",
         "teams_changed": 0,
@@ -59,12 +59,12 @@
         "color": "GREEN",
         "status": "CURRENT",
         "teams": 138,
-        "snapshot_date": "2026-12-01",
-        "pulled_at": "2026-12-01T13:03:22Z",
-        "latest_pull_at": "2026-12-01T13:03:22Z",
-        "last_changed_at": "2026-11-29T13:58:35Z",
-        "change_status": "NO_CHANGE",
-        "teams_changed": 0,
+        "snapshot_date": "2026-12-05",
+        "pulled_at": "2026-12-05T13:02:22Z",
+        "latest_pull_at": "2026-12-05T13:02:22Z",
+        "last_changed_at": "2026-12-05T13:02:22Z",
+        "change_status": "UPDATED",
+        "teams_changed": 42,
         "production_weight_pct": 25.0
       },
       "TR": {
@@ -72,12 +72,12 @@
         "color": "GREEN",
         "status": "CURRENT",
         "teams": 138,
-        "snapshot_date": "2026-12-01",
-        "pulled_at": "2026-12-01T13:03:24Z",
-        "latest_pull_at": "2026-12-01T13:03:24Z",
-        "last_changed_at": "2026-11-29T13:58:35Z",
-        "change_status": "NO_CHANGE",
-        "teams_changed": 0,
+        "snapshot_date": "2026-12-05",
+        "pulled_at": "2026-12-05T13:02:24Z",
+        "latest_pull_at": "2026-12-05T13:02:24Z",
+        "last_changed_at": "2026-12-05T13:02:24Z",
+        "change_status": "UPDATED",
+        "teams_changed": 38,
         "production_weight_pct": 25.0
       },
       "SAG": {
@@ -88,20 +88,20 @@
         "spread_state": null,
         "total_state": null,
         "coverage_pct": 0,
-        "snapshot_date": "2026-12-01",
-        "pulled_at": "2026-12-01T13:03:27Z",
-        "latest_pull_at": "2026-12-01T13:03:27Z",
+        "snapshot_date": "2026-12-05",
+        "pulled_at": "2026-12-05T13:02:26Z",
+        "latest_pull_at": "2026-12-05T13:02:26Z",
         "last_changed_at": ""
       },
       "DR": {
         "source": "DRatings Game Predictions",
         "color": "YELLOW",
         "status": "PARTIAL",
-        "games_available": 759,
+        "games_available": 760,
         "production_games": 765,
-        "coverage_pct": 99.2,
-        "latest_pulled_at": "2026-11-29T01:28:07.281340+00:00",
-        "latest_snapshot_date": "2026-12-01"
+        "coverage_pct": 99.3,
+        "latest_pulled_at": "2026-12-05T13:02:29.619557+00:00",
+        "latest_snapshot_date": "2026-12-05"
       },
       "MAS": {
         "source": "Massey Game Predictions",
@@ -111,7 +111,7 @@
         "production_games": 765,
         "coverage_pct": 97.6,
         "latest_pulled_at": "2026-11-30T04:25:31.330375+00:00",
-        "latest_snapshot_date": "2026-12-01"
+        "latest_snapshot_date": "2026-12-05"
       }
     }
   },
@@ -136,42 +136,42 @@
     "component_games": 892,
     "spread_model_status": "ready",
     "total_model_status": "awaiting_current_season_pbp",
-    "postgame_built_at": "2026-12-01T13:04:13.355359+00:00",
-    "components_generated_at": "2026-12-01T13:13:40.643123+00:00",
-    "shadow_lines_built_at": "2026-12-01T13:13:45.827197+00:00",
+    "postgame_built_at": "2026-12-05T13:03:32.358552+00:00",
+    "components_generated_at": "2026-12-05T13:11:25.777517+00:00",
+    "shadow_lines_built_at": "2026-12-05T13:11:30.402557+00:00",
     "activation_policy": "GREEN only after genuine completed-game updates exist and at least one Shadow projection is display-ready. Expected pregame waiting states are YELLOW, not RED."
   },
   "projection_health": {
     "scope": "LATEST_FAST_BOARD_FBS_VS_FBS_ONLY",
     "selection_policy": "Frontend selects the matching week entry. ALL WEEKS does not aggregate season-wide projection health.",
-    "projection_contract_built_at": "2026-12-01T13:13:41.192893+00:00",
+    "projection_contract_built_at": "2026-12-05T14:28:38.605013+00:00",
     "matched_fast_board_games": 1,
-    "unmatched_fast_board_games": 10,
+    "unmatched_fast_board_games": 5,
     "fbs_vs_fbs_games": 1,
     "by_week": {
       "15": {
         "week": 15,
         "displayed_fbs_vs_fbs_games": 1,
         "spread": {
-          "status": "DEGRADED",
-          "color": "YELLOW",
+          "status": "OFFICIAL",
+          "color": "GREEN",
           "displayed_games": 1,
-          "official_games": 0,
-          "degraded_games": 1,
+          "official_games": 1,
+          "degraded_games": 0,
           "unavailable_games": 0,
           "availability_counts": {
-            "DEGRADED": 1
+            "AVAILABLE": 1
           }
         },
         "total": {
-          "status": "DEGRADED",
-          "color": "YELLOW",
+          "status": "OFFICIAL",
+          "color": "GREEN",
           "displayed_games": 1,
-          "official_games": 0,
-          "degraded_games": 1,
+          "official_games": 1,
+          "degraded_games": 0,
           "unavailable_games": 0,
           "availability_counts": {
-            "DEGRADED": 1
+            "AVAILABLE": 1
           }
         },
         "shadow": {
@@ -212,21 +212,21 @@
       "status": "CURRENT_HEALTHY",
       "participated_in_last_fast_pull": true,
       "eligible_for_fast_market_selection": true,
-      "games_with_any_quote": 11,
+      "games_with_any_quote": 6,
       "board_breadth_pct": 100.0,
-      "spread_games": 11,
-      "total_games": 11,
+      "spread_games": 6,
+      "total_games": 6,
       "spread_completeness_pct": 100.0,
       "total_completeness_pct": 100.0,
-      "quote_rows": 44,
+      "quote_rows": 24,
       "canonical_current_games": 884,
       "canonical_source_counts": {
         "The Odds API": 5144,
         "SportsGameOdds": 2,
         "Action Network": 2
       },
-      "quote_age_median_seconds": 24.6,
-      "quote_age_p90_seconds": 24.6
+      "quote_age_median_seconds": 35.8,
+      "quote_age_p90_seconds": 35.8
     },
     "FanDuel": {
       "group": "BETTABLE_SPORTSBOOK",
@@ -234,19 +234,19 @@
       "status": "CURRENT_HEALTHY",
       "participated_in_last_fast_pull": true,
       "eligible_for_fast_market_selection": true,
-      "games_with_any_quote": 11,
+      "games_with_any_quote": 6,
       "board_breadth_pct": 100.0,
-      "spread_games": 11,
-      "total_games": 11,
+      "spread_games": 6,
+      "total_games": 6,
       "spread_completeness_pct": 100.0,
       "total_completeness_pct": 100.0,
-      "quote_rows": 44,
+      "quote_rows": 24,
       "canonical_current_games": 884,
       "canonical_source_counts": {
         "The Odds API": 5166
       },
-      "quote_age_median_seconds": 23.6,
-      "quote_age_p90_seconds": 23.6
+      "quote_age_median_seconds": 10.8,
+      "quote_age_p90_seconds": 10.8
     },
     "BetMGM": {
       "group": "BETTABLE_SPORTSBOOK",
@@ -254,20 +254,20 @@
       "status": "CURRENT_HEALTHY",
       "participated_in_last_fast_pull": true,
       "eligible_for_fast_market_selection": true,
-      "games_with_any_quote": 11,
+      "games_with_any_quote": 6,
       "board_breadth_pct": 100.0,
-      "spread_games": 11,
-      "total_games": 11,
+      "spread_games": 6,
+      "total_games": 6,
       "spread_completeness_pct": 100.0,
       "total_completeness_pct": 100.0,
-      "quote_rows": 44,
+      "quote_rows": 24,
       "canonical_current_games": 807,
       "canonical_source_counts": {
         "The Odds API": 4746,
         "Action Network": 12
       },
-      "quote_age_median_seconds": 132.6,
-      "quote_age_p90_seconds": 132.6
+      "quote_age_median_seconds": 71.8,
+      "quote_age_p90_seconds": 71.8
     },
     "Caesars": {
       "group": "BETTABLE_SPORTSBOOK",
@@ -275,21 +275,21 @@
       "status": "CURRENT_HEALTHY",
       "participated_in_last_fast_pull": true,
       "eligible_for_fast_market_selection": true,
-      "games_with_any_quote": 11,
+      "games_with_any_quote": 6,
       "board_breadth_pct": 100.0,
-      "spread_games": 11,
-      "total_games": 11,
+      "spread_games": 6,
+      "total_games": 6,
       "spread_completeness_pct": 100.0,
       "total_completeness_pct": 100.0,
-      "quote_rows": 44,
-      "canonical_current_games": 877,
+      "quote_rows": 24,
+      "canonical_current_games": 878,
       "canonical_source_counts": {
-        "The Odds API": 240,
+        "The Odds API": 244,
         "Action Network": 4814,
         "SportsGameOdds": 2
       },
-      "quote_age_median_seconds": 62.6,
-      "quote_age_p90_seconds": 62.6
+      "quote_age_median_seconds": 84.8,
+      "quote_age_p90_seconds": 84.8
     },
     "Novig": {
       "group": "EXCHANGE",
@@ -297,19 +297,19 @@
       "status": "CURRENT_HEALTHY",
       "participated_in_last_fast_pull": true,
       "eligible_for_fast_market_selection": true,
-      "games_with_any_quote": 10,
-      "board_breadth_pct": 90.9,
-      "spread_games": 10,
-      "total_games": 10,
+      "games_with_any_quote": 6,
+      "board_breadth_pct": 100.0,
+      "spread_games": 6,
+      "total_games": 6,
       "spread_completeness_pct": 100.0,
       "total_completeness_pct": 100.0,
-      "quote_rows": 40,
-      "canonical_current_games": 882,
+      "quote_rows": 24,
+      "canonical_current_games": 883,
       "canonical_source_counts": {
-        "The Odds API": 5162
+        "The Odds API": 5168
       },
-      "quote_age_median_seconds": 21.6,
-      "quote_age_p90_seconds": 22.6
+      "quote_age_median_seconds": 10.8,
+      "quote_age_p90_seconds": 10.8
     },
     "ProphetX": {
       "group": "EXCHANGE",
@@ -317,19 +317,19 @@
       "status": "CURRENT_HEALTHY",
       "participated_in_last_fast_pull": true,
       "eligible_for_fast_market_selection": true,
-      "games_with_any_quote": 10,
-      "board_breadth_pct": 90.9,
-      "spread_games": 10,
-      "total_games": 10,
+      "games_with_any_quote": 5,
+      "board_breadth_pct": 83.3,
+      "spread_games": 5,
+      "total_games": 5,
       "spread_completeness_pct": 100.0,
       "total_completeness_pct": 100.0,
-      "quote_rows": 40,
+      "quote_rows": 20,
       "canonical_current_games": 882,
       "canonical_source_counts": {
         "The Odds API": 5164
       },
-      "quote_age_median_seconds": 8.6,
-      "quote_age_p90_seconds": 8.6
+      "quote_age_median_seconds": 4.8,
+      "quote_age_p90_seconds": 4.8
     },
     "Kalshi": {
       "group": "EXCHANGE",
@@ -337,19 +337,19 @@
       "status": "CURRENT_HEALTHY",
       "participated_in_last_fast_pull": true,
       "eligible_for_fast_market_selection": true,
-      "games_with_any_quote": 10,
-      "board_breadth_pct": 90.9,
-      "spread_games": 10,
-      "total_games": 10,
+      "games_with_any_quote": 5,
+      "board_breadth_pct": 83.3,
+      "spread_games": 5,
+      "total_games": 5,
       "spread_completeness_pct": 100.0,
       "total_completeness_pct": 100.0,
-      "quote_rows": 40,
+      "quote_rows": 20,
       "canonical_current_games": 751,
       "canonical_source_counts": {
         "The Odds API": 4236
       },
-      "quote_age_median_seconds": 14.6,
-      "quote_age_p90_seconds": 14.6
+      "quote_age_median_seconds": 3.8,
+      "quote_age_p90_seconds": 3.8
     },
     "Pinnacle": {
       "group": "SHARP_REFERENCE",
@@ -357,19 +357,19 @@
       "status": "CURRENT_HEALTHY",
       "participated_in_last_fast_pull": true,
       "eligible_for_fast_market_selection": true,
-      "games_with_any_quote": 10,
-      "board_breadth_pct": 90.9,
-      "spread_games": 10,
-      "total_games": 10,
+      "games_with_any_quote": 5,
+      "board_breadth_pct": 83.3,
+      "spread_games": 5,
+      "total_games": 5,
       "spread_completeness_pct": 100.0,
       "total_completeness_pct": 100.0,
-      "quote_rows": 40,
+      "quote_rows": 20,
       "canonical_current_games": 869,
       "canonical_source_counts": {
         "The Odds API": 4992
       },
-      "quote_age_median_seconds": 15.6,
-      "quote_age_p90_seconds": 15.6
+      "quote_age_median_seconds": 4.8,
+      "quote_age_p90_seconds": 4.8
     }
   }
 }
