@@ -37,6 +37,12 @@ class BowlCommandCenterTest(unittest.TestCase):
         self.assertIn('data-filter="PORTAL">PORTAL', self.page)
         self.assertIn("renderAvailabilityPanel", self.page)
         self.assertIn("renderPortalPanel", self.page)
+        self.assertIn("gameCalendarDate(game)", self.page)
+        self.assertIn("PORTAL ${portalCount}", self.page)
+
+    def test_projected_bowl_dates_are_available_for_display_and_sorting(self):
+        self.assertTrue(all(row.get("date") for row in self.board["games"]))
+        self.assertIn("new Date(gameCalendarDate(a) || 0).getTime()", self.page)
 
 
 if __name__ == "__main__":

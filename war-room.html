@@ -1344,6 +1344,7 @@ td.model-fit-col,td.state-col{border-left:1px solid rgba(220,230,238,.42)}
 .team-composite-rank.rank-tier-5{color:#ff4d63}
 .matchup-team-name{flex:1 1 auto;min-width:0}
 .availability-count{flex:0 0 auto;border:1px solid #ff6b77;color:#ff8e98;background:#2a1118;border-radius:999px;padding:1px 4px;font-size:8px;font-weight:950;letter-spacing:.03em}
+.portal-count{flex:0 0 auto;border:1px solid #45d7ff;color:#6fe2ff;background:#071d28;border-radius:999px;padding:1px 4px;font-size:8px;font-weight:950;letter-spacing:.03em}
 .availability-team-card{border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:7px;background:#081522}
 .availability-team-head{display:flex;justify-content:space-between;gap:8px;font-size:11px;font-weight:950}
 .availability-impact{color:#ffb35c;font-size:9px}
@@ -2576,10 +2577,10 @@ td.model-fit-col,td.state-col{border-left:1px solid rgba(220,230,238,.42)}
       <div class="activity-summary" id="activitySummary">Loading activity…</div>
       <div class="activity-focus" id="activityFocus"></div>
       <div class="activity-filters" id="activityFilters">
-        <button class="activity-filter" data-filter="TEAMS">TEAMS</button>
-        <button class="activity-filter" data-filter="SIGNALS">COACHES</button>
         <button class="activity-filter" data-filter="AVAILABILITY">OPT-OUTS</button>
         <button class="activity-filter" data-filter="PORTAL">PORTAL</button>
+        <button class="activity-filter" data-filter="TEAMS">TEAMS</button>
+        <button class="activity-filter" data-filter="SIGNALS">COACHES</button>
         <button class="activity-filter active" data-filter="MARKET">MARKET</button>
         <button class="activity-filter" data-filter="POSTGAME">POSTGAME</button>
       </div>
@@ -2697,6 +2698,10 @@ function fmtKickoffDateET(value){
       day:'numeric'
     }
   ).format(d);
+}
+
+function gameCalendarDate(game){
+  return game?.kickoff_time || game?.date || null;
 }
 
 function fmtKickoffTimeET(value){
@@ -3059,8 +3064,8 @@ function currentRows(){
     let bv;
 
     if(SORT_KEY === 'date'){
-      av = new Date(a.kickoff_time || 0).getTime();
-      bv = new Date(b.kickoff_time || 0).getTime();
+      av = new Date(gameCalendarDate(a) || 0).getTime();
+      bv = new Date(gameCalendarDate(b) || 0).getTime();
     }
 
     else if(SORT_KEY === 'home_team'){
@@ -3137,8 +3142,8 @@ function currentRows(){
         : bv - av;
     }
 
-    return String(a.kickoff_time || '').localeCompare(
-      String(b.kickoff_time || '')
+    return String(gameCalendarDate(a) || '').localeCompare(
+      String(gameCalendarDate(b) || '')
     );
   });
 }
@@ -3983,14 +3988,16 @@ function modelFitCell(game){
   return `<span class="model-fit-stack">${modelFitTeam(game.away_team,fit.away)}${modelFitTeam(game.home_team,fit.home)}</span>`;
 }
 
-function matchupTeam(team,rank,score=null,availability=null){
+function matchupTeam(team,rank,score=null,availability=null,portal=null){
   const slug = teamLogoSlug(team);
   const value=Number(rank);
   const valid=Number.isInteger(value) && value>=1 && value<=138;
   const scoreHtml=score===null || score===undefined || score==='' ? '' : `<span class="matchup-live-score">${esc(score)}</span>`;
   const outCount=Number(availability?.confirmed_out||0)+Number(availability?.expected_out||0);
   const availabilityHtml=outCount?`<span class="availability-count" title="${outCount} confirmed or expected bowl absences">OUT ${outCount}</span>`:'';
-  return `<div class="matchup-team"><span class="team-logo-holder"><img src="logos/${esc(slug)}.png" alt="${esc(team)}" onerror="this.parentElement.style.display='none'"></span><span class="team-composite-rank ${compositeRankClass(rank)}" title="Canonical composite rank">${valid?esc(value):'—'}</span><span class="matchup-team-name" title="${esc(team)}">${esc(team)}</span>${availabilityHtml}${scoreHtml}</div>`;
+  const portalCount=Number(portal?.outgoing_available||0);
+  const portalHtml=portalCount?`<span class="portal-count" title="${portalCount} outgoing players currently available in the transfer portal">PORTAL ${portalCount}</span>`:'';
+  return `<div class="matchup-team"><span class="team-logo-holder"><img src="logos/${esc(slug)}.png" alt="${esc(team)}" onerror="this.parentElement.style.display='none'"></span><span class="team-composite-rank ${compositeRankClass(rank)}" title="Canonical composite rank">${valid?esc(value):'—'}</span><span class="matchup-team-name" title="${esc(team)}">${esc(team)}</span>${availabilityHtml}${portalHtml}${scoreHtml}</div>`;
 }
 
 function liveGameDisplay(game){
@@ -4555,7 +4562,7 @@ function renderMobileMatrix(rows){
       <button type="button" class="mobile-command-game" data-game-select aria-label="Open ${esc(game.away_team)} at ${esc(game.home_team)} matchup activity">
         <div class="mobile-command-game-top">${live.active
           ? `<span class="game-live-state">${esc(live.label)}</span>`
-          : `<span>${esc(fmtKickoffDateET(game.kickoff_time))} · ${esc(fmtKickoffTimeET(game.kickoff_time))}</span>`
+          : `<span>${esc(game.bowl_name || fmtKickoffDateET(gameCalendarDate(game)))} · ${esc(fmtKickoffDateET(gameCalendarDate(game)))}${game.kickoff_time?` · ${esc(fmtKickoffTimeET(game.kickoff_time))}`:''}${game.assignment_status==='PROJECTED'?' · PROJECTED':''}</span>`
         }${game.neutral_site?'<span class="neutral-marker">N</span>':''}${mobileRecentChangeBadge(game)}<span class="badge ${esc(game.state)}">${esc(game.state)}</span><a class="matchup-card-link" data-no-game-select target="_blank" rel="noopener" href="matchup-analysis.html?game_id=${encodeURIComponent(game.game_id)}">MATCHUP</a></div>
         <div class="mobile-command-matchup">${mobileMatchupWithMarket(game,live,totSide)}</div>
       </button>
@@ -4653,13 +4660,13 @@ function renderMatrix(){
             ${game.bowl_name?`<span class="game-live-state">${esc(game.bowl_name)}${game.assignment_status==='PROJECTED'?' · PROJECTED':''}</span>`:''}
             ${live.active
               ? `<span class="game-live-state">${esc(live.label)}</span>`
-              : `<span class="game-date">${esc(fmtKickoffDateET(game.kickoff_time))}</span>
-                 <span class="game-time">${esc(fmtKickoffTimeET(game.kickoff_time))}</span>`
+              : `<span class="game-date">${esc(fmtKickoffDateET(gameCalendarDate(game)))}</span>
+                 ${game.kickoff_time?`<span class="game-time">${esc(fmtKickoffTimeET(game.kickoff_time))}</span>`:''}`
             }
             ${game.neutral_site ? '<span class="neutral-marker" title="Neutral site">N</span>' : ''}
           </div>
-          ${matchupTeam(game.away_team,game.team_composite_rank?.away,live.awayScore,game.bowl_availability?.away)}
-          ${matchupTeam(game.home_team,game.team_composite_rank?.home,live.homeScore,game.bowl_availability?.home)}
+          ${matchupTeam(game.away_team,game.team_composite_rank?.away,live.awayScore,game.bowl_availability?.away,game.transfer_portal?.away)}
+          ${matchupTeam(game.home_team,game.team_composite_rank?.home,live.homeScore,game.bowl_availability?.home,game.transfer_portal?.home)}
         </td>
 
         <td class="model-col spread-group">
@@ -5137,6 +5144,12 @@ async function selectActivityGame(game,{toggle=true}={}){
   }
   SELECTED_GAME_ID=String(game.game_id);
   SELECTED_GAME_ACTIVITY=null;
+  if(String(game.week)==='99' && !['AVAILABILITY','PORTAL'].includes(ACTIVITY_FILTER)){
+    ACTIVITY_FILTER='AVAILABILITY';
+    document.querySelectorAll('.activity-filter').forEach(button=>
+      button.classList.toggle('active',button.dataset.filter===ACTIVITY_FILTER)
+    );
+  }
   renderMobileMatrix(currentRows());
   applySelectedRow();
   renderActivity();
