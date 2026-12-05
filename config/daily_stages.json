@@ -157,6 +157,9 @@
       "publication_dependency": true,
       "entrypoint": "daily_market_update.sh#projections",
       "scripts": [
+        "scripts/bowls/build_bowl_schedule_2026.py",
+        "scripts/bowls/pull_cfbdepth_transfer_counts.py",
+        "scripts/bowls/build_bowl_availability_view.py",
         "scripts/projections/build_game_projection_sources_2026.py",
         "scripts/projections/build_current_game_projection_contract.py",
         "scripts/audit/audit_projection_fbs_production_coverage.py",

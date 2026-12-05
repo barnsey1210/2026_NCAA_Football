@@ -222,17 +222,24 @@ def require_key():
 
 def main():
     pulled_at = datetime.now(timezone.utc).isoformat()
-    r = requests.get(
-        BASE_URL,
-        headers={"Authorization": f"Bearer {require_key()}"},
-        params={"year": YEAR, "seasonType": "regular"},
-        timeout=45,
-    )
-    if r.status_code != 200:
-        raise SystemExit(f"CFBD games request failed: HTTP {r.status_code}\\n{r.text[:800]}")
-    raw = r.json()
-    if not isinstance(raw, list):
-        raise SystemExit(f"Unexpected CFBD response type: {type(raw)}")
+    raw = []
+    for season_type in ("regular", "postseason"):
+        r = requests.get(
+            BASE_URL,
+            headers={"Authorization": f"Bearer {require_key()}"},
+            params={"year": YEAR, "seasonType": season_type},
+            timeout=45,
+        )
+        if r.status_code != 200:
+            raise SystemExit(
+                f"CFBD {season_type} games request failed: HTTP {r.status_code}\\n{r.text[:800]}"
+            )
+        rows = r.json()
+        if not isinstance(rows, list):
+            raise SystemExit(
+                f"Unexpected CFBD {season_type} response type: {type(rows)}"
+            )
+        raw.extend(rows)
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     AUDIT_JSON.parent.mkdir(parents=True, exist_ok=True)
@@ -256,7 +263,7 @@ def main():
         # Saturday, Aug. 29 is Week 0 even though CFBD currently labels it
         # Week 1. Normalize here so every downstream consumer receives the
         # same canonical week numbering.
-        canonical_week = provider_week
+        canonical_week = 99 if str(g.get("seasonType") or "").lower() == "postseason" else provider_week
         if local_date == "2026-08-29":
             canonical_week = 0
 

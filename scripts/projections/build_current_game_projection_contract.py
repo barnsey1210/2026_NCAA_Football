@@ -26,8 +26,10 @@ from scripts.projections.projection_resolver import (
     resolve_projection,
 )
 from scripts.projections.spplus_total import projected_total as authoritative_spplus_total
+from scripts.bowls.schedule import merge_bowl_games
 
 DEFAULT_GAMES = ROOT / "data/snapshots/preseason/preseason_db.json"
+DEFAULT_BOWL_SCHEDULE = ROOT / "data/canonical/bowl_schedule_2026.json"
 DEFAULT_SOURCES = ROOT / "data/projections/game_projection_sources_2026.csv"
 DEFAULT_SHADOW = ROOT / "data/site/saturday_shadow_component_predictions.json"
 DEFAULT_SHADOW_SPEC_RELATIVE = "data/research/historical/shadow/totals_oos_2024/enhanced_spplus_od_frozen_model_specification.csv"
@@ -295,7 +297,7 @@ def validate_shadow_spec(path: Path) -> dict[str, Any]:
 
 def build(args: argparse.Namespace) -> tuple[dict[str, Any], dict[str, Any]]:
     games_payload = json.loads(args.games.read_text(encoding="utf-8"))
-    games = games_payload.get("games", [])
+    games = merge_bowl_games(games_payload.get("games", []), DEFAULT_BOWL_SCHEDULE)
     if args.start_date and args.end_date:
         games = [
             game for game in games
@@ -770,6 +772,9 @@ def build(args: argparse.Namespace) -> tuple[dict[str, Any], dict[str, Any]]:
             "away_team": game.get("away_team"),
             "home_team": game.get("home_team"),
             "neutral_site": bool(game.get("neutral_site")),
+            "bowl_name": game.get("bowl_name"),
+            "assignment_status": game.get("assignment_status"),
+            "kickoff_time": game.get("kickoff_time"),
             "projections": projections,
         }
         output_game["resolved_projections"] = {
