@@ -31,6 +31,13 @@ class BowlCommandCenterTest(unittest.TestCase):
         self.assertEqual(self.portal["coverage"]["available"], requested)
         self.assertEqual(self.portal["coverage"]["unresolved"], [])
 
+    def test_member_portal_players_are_attached_and_rating_sorted(self):
+        memphis = self.portal["teams"]["Memphis"]
+        self.assertEqual(memphis["players"][0]["player"], "Marcus Stokes")
+        self.assertEqual(memphis["players"][0]["rating"], 15.82)
+        ratings = [row["rating"] for row in memphis["players"]]
+        self.assertEqual(ratings, sorted(ratings, reverse=True))
+
     def test_command_center_has_bowl_availability_controls(self):
         self.assertIn("String(w)==='99'?'BOWLS'", self.page)
         self.assertIn('data-filter="AVAILABILITY">OPT-OUTS', self.page)

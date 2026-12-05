@@ -16,6 +16,7 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[2]
 BOWLS = ROOT / "data/canonical/bowl_schedule_2026.json"
 OUT = ROOT / "data/canonical/cfbdepth_bowl_transfer_portal_2026.json"
+MEMBER_PLAYERS = ROOT / "data/canonical/cfbdepth_member_portal_players_2026.json"
 BASE = "https://cfbdepth.com"
 DIRECTORY = BASE + "/transfer-portal"
 
@@ -70,6 +71,16 @@ def main() -> None:
             rows[team] = summary(slug)
         except Exception as exc:
             rows[team] = {"status": "UNAVAILABLE", "reason": str(exc), "players": []}
+    member_payload = json.loads(MEMBER_PLAYERS.read_text()) if MEMBER_PLAYERS.is_file() else {}
+    for player in member_payload.get("players", []):
+        team = str(player.get("team") or "")
+        if team in rows:
+            rows[team].setdefault("players", []).append(player)
+    for row in rows.values():
+        row["players"] = sorted(row.get("players", []), key=lambda x: float(x.get("rating") or 0), reverse=True)
+        if row["players"]:
+            row["player_detail_status"] = "MEMBER_SESSION_CAPTURED"
+            row["player_data_updated_at"] = member_payload.get("source_updated_display")
     payload = {
         "schema_version": "cfbdepth-bowl-transfer-portal-v1",
         "pulled_at": datetime.now(timezone.utc).isoformat(),
