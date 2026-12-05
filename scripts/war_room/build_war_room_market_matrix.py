@@ -104,6 +104,8 @@ MODEL_FIT_DISPLAY_FIELDS = (
 CFBDEPTH_INJURY_IMPACT = (
     ROOT / "data/canonical/cfbdepth_team_injury_impact_current.json"
 )
+BOWL_AVAILABILITY = ROOT / "data/site/bowl_player_availability_2026.json"
+BOWL_TRANSFER_PORTAL = ROOT / "data/canonical/cfbdepth_bowl_transfer_portal_2026.json"
 INJURY_MAX_AGE = timedelta(hours=6)
 
 GAME_FEED_MAX_AGE = timedelta(hours=24)
@@ -2770,6 +2772,10 @@ def main():
     team_injury_impact, injury_source = load_team_injury_impact(
         CFBDEPTH_INJURY_IMPACT
     )
+    bowl_availability_payload = load_json(BOWL_AVAILABILITY, {})
+    bowl_availability_by_team = bowl_availability_payload.get("teams", {})
+    bowl_transfer_payload = load_json(BOWL_TRANSFER_PORTAL, {})
+    bowl_transfer_by_team = bowl_transfer_payload.get("teams", {})
     betting_signal_map = load_team_betting_signals()
 
     projection_games = projection_payload.get("games", [])
@@ -3397,6 +3403,8 @@ def main():
                 "display_only": True,
             },
             "neutral_site": game.get("neutral_site"),
+            "bowl_name": game.get("bowl_name"),
+            "assignment_status": game.get("assignment_status"),
             "provider_game_ids": sorted(
                 x
                 for x in provider_ids.get(gid, set())
@@ -3529,6 +3537,18 @@ def main():
                 ),
                 **injury_source,
             },
+            "bowl_availability": {
+                "away": bowl_availability_by_team.get(game.get("away_team"), {}),
+                "home": bowl_availability_by_team.get(game.get("home_team"), {}),
+                "source": "bowl_player_availability_2026",
+                "built_at": bowl_availability_payload.get("built_at"),
+            },
+            "transfer_portal": {
+                "away": bowl_transfer_by_team.get(game.get("away_team"), {}),
+                "home": bowl_transfer_by_team.get(game.get("home_team"), {}),
+                "source": "CFBDepth public team portal summaries",
+                "pulled_at": bowl_transfer_payload.get("pulled_at"),
+            },
         })
 
     schedule_kickoff_by_gid = {
@@ -3556,6 +3576,8 @@ def main():
             schedule_kickoff_by_gid,
             completed_kickoff_by_gid,
         )
+        if not game["kickoff_time"]:
+            game["kickoff_time"] = projection_by_gid.get(gid, {}).get("kickoff_time")
 
         kickoff = parse_timestamp(game.get("kickoff_time"))
 

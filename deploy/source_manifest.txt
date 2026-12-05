@@ -33,6 +33,9 @@ config/public_publish_manifest.json
 config/team_aliases.json
 config/war_room_control_plane.json
 config/war_room_fast_schedule.json
+data/canonical/bowl_player_availability_2026.json
+data/canonical/bowl_schedule_2026.json
+data/canonical/cfbdepth_bowl_transfer_portal_2026.json
 daily_market_update.sh
 dashboard_playoff_edges.js
 data/fixtures/shadow_activation_cases.json
@@ -52,6 +55,7 @@ data/research/shadow_component_bridge_v1/model_artifacts.json
 data/research/shadow_component_bridge_v1/parity_report.json
 data/research/shadow_validated_models_v1/model_artifacts.json
 data/site/cfbdepth_rankings_2026.json
+data/site/bowl_player_availability_2026.json
 data/site/cfbdepth_teams_2026.json
 data/site/cfp_committee_rankings_2026.json
 data/site/playoff_market_odds_2026.json
@@ -128,6 +132,11 @@ scripts/audit/audit_war_room_home_market_propagation.py
 scripts/audit/audit_war_room_selected_week_market_coverage.py
 scripts/audit/test_daily_betting_email_regression.py
 scripts/audit/validate_projection_resolver.py
+scripts/bowls/__init__.py
+scripts/bowls/build_bowl_availability_view.py
+scripts/bowls/build_bowl_schedule_2026.py
+scripts/bowls/pull_cfbdepth_transfer_counts.py
+scripts/bowls/schedule.py
 scripts/control/daily_run_status.py
 scripts/control/recover_odds_payloads.py
 scripts/control/refresh_controller_config.json
@@ -271,6 +280,7 @@ team.html
 team_coach_card.js
 tests/test_betting_analytics_v2.py
 tests/test_betting_model_performance_integration.py
+tests/test_bowl_command_center.py
 tests/test_model_tracker_coverage_contract.py
 tests/test_model_tracking_phase1.py
 tests/test_model_tracking_w0_w1_forensic.py

@@ -1,0 +1,43 @@
+import json
+import unittest
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class BowlCommandCenterTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.board = json.loads((ROOT / "data/canonical/bowl_schedule_2026.json").read_text())
+        cls.matrix = json.loads((ROOT / "data/site/war_room_market_matrix.json").read_text())
+        cls.portal = json.loads((ROOT / "data/canonical/cfbdepth_bowl_transfer_portal_2026.json").read_text())
+        cls.page = (ROOT / "war-room.html").read_text()
+
+    def test_bowl_board_is_loaded_as_one_scope(self):
+        self.assertEqual(self.board["week_label"], "Bowls")
+        self.assertGreaterEqual(len(self.board["games"]), 40)
+        rows = [row for row in self.matrix["games"] if str(row.get("week")) == "99"]
+        self.assertEqual(len(rows), len(self.board["games"]))
+        self.assertTrue(all(row.get("bowl_name") for row in rows))
+
+    def test_projected_assignments_are_explicit(self):
+        if self.board["board_status"] == "PROJECTED":
+            self.assertTrue(all(row["assignment_status"] == "PROJECTED" for row in self.board["games"]))
+        self.assertIn("PROJECTED", self.page)
+
+    def test_portal_counts_cover_every_bowl_team(self):
+        requested = self.portal["coverage"]["requested"]
+        self.assertEqual(self.portal["coverage"]["available"], requested)
+        self.assertEqual(self.portal["coverage"]["unresolved"], [])
+
+    def test_command_center_has_bowl_availability_controls(self):
+        self.assertIn("String(w)==='99'?'BOWLS'", self.page)
+        self.assertIn('data-filter="AVAILABILITY">OPT-OUTS', self.page)
+        self.assertIn('data-filter="PORTAL">PORTAL', self.page)
+        self.assertIn("renderAvailabilityPanel", self.page)
+        self.assertIn("renderPortalPanel", self.page)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1399,6 +1399,12 @@ td.model-fit-col,td.state-col{border-left:1px solid rgba(220,230,238,.42)}
 .team-composite-rank.rank-tier-4{color:#ff8a5b}
 .team-composite-rank.rank-tier-5{color:#ff4d63}
 .matchup-team-name{flex:1 1 auto;min-width:0}
+.availability-count{flex:0 0 auto;border:1px solid #ff6b77;color:#ff8e98;background:#2a1118;border-radius:999px;padding:1px 4px;font-size:8px;font-weight:950;letter-spacing:.03em}
+.availability-team-card{border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:7px;background:#081522}
+.availability-team-head{display:flex;justify-content:space-between;gap:8px;font-size:11px;font-weight:950}
+.availability-impact{color:#ffb35c;font-size:9px}
+.availability-player{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;padding-top:6px;margin-top:6px;border-top:1px solid var(--line);font-size:10px}
+.availability-player small{grid-column:1/-1;color:var(--muted);font-size:8px}
 .matchup-live-score{flex:0 0 28px;width:28px;margin-left:auto;padding-left:4px;text-align:right;overflow:visible!important;font-size:12px;font-weight:950;color:#eef3f7;font-variant-numeric:tabular-nums}
 .game-live-state{font-size:9px;font-weight:950;color:var(--green);letter-spacing:.03em}
 .neutral-marker{color:var(--yellow);font-size:8px;font-weight:900;letter-spacing:.04em}
@@ -2628,6 +2634,8 @@ td.model-fit-col,td.state-col{border-left:1px solid rgba(220,230,238,.42)}
       <div class="activity-filters" id="activityFilters">
         <button class="activity-filter" data-filter="TEAMS">TEAMS</button>
         <button class="activity-filter" data-filter="SIGNALS">COACHES</button>
+        <button class="activity-filter" data-filter="AVAILABILITY">OPT-OUTS</button>
+        <button class="activity-filter" data-filter="PORTAL">PORTAL</button>
         <button class="activity-filter active" data-filter="MARKET">MARKET</button>
         <button class="activity-filter" data-filter="POSTGAME">POSTGAME</button>
       </div>
@@ -3445,7 +3453,7 @@ function fillWeeks(){
     `<option value="ALL">ALL WEEKS</option>` +
     weeks
       .map(
-        w => `<option value="${esc(w)}">WEEK ${esc(w)}</option>`
+        w => `<option value="${esc(w)}">${String(w)==='99'?'BOWLS':`WEEK ${esc(w)}`}</option>`
       )
       .join('');
 
@@ -4031,12 +4039,14 @@ function modelFitCell(game){
   return `<span class="model-fit-stack">${modelFitTeam(game.away_team,fit.away)}${modelFitTeam(game.home_team,fit.home)}</span>`;
 }
 
-function matchupTeam(team,rank,score=null){
+function matchupTeam(team,rank,score=null,availability=null){
   const slug = teamLogoSlug(team);
   const value=Number(rank);
   const valid=Number.isInteger(value) && value>=1 && value<=138;
   const scoreHtml=score===null || score===undefined || score==='' ? '' : `<span class="matchup-live-score">${esc(score)}</span>`;
-  return `<div class="matchup-team"><span class="team-logo-holder"><img src="logos/${esc(slug)}.png" alt="${esc(team)}" onerror="this.parentElement.style.display='none'"></span><span class="team-composite-rank ${compositeRankClass(rank)}" title="Canonical composite rank">${valid?esc(value):'—'}</span><span class="matchup-team-name" title="${esc(team)}">${esc(team)}</span>${scoreHtml}</div>`;
+  const outCount=Number(availability?.confirmed_out||0)+Number(availability?.expected_out||0);
+  const availabilityHtml=outCount?`<span class="availability-count" title="${outCount} confirmed or expected bowl absences">OUT ${outCount}</span>`:'';
+  return `<div class="matchup-team"><span class="team-logo-holder"><img src="logos/${esc(slug)}.png" alt="${esc(team)}" onerror="this.parentElement.style.display='none'"></span><span class="team-composite-rank ${compositeRankClass(rank)}" title="Canonical composite rank">${valid?esc(value):'—'}</span><span class="matchup-team-name" title="${esc(team)}">${esc(team)}</span>${availabilityHtml}${scoreHtml}</div>`;
 }
 
 function liveGameDisplay(game){
@@ -4510,8 +4520,8 @@ function mobileCurrentTotal(game,preferredSide){
 }
 
 function mobileMatchupWithMarket(game,live,totalSide){
-  const away=`<div class="mobile-command-team-line">${matchupTeam(game.away_team,game.team_composite_rank?.away,live.awayScore)}${mobileCurrentSpread(game,'away')}</div>`;
-  const home=`<div class="mobile-command-team-line">${matchupTeam(game.home_team,game.team_composite_rank?.home,live.homeScore)}${mobileCurrentSpread(game,'home')}</div>`;
+  const away=`<div class="mobile-command-team-line">${matchupTeam(game.away_team,game.team_composite_rank?.away,live.awayScore,game.bowl_availability?.away)}${mobileCurrentSpread(game,'away')}</div>`;
+  const home=`<div class="mobile-command-team-line">${matchupTeam(game.home_team,game.team_composite_rank?.home,live.homeScore,game.bowl_availability?.home)}${mobileCurrentSpread(game,'home')}</div>`;
   return `${away}${home}${mobileCurrentTotal(game,totalSide)}`;
 }
 
@@ -4696,6 +4706,7 @@ function renderMatrix(){
 
         <td class="matchup-col">
           <div class="matchup-kickoff">
+            ${game.bowl_name?`<span class="game-live-state">${esc(game.bowl_name)}${game.assignment_status==='PROJECTED'?' · PROJECTED':''}</span>`:''}
             ${live.active
               ? `<span class="game-live-state">${esc(live.label)}</span>`
               : `<span class="game-date">${esc(fmtKickoffDateET(game.kickoff_time))}</span>
@@ -4703,8 +4714,8 @@ function renderMatrix(){
             }
             ${game.neutral_site ? '<span class="neutral-marker" title="Neutral site">N</span>' : ''}
           </div>
-          ${matchupTeam(game.away_team,game.team_composite_rank?.away,live.awayScore)}
-          ${matchupTeam(game.home_team,game.team_composite_rank?.home,live.homeScore)}
+          ${matchupTeam(game.away_team,game.team_composite_rank?.away,live.awayScore,game.bowl_availability?.away)}
+          ${matchupTeam(game.home_team,game.team_composite_rank?.home,live.homeScore,game.bowl_availability?.home)}
         </td>
 
         <td class="model-col spread-group">
@@ -5518,6 +5529,45 @@ function renderSignalsPanel(game){
   </div>`;
 }
 
+function renderAvailabilityPanel(game){
+  if(!game) return '<div class="context-empty">Select a bowl game to view player availability.</div>';
+  const renderTeam=(team,data)=>{
+    const rows=Array.isArray(data?.players)?data.players:[];
+    const impact=[
+      Number(data?.spread_impact||0)?`Spread ${Number(data.spread_impact)>0?'+':''}${Number(data.spread_impact).toFixed(1)}`:'',
+      Number(data?.total_impact||0)?`Total ${Number(data.total_impact)>0?'+':''}${Number(data.total_impact).toFixed(1)}`:''
+    ].filter(Boolean).join(' · ') || 'No quantified adjustment';
+    return `<div class="availability-team-card">
+      <div class="availability-team-head"><span>${esc(team)}</span><span class="availability-impact">${esc(impact)}</span></div>
+      ${rows.length?rows.map(row=>`<div class="availability-player">
+        <strong>${esc(row.player)} · ${esc(row.position||'—')}</strong><span>${esc(String(row.status||'').replaceAll('_',' '))}</span>
+        <small>${esc(row.reason||'')} ${row.reported_at?`· ${esc(fmtDateTimeET(row.reported_at))}`:''}</small>
+      </div>`).join(''):'<div class="context-empty">No verified opt-outs reported.</div>'}
+    </div>`;
+  };
+  return `<div class="context-panel"><div class="context-section">
+    <div class="context-title">BOWL PLAYER AVAILABILITY</div>
+    ${renderTeam(game.away_team,game.bowl_availability?.away)}
+    ${renderTeam(game.home_team,game.bowl_availability?.home)}
+    <div class="context-empty">Only sourced reports are shown. Unverified rumors do not change projections.</div>
+  </div></div>`;
+}
+
+function renderPortalPanel(game){
+  if(!game) return '<div class="context-empty">Select a bowl game to view portal activity.</div>';
+  const renderTeam=(team,data)=>{
+    const available=Number(data?.outgoing_available||0), outgoing=Number(data?.outgoing||0), incoming=Number(data?.incoming||0);
+    const players=Array.isArray(data?.players)?data.players:[];
+    const link=data?.source_url?`<a href="${esc(data.source_url)}" target="_blank" rel="noopener">OPEN CFBDEPTH TRACKER →</a>`:'';
+    return `<div class="availability-team-card">
+      <div class="availability-team-head"><span>${esc(team)}</span><span class="availability-impact">${outgoing} OUT · ${available} AVAILABLE · ${incoming} IN</span></div>
+      ${players.length?players.slice().sort((a,b)=>Number(b.rating||0)-Number(a.rating||0)).slice(0,5).map(row=>`<div class="availability-player"><strong>${esc(row.player)} · ${esc(row.position||'—')}</strong><span>${esc(row.rating??'—')}</span><small>${esc(row.status||'')}</small></div>`).join(''):'<div class="context-empty">Player ratings require the licensed CFBDepth member export.</div>'}
+      ${link}
+    </div>`;
+  };
+  return `<div class="context-panel"><div class="context-section"><div class="context-title">TRANSFER PORTAL</div>${renderTeam(game.away_team,game.transfer_portal?.away)}${renderTeam(game.home_team,game.transfer_portal?.home)}<div class="context-empty">Portal entry is a warning signal, not automatically a confirmed bowl absence.</div></div></div>`;
+}
+
 function fmtContextDate(value){
   if(!value) return '—';
   const raw=String(value);
@@ -6109,6 +6159,16 @@ function renderActivity(){
 
   if(ACTIVITY_FILTER==='TEAMS'){
     activityList.innerHTML=renderTeamsPanel(selectedGame());
+    return;
+  }
+
+  if(ACTIVITY_FILTER==='AVAILABILITY'){
+    activityList.innerHTML=renderAvailabilityPanel(selectedGame());
+    return;
+  }
+
+  if(ACTIVITY_FILTER==='PORTAL'){
+    activityList.innerHTML=renderPortalPanel(selectedGame());
     return;
   }
 

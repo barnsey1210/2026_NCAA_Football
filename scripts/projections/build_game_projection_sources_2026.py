@@ -11,8 +11,10 @@ if str(ROOT) not in sys.path:
 
 from lib.ncaaf_config import canonical_team
 from scripts.projections.spplus_total import load_current_components, projected_total
+from scripts.bowls.schedule import merge_bowl_games
 
 PRESEASON_DB = Path("data/snapshots/preseason/preseason_db.json")
+BOWL_SCHEDULE = Path("data/canonical/bowl_schedule_2026.json")
 RATINGS = Path("data/ratings/ratings_latest.csv")
 SPPLUS_COMPONENTS = Path("data/ratings/spplus_2026_from_espn_latest.csv")
 OUT = Path("data/projections/game_projection_sources_2026.csv")
@@ -266,6 +268,7 @@ def massey_match_key(x):
 
 def load_db():
     db = json.loads(PRESEASON_DB.read_text())
+    db["games"] = merge_bowl_games(db.get("games", []), BOWL_SCHEDULE)
     games = db.get("games")
     if not isinstance(games, list) or not games:
         raise SystemExit(f"{PRESEASON_DB} does not contain a non-empty games list")
