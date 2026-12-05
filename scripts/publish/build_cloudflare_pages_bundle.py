@@ -5,11 +5,15 @@ from __future__ import annotations
 import argparse
 import json
 import shutil
+import sys
 from pathlib import Path
 from typing import Any, Iterable
 
 DEFAULT_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_MANIFEST = Path("config/cloudflare_pages_manifest.json")
+if str(DEFAULT_ROOT) not in sys.path:
+    sys.path.insert(0, str(DEFAULT_ROOT))
+from scripts.site.build_public_site import compact_public_war_room_matrix
 
 
 def relative_path(value: str, label: str) -> Path:
@@ -90,6 +94,8 @@ def materialized_bytes(source: Path, target: Path, manifest: dict[str, Any]) -> 
     if source.suffix.lower() != ".json":
         raise RuntimeError(f"compact JSON target is not JSON: {target}")
     payload = json.loads(source.read_text())
+    if target.as_posix() == "data/site/war_room_market_matrix.json":
+        payload = compact_public_war_room_matrix(payload)
     return (json.dumps(payload, separators=(",", ":"), ensure_ascii=False) + "\n").encode()
 
 

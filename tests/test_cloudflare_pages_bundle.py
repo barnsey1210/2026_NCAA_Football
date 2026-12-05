@@ -130,6 +130,29 @@ class CloudflarePagesBundleTests(unittest.TestCase):
             self.assertEqual(json.loads(output.read_text()), json.loads(matrix.read_text()))
             self.assertLess(output.stat().st_size, matrix.stat().st_size)
 
+    def test_war_room_matrix_uses_canonical_public_compactor(self):
+        payload = {
+            "schema_version": "war-room-market-matrix-v1",
+            "audit": {"large": "internal"},
+            "games": [{
+                "game_id": "g1",
+                "authority": {"spread": 3.5},
+                "operator_model": {"mode": "AUTO", "auto_authority": {"spread": 3.5}},
+            }],
+        }
+        with tempfile.TemporaryDirectory() as temporary:
+            source = Path(temporary) / "matrix.json"
+            source.write_text(json.dumps(payload))
+            body = bundle.materialized_bytes(
+                source,
+                Path("data/site/war_room_market_matrix.json"),
+                {"compact_json_files": ["data/site/war_room_market_matrix.json"]},
+            )
+        public = json.loads(body)
+        self.assertNotIn("audit", public)
+        self.assertEqual(public["games"][0]["operator_model"], {"mode": "AUTO"})
+        self.assertEqual(public["games"][0]["authority"]["spread"], 3.5)
+
     def test_public_current_market_serialization_is_lossless(self):
         with tempfile.TemporaryDirectory() as temporary:
             path = Path(temporary) / "current_market_contract.json"
