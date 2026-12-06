@@ -1,6 +1,7 @@
 {
   "season": 2026,
-  "book": "FanDuel",
+  "book": "Best of FanDuel and DraftKings",
+  "source_books": ["FanDuel", "DraftKings"],
   "jurisdiction": "Ohio",
   "captured_at": "2026-12-06T13:31:56-05:00",
   "capture_method": "user_provided_visual_capture",
@@ -16,52 +17,103 @@
     "semifinal": {
       "label": "Reach Semifinal",
       "slots": 4,
-      "status": "CURRENT_PARTIAL_VISUAL_CAPTURE",
+      "status": "CURRENT_BEST_PRICE_CAPTURE",
       "source_url": "https://sportsbook.fanduel.com/navigation/ncaaf",
       "prices": {
-        "Georgia": -550,
+        "Georgia": -490,
         "Notre Dame": -220,
-        "Texas": -125,
+        "Texas": 100,
         "Wake Forest": 110,
         "Miami-FL": 115,
         "Utah": 145,
-        "Tennessee": 280,
-        "Texas Tech": 420,
-        "Indiana": 600
+        "Tennessee": 320,
+        "Texas Tech": 540,
+        "Indiana": 600,
+        "Iowa": 610,
+        "BYU": 950,
+        "Boise State": 4200
+      },
+      "books": {
+        "Georgia": "DraftKings",
+        "Notre Dame": "FanDuel",
+        "Texas": "DraftKings",
+        "Wake Forest": "FanDuel",
+        "Miami-FL": "FanDuel",
+        "Utah": "FanDuel",
+        "Tennessee": "DraftKings",
+        "Texas Tech": "DraftKings",
+        "Indiana": "FanDuel",
+        "Iowa": "DraftKings",
+        "BYU": "DraftKings",
+        "Boise State": "DraftKings"
       }
     },
     "championship": {
       "label": "Reach Championship",
       "slots": 2,
-      "status": "CURRENT_PARTIAL_VISUAL_CAPTURE",
+      "status": "CURRENT_BEST_PRICE_CAPTURE",
       "source_url": "https://sportsbook.fanduel.com/navigation/ncaaf",
       "prices": {
-        "Georgia": -185,
+        "Georgia": -182,
         "Notre Dame": 115,
         "Miami-FL": 400,
-        "Texas": 460,
-        "Tennessee": 550,
+        "Texas": 495,
+        "Tennessee": 650,
         "Utah": 600,
         "Wake Forest": 650,
-        "Indiana": 1000,
-        "Texas Tech": 1100
+        "Indiana": 1050,
+        "Texas Tech": 1500,
+        "Iowa": 1150,
+        "BYU": 2150,
+        "Boise State": 55000
+      },
+      "books": {
+        "Georgia": "DraftKings",
+        "Notre Dame": "FanDuel",
+        "Miami-FL": "FanDuel",
+        "Texas": "DraftKings",
+        "Tennessee": "DraftKings",
+        "Utah": "FanDuel",
+        "Wake Forest": "FanDuel",
+        "Indiana": "DraftKings",
+        "Texas Tech": "DraftKings",
+        "Iowa": "DraftKings",
+        "BYU": "DraftKings",
+        "Boise State": "DraftKings"
       }
     },
     "title": {
       "label": "Win Championship",
       "slots": 1,
-      "status": "CURRENT_PARTIAL_VISUAL_CAPTURE",
+      "status": "CURRENT_BEST_PRICE_CAPTURE",
       "source_url": "https://sportsbook.fanduel.com/navigation/ncaaf",
       "prices": {
-        "Georgia": 115,
+        "Georgia": 118,
         "Notre Dame": 350,
-        "Texas": 900,
+        "Texas": 1150,
         "Miami-FL": 1100,
         "Wake Forest": 1500,
-        "Tennessee": 1700,
+        "Tennessee": 2050,
         "Utah": 2200,
-        "Indiana": 2200,
-        "Texas Tech": 3500
+        "Indiana": 2600,
+        "Texas Tech": 5400,
+        "Iowa": 4000,
+        "BYU": 5800,
+        "Boise State": 90000
+      },
+      "books": {
+        "Georgia": "DraftKings",
+        "Notre Dame": "FanDuel",
+        "Texas": "DraftKings",
+        "Miami-FL": "FanDuel",
+        "Wake Forest": "FanDuel",
+        "Tennessee": "DraftKings",
+        "Utah": "FanDuel",
+        "Indiana": "DraftKings",
+        "Texas Tech": "DraftKings",
+        "Iowa": "DraftKings",
+        "BYU": "DraftKings",
+        "Boise State": "DraftKings"
       }
     }
   }

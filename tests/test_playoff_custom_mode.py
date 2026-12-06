@@ -59,8 +59,8 @@ class PlayoffCustomModeTest(unittest.TestCase):
         page = (ROOT / "playoff_v2.html").read_text()
         self.assertIn("playoff_custom.css", page)
         self.assertIn("playoff_custom.js", page)
-        self.assertIn("playoff_custom.css?v=cfp-custom-v37", page)
-        self.assertIn("playoff_custom.js?v=cfp-custom-v37", page)
+        self.assertIn("playoff_custom.css?v=cfp-custom-v38", page)
+        self.assertIn("playoff_custom.js?v=cfp-custom-v38", page)
         self.assertIn("Projected CFP Field", page)
         self.assertIn("P.projected_field", page)
         self.assertIn("document.getElementById('rankings')", page)
@@ -93,7 +93,7 @@ class PlayoffCustomModeTest(unittest.TestCase):
             "refreshOdds",
             "Current Market Odds",
             "marketFairProbabilities",
-            "Model advancement probabilities are available for every round",
+            "Best available FanDuel and DraftKings prices",
             "playoff_market_odds_2026.json",
         ):
             self.assertIn(marker, self.js)
@@ -103,23 +103,24 @@ class PlayoffCustomModeTest(unittest.TestCase):
 
     def test_market_snapshot_and_round_edge_contract(self):
         market = json.loads((ROOT / "data/site/playoff_market_odds_2026.json").read_text())
-        self.assertEqual(market["book"], "FanDuel")
+        self.assertEqual(market["book"], "Best of FanDuel and DraftKings")
         self.assertEqual(set(market["markets"]), {"quarterfinal", "semifinal", "championship", "title"})
         self.assertEqual([market["markets"][x]["slots"] for x in ("quarterfinal", "semifinal", "championship", "title")], [8, 4, 2, 1])
         self.assertEqual(market["captured_at"][:10], "2026-12-06")
         self.assertEqual(market["capture_method"], "user_provided_visual_capture")
-        self.assertEqual(market["markets"]["title"]["prices"]["Georgia"], 115)
-        self.assertEqual(market["markets"]["championship"]["prices"]["Georgia"], -185)
-        self.assertEqual(market["markets"]["semifinal"]["prices"]["Georgia"], -550)
-        self.assertEqual(len(market["markets"]["championship"]["prices"]), 9)
+        self.assertEqual(market["markets"]["title"]["prices"]["Georgia"], 118)
+        self.assertEqual(market["markets"]["championship"]["prices"]["Georgia"], -182)
+        self.assertEqual(market["markets"]["semifinal"]["prices"]["Georgia"], -490)
+        self.assertEqual(market["markets"]["title"]["books"]["Georgia"], "DraftKings")
+        self.assertEqual(len(market["markets"]["championship"]["prices"]), 12)
         self.assertEqual(market["markets"]["quarterfinal"]["status"], "UNAVAILABLE_NOT_LISTED")
-        self.assertEqual(market["markets"]["semifinal"]["status"], "CURRENT_PARTIAL_VISUAL_CAPTURE")
+        self.assertEqual(market["markets"]["semifinal"]["status"], "CURRENT_BEST_PRICE_CAPTURE")
         self.assertEqual(market["markets"]["quarterfinal"]["prices"], {})
         self.assertIn("NO CURRENT MARKET", self.js)
-        for marker in ("edgeCell", "edge-positive", "edge-negative", "marketEdge"):
+        for marker in ("edgeCell", "edge-positive", "edge-negative", "marketEdge", "bookLogo", "market-book-logo"):
             self.assertIn(marker, self.js)
         self.assertIn("Edge / Mkt", self.js)
-        self.assertIn("${displayAmerican(price)}</small>", self.js)
+        self.assertIn("${displayAmerican(price)}${bookLogo(book)}</small>", self.js)
 
     def test_drag_swap_inline_lines_and_variable_simulated_scores(self):
         for marker in ("swapSeeds", "drag-handle", "data-seed-row", "simulateGame", "normalRandom", "state.scores", "2000/(events.length+4)", "notre-dame", "Number(a.overall_rank)-Number(b.overall_rank)"):
