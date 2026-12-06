@@ -59,8 +59,8 @@ class PlayoffCustomModeTest(unittest.TestCase):
         page = (ROOT / "playoff_v2.html").read_text()
         self.assertIn("playoff_custom.css", page)
         self.assertIn("playoff_custom.js", page)
-        self.assertIn("playoff_custom.css?v=cfp-custom-v35", page)
-        self.assertIn("playoff_custom.js?v=cfp-custom-v35", page)
+        self.assertIn("playoff_custom.css?v=cfp-custom-v36", page)
+        self.assertIn("playoff_custom.js?v=cfp-custom-v36", page)
         self.assertIn("Projected CFP Field", page)
         self.assertIn("P.projected_field", page)
         self.assertIn("document.getElementById('rankings')", page)
@@ -159,7 +159,7 @@ class PlayoffCustomModeTest(unittest.TestCase):
         self.assertIn("CURRENT_CFP_FIELD", self.js)
         self.assertIn("CURRENT_CFP_NEXT_OUT", self.js)
         self.assertIn("currentCfpSeeds(committeeSnapshot)", self.js)
-        self.assertIn("Reset to Current CFP Field", self.js)
+        self.assertIn("Reset to Displayed Field", self.js)
         self.assertIn("next teams out 13–20", self.js)
         self.assertIn('class="team-first-picker"', self.js)
         self.assertIn('id="teamFirstTeam"', self.js)
@@ -231,7 +231,7 @@ class PlayoffCustomModeTest(unittest.TestCase):
 
     def test_current_committee_field_is_the_custom_default(self):
         module = self.js
-        for seed, team in enumerate(("Georgia", "Utah", "Texas", "Notre Dame", "Tennessee", "Miami-FL", "Wake Forest", "BYU", "Texas Tech", "Iowa", "Indiana", "Boise State"), 1):
+        for seed, team in enumerate(("Georgia", "Utah", "Wake Forest", "Notre Dame", "Texas", "Tennessee", "Miami-FL", "Indiana", "BYU", "Texas Tech", "Iowa", "Boise State"), 1):
             self.assertIn(f"{seed}:'{team}'", module)
         for team in ("USC", "Alabama", "UCLA", "Oklahoma", "Arizona", "Oregon", "Houston", "Florida"):
             self.assertIn(f"'{team}'", module)
