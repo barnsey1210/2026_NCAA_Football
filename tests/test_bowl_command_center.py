@@ -16,15 +16,16 @@ class BowlCommandCenterTest(unittest.TestCase):
 
     def test_bowl_board_is_loaded_as_one_scope(self):
         self.assertEqual(self.board["week_label"], "Bowls")
-        self.assertGreaterEqual(len(self.board["games"]), 39)
+        self.assertEqual(len(self.board["games"]), 10)
         rows = [row for row in self.matrix["games"] if str(row.get("week")) == "99"]
         self.assertEqual(len(rows), len(self.board["games"]))
         self.assertTrue(all(row.get("bowl_name") for row in rows))
 
-    def test_projected_assignments_are_explicit(self):
-        if self.board["board_status"] == "PROJECTED":
-            self.assertTrue(all(row["assignment_status"] == "PROJECTED" for row in self.board["games"]))
-        self.assertIn("PROJECTED", self.page)
+    def test_only_fully_confirmed_assignments_are_published(self):
+        self.assertEqual(self.board["board_status"], "OFFICIAL")
+        self.assertTrue(all(row["assignment_status"] == "OFFICIAL" for row in self.board["games"]))
+        self.assertTrue(all(row.get("away_team") and row.get("home_team") for row in self.board["games"]))
+        self.assertFalse(any("TBD" in (row["away_team"], row["home_team"]) for row in self.board["games"]))
 
     def test_confirmed_puerto_rico_bowl_replaces_projections(self):
         rows = [row for row in self.board["games"] if "Puerto Rico Bowl" in row["bowl_name"]]
@@ -58,7 +59,7 @@ class BowlCommandCenterTest(unittest.TestCase):
         self.assertIn("gameCalendarDate(game)", self.page)
         self.assertIn("PORTAL ${portalCount}", self.page)
 
-    def test_projected_bowl_dates_are_available_for_display_and_sorting(self):
+    def test_confirmed_bowl_dates_are_available_for_display_and_sorting(self):
         self.assertTrue(all(row.get("date") for row in self.board["games"]))
         self.assertIn("new Date(gameCalendarDate(a) || 0).getTime()", self.page)
 

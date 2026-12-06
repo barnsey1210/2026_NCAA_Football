@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""Build the canonical projected/official bowl schedule used by Command Center.
-
-Projected rows are intentionally labeled. Official CFBD postseason rows replace
-matching bowl names once assignments are published.
-"""
+"""Build the confirmed-only bowl schedule used by Command Center."""
 from __future__ import annotations
 
 import json
@@ -16,10 +12,7 @@ OUT = ROOT / "data/canonical/bowl_schedule_2026.json"
 CFBD = ROOT / "data/canonical/cfbd_schedule_2026.json"
 CONFIRMED = ROOT / "data/canonical/bowl_confirmed_assignments_2026.json"
 
-SOURCES = [
-    "https://sports.yahoo.com/college-football/articles/college-football-bowl-projections-updated-090001819.html",
-    "https://www.cbssports.com/college-football/bowls/predictions/",
-]
+SOURCES = ["https://www.on3.com/news/college-football-2026-27-bowl-pairings-full-list-of-cofirmed-matchups-playoff-games/"]
 
 # Current pre-selection projection board. This is replaced, not blended, when
 # official postseason assignments become available from CFBD.
@@ -73,26 +66,6 @@ def slug(value: str) -> str:
 
 def official_rows() -> list[dict]:
     rows = []
-    if CFBD.is_file():
-        payload = json.loads(CFBD.read_text(encoding="utf-8"))
-        rows.extend([
-        {
-            "game_id": f"cfbd-{row['cfbd_game_id']}",
-            "season": 2026,
-            "week": 99,
-            "date": row.get("date"),
-            "kickoff_time": row.get("start_date"),
-            "away_team": row.get("away_team"),
-            "home_team": row.get("home_team"),
-            "neutral_site": bool(row.get("neutral_site")),
-            "bowl_name": row.get("notes") or "Postseason",
-            "assignment_status": "OFFICIAL",
-            "source": "CollegeFootballData postseason schedule",
-        }
-        for row in payload.get("games", [])
-        if str(row.get("season_type") or "").lower() == "postseason"
-        and row.get("away_team") and row.get("home_team")
-        ])
     if CONFIRMED.is_file():
         payload = json.loads(CONFIRMED.read_text(encoding="utf-8"))
         rows.extend(payload.get("games", []))
@@ -104,22 +77,7 @@ def official_rows() -> list[dict]:
 
 
 def projected_rows() -> list[dict]:
-    return [
-        {
-            "game_id": f"bowl-2026-{slug(name)}",
-            "season": 2026,
-            "week": 99,
-            "date": date,
-            "kickoff_time": None,
-            "away_team": away,
-            "home_team": home,
-            "neutral_site": neutral,
-            "bowl_name": name,
-            "assignment_status": "PROJECTED",
-            "source": "CBS Sports bowl projections",
-        }
-        for name, date, away, home, neutral in PROJECTED
-    ]
+    return []
 
 
 def merge_assignments(projected: list[dict], official: list[dict]) -> list[dict]:
