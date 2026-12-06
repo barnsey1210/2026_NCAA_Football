@@ -16,7 +16,7 @@ class BowlCommandCenterTest(unittest.TestCase):
 
     def test_bowl_board_is_loaded_as_one_scope(self):
         self.assertEqual(self.board["week_label"], "Bowls")
-        self.assertEqual(len(self.board["games"]), 37)
+        self.assertEqual(len(self.board["games"]), 39)
         rows = [row for row in self.matrix["games"] if str(row.get("week")) == "99"]
         self.assertEqual(len(rows), len(self.board["games"]))
         self.assertTrue(all(row.get("bowl_name") for row in rows))
