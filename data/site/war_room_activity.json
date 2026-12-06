@@ -1,7 +1,513 @@
 {
-  "built_at": "2026-12-06T20:14:05.034450Z",
-  "event_count": 389531,
+  "built_at": "2026-12-06T20:28:26.109572Z",
+  "event_count": 389539,
   "events": [
+    {
+      "away_team": "Oregon",
+      "book": "FanDuel",
+      "correlation_id": "theodds_20261206T202817Z",
+      "created_at": "2026-12-06T20:28:26.109572Z",
+      "cycle_id": "2026_WK99_PREP",
+      "detected_at": "2026-12-06T20:28:26.109572Z",
+      "display_priority": 92,
+      "entity_id": "bowl-2026-alamo-bowl|spread|best",
+      "entity_type": "game_market",
+      "event_id": "wrp_e72016d0118e963f2caaaf20",
+      "event_timestamp": "2026-12-06T20:28:26.109572Z",
+      "event_type": "BEST_SPREAD_CHANGED",
+      "event_version": 1,
+      "game_id": "bowl-2026-alamo-bowl",
+      "home_team": "Houston",
+      "idempotency_key": "BEST_SPREAD_CHANGED|bowl-2026-alamo-bowl|spread|best|9056c909b5a3500cb6d7d5a877718f81cca6d69025618a8d136a4d7b7b383347|79660372d68886375dcb00a9a99739b3952d84739ac17ff600fca14c99ad1e8f",
+      "market": "spread",
+      "metadata": {
+        "move_classifications": [
+          "LINE_MOVE",
+          "PRICE_CHANGE"
+        ],
+        "new_best": {
+          "best_edge": 4.3,
+          "best_side": "away",
+          "book": "FanDuel",
+          "line": -3.5,
+          "market": "spread",
+          "price": -120,
+          "quote_timestamp": "2026-12-06T20:27:39Z",
+          "selection_source": "LATEST_FAST_PULL"
+        },
+        "new_book": "FanDuel",
+        "old_best": {
+          "best_edge": 3.3,
+          "best_side": "away",
+          "book": "FanDuel",
+          "line": -4.5,
+          "market": "spread",
+          "price": -108,
+          "quote_timestamp": "2026-12-06T20:25:33Z",
+          "selection_source": "LATEST_FAST_PULL"
+        },
+        "old_book": "FanDuel",
+        "primary_classification": "LINE_MOVE"
+      },
+      "new_line": -3.5,
+      "new_price": -120,
+      "observed_at": "2026-12-06T20:28:26.109572Z",
+      "old_line": -4.5,
+      "old_price": -108,
+      "payload": {
+        "move_classifications": [
+          "LINE_MOVE",
+          "PRICE_CHANGE"
+        ],
+        "new_best": {
+          "best_edge": 4.3,
+          "best_side": "away",
+          "book": "FanDuel",
+          "line": -3.5,
+          "market": "spread",
+          "price": -120,
+          "quote_timestamp": "2026-12-06T20:27:39Z",
+          "selection_source": "LATEST_FAST_PULL"
+        },
+        "new_book": "FanDuel",
+        "old_best": {
+          "best_edge": 3.3,
+          "best_side": "away",
+          "book": "FanDuel",
+          "line": -4.5,
+          "market": "spread",
+          "price": -108,
+          "quote_timestamp": "2026-12-06T20:25:33Z",
+          "selection_source": "LATEST_FAST_PULL"
+        },
+        "old_book": "FanDuel",
+        "primary_classification": "LINE_MOVE"
+      },
+      "refresh_id": "theodds_20261206T202817Z",
+      "season": 2026,
+      "side": "away",
+      "significance": "ACTIONABLE",
+      "source": null,
+      "source_system": "war_room_matrix_observer",
+      "underlying_event_ids": [
+        "wre_9f979669e9517f005be7d74c"
+      ],
+      "week": 99
+    },
+    {
+      "away_team": "Oregon",
+      "book": "FanDuel",
+      "correlation_id": "theodds_20261206T202817Z",
+      "created_at": "2026-12-06T20:28:26.109572Z",
+      "cycle_id": "2026_WK99_PREP",
+      "detected_at": "2026-12-06T20:28:26.109572Z",
+      "display_priority": 95,
+      "entity_id": "bowl-2026-alamo-bowl|spread|edge",
+      "entity_type": "game_edge",
+      "event_id": "wrp_8e64d3598a63d5466a0be0db",
+      "event_timestamp": "2026-12-06T20:28:26.109572Z",
+      "event_type": "EDGE_ACTIONABLE_CHANGED",
+      "event_version": 1,
+      "game_id": "bowl-2026-alamo-bowl",
+      "home_team": "Houston",
+      "idempotency_key": "EDGE_ACTIONABLE_CHANGED|bowl-2026-alamo-bowl|spread|edge|spread|3.3|4.3|away|away|theodds_20261206T202817Z",
+      "market": "spread",
+      "metadata": {
+        "new_book": "FanDuel",
+        "new_edge": 4.3,
+        "new_side": "away",
+        "old_book": "FanDuel",
+        "old_edge": 3.3,
+        "old_side": "away"
+      },
+      "new_line": -3.5,
+      "new_price": -120,
+      "observed_at": "2026-12-06T20:28:26.109572Z",
+      "old_line": -4.5,
+      "old_price": -108,
+      "payload": {
+        "new_book": "FanDuel",
+        "new_edge": 4.3,
+        "new_side": "away",
+        "old_book": "FanDuel",
+        "old_edge": 3.3,
+        "old_side": "away"
+      },
+      "refresh_id": "theodds_20261206T202817Z",
+      "season": 2026,
+      "side": "away",
+      "significance": "ACTIONABLE",
+      "source": null,
+      "source_system": "war_room_matrix_observer",
+      "underlying_event_ids": [
+        "wre_3a31b5ace2bbcd065313f3df"
+      ],
+      "week": 99
+    },
+    {
+      "away_team": "Oregon",
+      "book": "FanDuel",
+      "correlation_id": "theodds_20261206T202817Z",
+      "created_at": "2026-12-06T20:28:26.109572Z",
+      "cycle_id": "2026_WK99_PREP",
+      "detected_at": "2026-12-06T20:28:26.109572Z",
+      "display_priority": 80,
+      "entity_id": "bowl-2026-alamo-bowl|FanDuel|spread",
+      "entity_type": "market",
+      "event_id": "wrp_ef31afc9d3301782e10c22fd",
+      "event_timestamp": "2026-12-06T20:27:39Z",
+      "event_type": "MARKET_MOVE",
+      "event_version": 1,
+      "game_id": "bowl-2026-alamo-bowl",
+      "home_team": "Houston",
+      "idempotency_key": "SPREAD_MOVED|bowl-2026-alamo-bowl|FanDuel|spread|1325b6b8d374913ad94044c2a29eedb635bc44c09708a2c1bd308c4d7bc8bdba|c8640e59c4dea7eb0d7cdc22af9591d0b497d602c09553a1752a0c55b422600a",
+      "market": "spread",
+      "metadata": {
+        "books": [
+          "FanDuel"
+        ],
+        "selection_source": "LATEST_FAST_PULL"
+      },
+      "new_line": 3.5,
+      "new_price": 100,
+      "observed_at": "2026-12-06T20:27:39Z",
+      "old_line": 4.5,
+      "old_price": -112,
+      "payload": {
+        "books": [
+          "FanDuel"
+        ],
+        "selection_source": "LATEST_FAST_PULL"
+      },
+      "refresh_id": "theodds_20261206T202817Z",
+      "season": 2026,
+      "side": "home",
+      "significance": "ACTIONABLE",
+      "source": "The Odds API",
+      "source_system": "canonical_market",
+      "underlying_event_ids": [
+        "wre_2b608c81863e82fa25924bc1"
+      ],
+      "week": 99
+    },
+    {
+      "away_team": "Texas State",
+      "book": "FanDuel",
+      "correlation_id": "theodds_20261206T202119Z",
+      "created_at": "2026-12-06T20:22:07.351532Z",
+      "cycle_id": "2026_WK99_PREP",
+      "detected_at": "2026-12-06T20:22:07.351532Z",
+      "display_priority": 92,
+      "entity_id": "bowl-2026-famous-idaho-potato-bowl|spread|best",
+      "entity_type": "game_market",
+      "event_id": "wrp_b11d40b040581f36d2efeaca",
+      "event_timestamp": "2026-12-06T20:22:07.351532Z",
+      "event_type": "BEST_SPREAD_CHANGED",
+      "event_version": 1,
+      "game_id": "bowl-2026-famous-idaho-potato-bowl",
+      "home_team": "Western Michigan",
+      "idempotency_key": "BEST_SPREAD_CHANGED|bowl-2026-famous-idaho-potato-bowl|spread|best|c39752fd7a4905a8639903b007918deb35513bba7113bded7d68153cfd04f6c6|93f6e8e5bb007572f7c7d2a77c19be0316a20597112b8b9c740fbd5ffe00fd46",
+      "market": "spread",
+      "metadata": {
+        "move_classifications": [
+          "PRICE_CHANGE"
+        ],
+        "new_best": {
+          "best_edge": 1.2,
+          "best_side": "away",
+          "book": "FanDuel",
+          "line": -6.5,
+          "market": "spread",
+          "price": -128,
+          "quote_timestamp": "2026-12-06T20:21:10Z",
+          "selection_source": "LATEST_FAST_PULL"
+        },
+        "new_book": "FanDuel",
+        "old_best": {
+          "best_edge": 1.2,
+          "best_side": "away",
+          "book": "FanDuel",
+          "line": -6.5,
+          "market": "spread",
+          "price": -115,
+          "quote_timestamp": "2026-12-06T20:13:51Z",
+          "selection_source": "LATEST_FAST_PULL"
+        },
+        "old_book": "FanDuel",
+        "primary_classification": "PRICE_CHANGE"
+      },
+      "new_line": -6.5,
+      "new_price": -128,
+      "observed_at": "2026-12-06T20:22:07.351532Z",
+      "old_line": -6.5,
+      "old_price": -115,
+      "payload": {
+        "move_classifications": [
+          "PRICE_CHANGE"
+        ],
+        "new_best": {
+          "best_edge": 1.2,
+          "best_side": "away",
+          "book": "FanDuel",
+          "line": -6.5,
+          "market": "spread",
+          "price": -128,
+          "quote_timestamp": "2026-12-06T20:21:10Z",
+          "selection_source": "LATEST_FAST_PULL"
+        },
+        "new_book": "FanDuel",
+        "old_best": {
+          "best_edge": 1.2,
+          "best_side": "away",
+          "book": "FanDuel",
+          "line": -6.5,
+          "market": "spread",
+          "price": -115,
+          "quote_timestamp": "2026-12-06T20:13:51Z",
+          "selection_source": "LATEST_FAST_PULL"
+        },
+        "old_book": "FanDuel",
+        "primary_classification": "PRICE_CHANGE"
+      },
+      "refresh_id": "theodds_20261206T202119Z",
+      "season": 2026,
+      "side": "away",
+      "significance": "ACTIONABLE",
+      "source": null,
+      "source_system": "war_room_matrix_observer",
+      "underlying_event_ids": [
+        "wre_c0c0b8d5b9caa67ad7060d8a"
+      ],
+      "week": 99
+    },
+    {
+      "away_team": "Oregon",
+      "book": "FanDuel",
+      "correlation_id": "theodds_20261206T202119Z",
+      "created_at": "2026-12-06T20:22:07.351532Z",
+      "cycle_id": "2026_WK99_PREP",
+      "detected_at": "2026-12-06T20:22:07.351532Z",
+      "display_priority": 92,
+      "entity_id": "bowl-2026-alamo-bowl|spread|best",
+      "entity_type": "game_market",
+      "event_id": "wrp_433ba6f2ed0ee7be9b648f92",
+      "event_timestamp": "2026-12-06T20:22:07.351532Z",
+      "event_type": "BEST_SPREAD_CHANGED",
+      "event_version": 1,
+      "game_id": "bowl-2026-alamo-bowl",
+      "home_team": "Houston",
+      "idempotency_key": "BEST_SPREAD_CHANGED|bowl-2026-alamo-bowl|spread|best|cef94ada36f171118a68c104acd656fac82f55b5f3dbb2833d527bb451fd4d6d|5e6de855ca83cbb6c748cb31786c6f34032ff55b5e4efddd6c7b3a7d4248d1ab",
+      "market": "spread",
+      "metadata": {
+        "move_classifications": [
+          "PRICE_CHANGE"
+        ],
+        "new_best": {
+          "best_edge": 3.3,
+          "best_side": "away",
+          "book": "FanDuel",
+          "line": -4.5,
+          "market": "spread",
+          "price": -108,
+          "quote_timestamp": "2026-12-06T20:21:10Z",
+          "selection_source": "LATEST_FAST_PULL"
+        },
+        "new_book": "FanDuel",
+        "old_best": {
+          "best_edge": 3.3,
+          "best_side": "away",
+          "book": "FanDuel",
+          "line": -4.5,
+          "market": "spread",
+          "price": -106,
+          "quote_timestamp": "2026-12-06T20:13:51Z",
+          "selection_source": "LATEST_FAST_PULL"
+        },
+        "old_book": "FanDuel",
+        "primary_classification": "PRICE_CHANGE"
+      },
+      "new_line": -4.5,
+      "new_price": -108,
+      "observed_at": "2026-12-06T20:22:07.351532Z",
+      "old_line": -4.5,
+      "old_price": -106,
+      "payload": {
+        "move_classifications": [
+          "PRICE_CHANGE"
+        ],
+        "new_best": {
+          "best_edge": 3.3,
+          "best_side": "away",
+          "book": "FanDuel",
+          "line": -4.5,
+          "market": "spread",
+          "price": -108,
+          "quote_timestamp": "2026-12-06T20:21:10Z",
+          "selection_source": "LATEST_FAST_PULL"
+        },
+        "new_book": "FanDuel",
+        "old_best": {
+          "best_edge": 3.3,
+          "best_side": "away",
+          "book": "FanDuel",
+          "line": -4.5,
+          "market": "spread",
+          "price": -106,
+          "quote_timestamp": "2026-12-06T20:13:51Z",
+          "selection_source": "LATEST_FAST_PULL"
+        },
+        "old_book": "FanDuel",
+        "primary_classification": "PRICE_CHANGE"
+      },
+      "refresh_id": "theodds_20261206T202119Z",
+      "season": 2026,
+      "side": "away",
+      "significance": "ACTIONABLE",
+      "source": null,
+      "source_system": "war_room_matrix_observer",
+      "underlying_event_ids": [
+        "wre_bb420ab658c46fb2c247b0e4"
+      ],
+      "week": 99
+    },
+    {
+      "away_team": "Florida",
+      "book": "FanDuel",
+      "correlation_id": "theodds_20261206T202119Z",
+      "created_at": "2026-12-06T20:22:07.351532Z",
+      "cycle_id": "2026_WK99_PREP",
+      "detected_at": "2026-12-06T20:22:07.351532Z",
+      "display_priority": 92,
+      "entity_id": "bowl-2026-reliaquest-bowl|spread|best",
+      "entity_type": "game_market",
+      "event_id": "wrp_2c49ad76e853f649837f8868",
+      "event_timestamp": "2026-12-06T20:22:07.351532Z",
+      "event_type": "BEST_SPREAD_CHANGED",
+      "event_version": 1,
+      "game_id": "bowl-2026-reliaquest-bowl",
+      "home_team": "Nebraska",
+      "idempotency_key": "BEST_SPREAD_CHANGED|bowl-2026-reliaquest-bowl|spread|best|7a3985de96fc763bb9e664b271af2a1e6d429e7fafb88bd6d44651d805f5c385|0c0d41d2168922a350ffb3f4702873ea1c93530cad10d9c2f01a391719e1d0b3",
+      "market": "spread",
+      "metadata": {
+        "move_classifications": [
+          "LINE_MOVE",
+          "PRICE_CHANGE"
+        ],
+        "new_best": {
+          "best_edge": 2.567,
+          "best_side": "home",
+          "book": "FanDuel",
+          "line": 2.5,
+          "market": "spread",
+          "price": 100,
+          "quote_timestamp": "2026-12-06T20:21:10Z",
+          "selection_source": "LATEST_FAST_PULL"
+        },
+        "new_book": "FanDuel",
+        "old_best": {
+          "best_edge": 1.567,
+          "best_side": "home",
+          "book": "FanDuel",
+          "line": 1.5,
+          "market": "spread",
+          "price": -110,
+          "quote_timestamp": "2026-12-06T20:13:51Z",
+          "selection_source": "LATEST_FAST_PULL"
+        },
+        "old_book": "FanDuel",
+        "primary_classification": "LINE_MOVE"
+      },
+      "new_line": 2.5,
+      "new_price": 100,
+      "observed_at": "2026-12-06T20:22:07.351532Z",
+      "old_line": 1.5,
+      "old_price": -110,
+      "payload": {
+        "move_classifications": [
+          "LINE_MOVE",
+          "PRICE_CHANGE"
+        ],
+        "new_best": {
+          "best_edge": 2.567,
+          "best_side": "home",
+          "book": "FanDuel",
+          "line": 2.5,
+          "market": "spread",
+          "price": 100,
+          "quote_timestamp": "2026-12-06T20:21:10Z",
+          "selection_source": "LATEST_FAST_PULL"
+        },
+        "new_book": "FanDuel",
+        "old_best": {
+          "best_edge": 1.567,
+          "best_side": "home",
+          "book": "FanDuel",
+          "line": 1.5,
+          "market": "spread",
+          "price": -110,
+          "quote_timestamp": "2026-12-06T20:13:51Z",
+          "selection_source": "LATEST_FAST_PULL"
+        },
+        "old_book": "FanDuel",
+        "primary_classification": "LINE_MOVE"
+      },
+      "refresh_id": "theodds_20261206T202119Z",
+      "season": 2026,
+      "side": "home",
+      "significance": "ACTIONABLE",
+      "source": null,
+      "source_system": "war_room_matrix_observer",
+      "underlying_event_ids": [
+        "wre_a8256a7e704ff34cf7e440fa"
+      ],
+      "week": 99
+    },
+    {
+      "away_team": "Florida",
+      "book": "FanDuel",
+      "correlation_id": "theodds_20261206T202119Z",
+      "created_at": "2026-12-06T20:22:07.351532Z",
+      "cycle_id": "2026_WK99_PREP",
+      "detected_at": "2026-12-06T20:22:07.351532Z",
+      "display_priority": 80,
+      "entity_id": "bowl-2026-reliaquest-bowl|FanDuel|spread",
+      "entity_type": "market",
+      "event_id": "wrp_d2fe3515c61469bda76c346d",
+      "event_timestamp": "2026-12-06T20:21:10Z",
+      "event_type": "MARKET_MOVE",
+      "event_version": 1,
+      "game_id": "bowl-2026-reliaquest-bowl",
+      "home_team": "Nebraska",
+      "idempotency_key": "SPREAD_MOVED|bowl-2026-reliaquest-bowl|FanDuel|spread|7349a54717c681945d9ea0175b0d67033669b3d42e2564fbba76a06635be21b9|9dec05bf7f473aaacea3a0279248a4f13240241c917b5a51f42890169bac6f5f",
+      "market": "spread",
+      "metadata": {
+        "books": [
+          "FanDuel"
+        ],
+        "selection_source": "LATEST_FAST_PULL"
+      },
+      "new_line": 2.5,
+      "new_price": 100,
+      "observed_at": "2026-12-06T20:21:10Z",
+      "old_line": 1.5,
+      "old_price": -110,
+      "payload": {
+        "books": [
+          "FanDuel"
+        ],
+        "selection_source": "LATEST_FAST_PULL"
+      },
+      "refresh_id": "theodds_20261206T202119Z",
+      "season": 2026,
+      "side": "home",
+      "significance": "ACTIONABLE",
+      "source": "The Odds API",
+      "source_system": "canonical_market",
+      "underlying_event_ids": [
+        "wre_53e20d2a0fa55a1fa36a463f"
+      ],
+      "week": 99
+    },
     {
       "away_team": "Florida",
       "book": "FanDuel",
@@ -12331,395 +12837,16 @@
         "wre_a944dbdf2a6551a12f838ed8"
       ],
       "week": 11
-    },
-    {
-      "away_team": "Northern Illinois",
-      "book": null,
-      "correlation_id": "theodds_20261206T094901Z",
-      "created_at": "2026-12-06T09:49:46.014895Z",
-      "cycle_id": "2026_WK9_PREP",
-      "detected_at": "2026-12-06T09:49:46.014895Z",
-      "display_priority": 70,
-      "entity_id": "g618",
-      "entity_type": "game",
-      "event_id": "wrp_520e400f5bb1a93285671a3b",
-      "event_timestamp": "2026-12-06T09:49:46.014895Z",
-      "event_type": "MODEL_STATE_CHANGED",
-      "event_version": 1,
-      "game_id": "g618",
-      "home_team": "UNLV",
-      "idempotency_key": "MODEL_STATE_CHANGED|g618|f0c0fe585c1c9f31d96cc2fe296d4440e462d404fe4077395e5bee238c86c7eb|8883960f36d75d03c403590977d4ae24dd5b3e6716d9b80184095c0e60adf4d4",
-      "market": null,
-      "metadata": {
-        "new_state": "UPDATED",
-        "old_spread_authority": "HYBRID_REFRESHED_SOURCES",
-        "old_state": "HYBRID",
-        "old_total_authority": null,
-        "spread_authority": "OFFICIAL",
-        "spread_model_id": "standard_spread_4src_equal_v1",
-        "total_authority": "OFFICIAL",
-        "total_model_id": "standard_total_sp_massey_dratings_v1"
-      },
-      "new_line": null,
-      "new_price": null,
-      "observed_at": "2026-12-06T09:49:46.014895Z",
-      "old_line": null,
-      "old_price": null,
-      "payload": {
-        "new_state": "UPDATED",
-        "old_spread_authority": "HYBRID_REFRESHED_SOURCES",
-        "old_state": "HYBRID",
-        "old_total_authority": null,
-        "spread_authority": "OFFICIAL",
-        "spread_model_id": "standard_spread_4src_equal_v1",
-        "total_authority": "OFFICIAL",
-        "total_model_id": "standard_total_sp_massey_dratings_v1"
-      },
-      "refresh_id": "theodds_20261206T094901Z",
-      "season": 2026,
-      "side": null,
-      "significance": "OPERATIONAL",
-      "source": null,
-      "source_system": "projection_adapter",
-      "underlying_event_ids": [
-        "wre_0584b153238551b7c5dfd26d"
-      ],
-      "week": 9
-    },
-    {
-      "away_team": "Syracuse",
-      "book": null,
-      "correlation_id": "theodds_20261206T094901Z",
-      "created_at": "2026-12-06T09:49:46.014895Z",
-      "cycle_id": "2026_WK11_PREP",
-      "detected_at": "2026-12-06T09:49:46.014895Z",
-      "display_priority": 70,
-      "entity_id": "g723",
-      "entity_type": "game",
-      "event_id": "wrp_4d74028d2396420522923c9a",
-      "event_timestamp": "2026-12-06T09:49:46.014895Z",
-      "event_type": "MODEL_STATE_CHANGED",
-      "event_version": 1,
-      "game_id": "g723",
-      "home_team": "NC State",
-      "idempotency_key": "MODEL_STATE_CHANGED|g723|f0c0fe585c1c9f31d96cc2fe296d4440e462d404fe4077395e5bee238c86c7eb|8883960f36d75d03c403590977d4ae24dd5b3e6716d9b80184095c0e60adf4d4",
-      "market": null,
-      "metadata": {
-        "new_state": "UPDATED",
-        "old_spread_authority": "HYBRID_REFRESHED_SOURCES",
-        "old_state": "HYBRID",
-        "old_total_authority": null,
-        "spread_authority": "OFFICIAL",
-        "spread_model_id": "standard_spread_4src_equal_v1",
-        "total_authority": "OFFICIAL",
-        "total_model_id": "standard_total_sp_massey_dratings_v1"
-      },
-      "new_line": null,
-      "new_price": null,
-      "observed_at": "2026-12-06T09:49:46.014895Z",
-      "old_line": null,
-      "old_price": null,
-      "payload": {
-        "new_state": "UPDATED",
-        "old_spread_authority": "HYBRID_REFRESHED_SOURCES",
-        "old_state": "HYBRID",
-        "old_total_authority": null,
-        "spread_authority": "OFFICIAL",
-        "spread_model_id": "standard_spread_4src_equal_v1",
-        "total_authority": "OFFICIAL",
-        "total_model_id": "standard_total_sp_massey_dratings_v1"
-      },
-      "refresh_id": "theodds_20261206T094901Z",
-      "season": 2026,
-      "side": null,
-      "significance": "OPERATIONAL",
-      "source": null,
-      "source_system": "projection_adapter",
-      "underlying_event_ids": [
-        "wre_d0367c6a3a570436c2655d51"
-      ],
-      "week": 11
-    },
-    {
-      "away_team": "West Virginia",
-      "book": null,
-      "correlation_id": "theodds_20261206T094901Z",
-      "created_at": "2026-12-06T09:49:46.014895Z",
-      "cycle_id": "2026_WK13_PREP",
-      "detected_at": "2026-12-06T09:49:46.014895Z",
-      "display_priority": 70,
-      "entity_id": "g833",
-      "entity_type": "game",
-      "event_id": "wrp_48db086371ec6b9069596289",
-      "event_timestamp": "2026-12-06T09:49:46.014895Z",
-      "event_type": "MODEL_STATE_CHANGED",
-      "event_version": 1,
-      "game_id": "g833",
-      "home_team": "Utah",
-      "idempotency_key": "MODEL_STATE_CHANGED|g833|f0c0fe585c1c9f31d96cc2fe296d4440e462d404fe4077395e5bee238c86c7eb|8883960f36d75d03c403590977d4ae24dd5b3e6716d9b80184095c0e60adf4d4",
-      "market": null,
-      "metadata": {
-        "new_state": "UPDATED",
-        "old_spread_authority": "HYBRID_REFRESHED_SOURCES",
-        "old_state": "HYBRID",
-        "old_total_authority": null,
-        "spread_authority": "OFFICIAL",
-        "spread_model_id": "standard_spread_4src_equal_v1",
-        "total_authority": "OFFICIAL",
-        "total_model_id": "standard_total_sp_massey_dratings_v1"
-      },
-      "new_line": null,
-      "new_price": null,
-      "observed_at": "2026-12-06T09:49:46.014895Z",
-      "old_line": null,
-      "old_price": null,
-      "payload": {
-        "new_state": "UPDATED",
-        "old_spread_authority": "HYBRID_REFRESHED_SOURCES",
-        "old_state": "HYBRID",
-        "old_total_authority": null,
-        "spread_authority": "OFFICIAL",
-        "spread_model_id": "standard_spread_4src_equal_v1",
-        "total_authority": "OFFICIAL",
-        "total_model_id": "standard_total_sp_massey_dratings_v1"
-      },
-      "refresh_id": "theodds_20261206T094901Z",
-      "season": 2026,
-      "side": null,
-      "significance": "OPERATIONAL",
-      "source": null,
-      "source_system": "projection_adapter",
-      "underlying_event_ids": [
-        "wre_8a5a25c44633125d6b971c22"
-      ],
-      "week": 13
-    },
-    {
-      "away_team": "Arkansas State",
-      "book": null,
-      "correlation_id": "theodds_20261206T094901Z",
-      "created_at": "2026-12-06T09:49:46.014895Z",
-      "cycle_id": "2026_WK11_PREP",
-      "detected_at": "2026-12-06T09:49:46.014895Z",
-      "display_priority": 70,
-      "entity_id": "g704",
-      "entity_type": "game",
-      "event_id": "wrp_444f2cb8d6a9e91c6dee978e",
-      "event_timestamp": "2026-12-06T09:49:46.014895Z",
-      "event_type": "MODEL_STATE_CHANGED",
-      "event_version": 1,
-      "game_id": "g704",
-      "home_team": "Coastal Carolina",
-      "idempotency_key": "MODEL_STATE_CHANGED|g704|f0c0fe585c1c9f31d96cc2fe296d4440e462d404fe4077395e5bee238c86c7eb|8883960f36d75d03c403590977d4ae24dd5b3e6716d9b80184095c0e60adf4d4",
-      "market": null,
-      "metadata": {
-        "new_state": "UPDATED",
-        "old_spread_authority": "HYBRID_REFRESHED_SOURCES",
-        "old_state": "HYBRID",
-        "old_total_authority": null,
-        "spread_authority": "OFFICIAL",
-        "spread_model_id": "standard_spread_4src_equal_v1",
-        "total_authority": "OFFICIAL",
-        "total_model_id": "standard_total_sp_massey_dratings_v1"
-      },
-      "new_line": null,
-      "new_price": null,
-      "observed_at": "2026-12-06T09:49:46.014895Z",
-      "old_line": null,
-      "old_price": null,
-      "payload": {
-        "new_state": "UPDATED",
-        "old_spread_authority": "HYBRID_REFRESHED_SOURCES",
-        "old_state": "HYBRID",
-        "old_total_authority": null,
-        "spread_authority": "OFFICIAL",
-        "spread_model_id": "standard_spread_4src_equal_v1",
-        "total_authority": "OFFICIAL",
-        "total_model_id": "standard_total_sp_massey_dratings_v1"
-      },
-      "refresh_id": "theodds_20261206T094901Z",
-      "season": 2026,
-      "side": null,
-      "significance": "OPERATIONAL",
-      "source": null,
-      "source_system": "projection_adapter",
-      "underlying_event_ids": [
-        "wre_deb878fdf46e7da27663e62e"
-      ],
-      "week": 11
-    },
-    {
-      "away_team": "Navy",
-      "book": null,
-      "correlation_id": "theodds_20261206T094901Z",
-      "created_at": "2026-12-06T09:49:46.014895Z",
-      "cycle_id": "2026_WK15_PREP",
-      "detected_at": "2026-12-06T09:49:46.014895Z",
-      "display_priority": 70,
-      "entity_id": "g902",
-      "entity_type": "game",
-      "event_id": "wrp_3a1d2cd116169d622ec5feba",
-      "event_timestamp": "2026-12-06T09:49:46.014895Z",
-      "event_type": "MODEL_STATE_CHANGED",
-      "event_version": 1,
-      "game_id": "g902",
-      "home_team": "Army",
-      "idempotency_key": "MODEL_STATE_CHANGED|g902|f0c0fe585c1c9f31d96cc2fe296d4440e462d404fe4077395e5bee238c86c7eb|8883960f36d75d03c403590977d4ae24dd5b3e6716d9b80184095c0e60adf4d4",
-      "market": null,
-      "metadata": {
-        "new_state": "UPDATED",
-        "old_spread_authority": "HYBRID_REFRESHED_SOURCES",
-        "old_state": "HYBRID",
-        "old_total_authority": null,
-        "spread_authority": "OFFICIAL",
-        "spread_model_id": "standard_spread_4src_equal_v1",
-        "total_authority": "OFFICIAL",
-        "total_model_id": "standard_total_sp_massey_dratings_v1"
-      },
-      "new_line": null,
-      "new_price": null,
-      "observed_at": "2026-12-06T09:49:46.014895Z",
-      "old_line": null,
-      "old_price": null,
-      "payload": {
-        "new_state": "UPDATED",
-        "old_spread_authority": "HYBRID_REFRESHED_SOURCES",
-        "old_state": "HYBRID",
-        "old_total_authority": null,
-        "spread_authority": "OFFICIAL",
-        "spread_model_id": "standard_spread_4src_equal_v1",
-        "total_authority": "OFFICIAL",
-        "total_model_id": "standard_total_sp_massey_dratings_v1"
-      },
-      "refresh_id": "theodds_20261206T094901Z",
-      "season": 2026,
-      "side": null,
-      "significance": "OPERATIONAL",
-      "source": null,
-      "source_system": "projection_adapter",
-      "underlying_event_ids": [
-        "wre_d1c6eacaf9b08e1362d631f5"
-      ],
-      "week": 15
-    },
-    {
-      "away_team": "Navy",
-      "book": "FanDuel",
-      "correlation_id": "theodds_20261206T094901Z",
-      "created_at": "2026-12-06T09:49:46.014895Z",
-      "cycle_id": "2026_WK15_PREP",
-      "detected_at": "2026-12-06T09:49:46.014895Z",
-      "display_priority": 95,
-      "entity_id": "g902|spread|edge",
-      "entity_type": "game_edge",
-      "event_id": "wrp_393d8325b356fa8fd7cd0d5b",
-      "event_timestamp": "2026-12-06T09:49:46.014895Z",
-      "event_type": "EDGE_ACTIONABLE_CHANGED",
-      "event_version": 1,
-      "game_id": "g902",
-      "home_team": "Army",
-      "idempotency_key": "EDGE_ACTIONABLE_CHANGED|g902|spread|edge|spread|5.2|3.2|away|home|theodds_20261206T094901Z",
-      "market": "spread",
-      "metadata": {
-        "new_book": "FanDuel",
-        "new_edge": 3.2,
-        "new_side": "home",
-        "old_book": "DraftKings",
-        "old_edge": 5.2,
-        "old_side": "away"
-      },
-      "new_line": 1.5,
-      "new_price": -120,
-      "observed_at": "2026-12-06T09:49:46.014895Z",
-      "old_line": 1.5,
-      "old_price": -115,
-      "payload": {
-        "new_book": "FanDuel",
-        "new_edge": 3.2,
-        "new_side": "home",
-        "old_book": "DraftKings",
-        "old_edge": 5.2,
-        "old_side": "away"
-      },
-      "refresh_id": "theodds_20261206T094901Z",
-      "season": 2026,
-      "side": "home",
-      "significance": "ACTIONABLE",
-      "source": null,
-      "source_system": "war_room_matrix_observer",
-      "underlying_event_ids": [
-        "wre_836ff13c34437bf26fccb9f9"
-      ],
-      "week": 15
-    },
-    {
-      "away_team": "Wofford",
-      "book": null,
-      "correlation_id": "theodds_20261206T094901Z",
-      "created_at": "2026-12-06T09:49:46.014895Z",
-      "cycle_id": "2026_WK12_PREP",
-      "detected_at": "2026-12-06T09:49:46.014895Z",
-      "display_priority": 70,
-      "entity_id": "g802",
-      "entity_type": "game",
-      "event_id": "wrp_37f853894b49713573aee042",
-      "event_timestamp": "2026-12-06T09:49:46.014895Z",
-      "event_type": "MODEL_STATE_CHANGED",
-      "event_version": 1,
-      "game_id": "g802",
-      "home_team": "Ole Miss",
-      "idempotency_key": "MODEL_STATE_CHANGED|g802|6bb0d041913415ed9cc3c60c9297c86590b9c5affe34dc9773ad84de2b5aeac0|147aa953b21d6ebb9b391e0411cb8b1ab2c171e7fb62499894c3619773a0a40c",
-      "market": null,
-      "metadata": {
-        "new_state": "HYBRID",
-        "old_spread_authority": null,
-        "old_state": "SHADOW_PARTIAL",
-        "old_total_authority": null,
-        "spread_authority": null,
-        "spread_model_id": null,
-        "total_authority": "HYBRID_REFRESHED_SOURCES",
-        "total_model_id": "standard_total_sp_massey_dratings_v1"
-      },
-      "new_line": null,
-      "new_price": null,
-      "observed_at": "2026-12-06T09:49:46.014895Z",
-      "old_line": null,
-      "old_price": null,
-      "payload": {
-        "new_state": "HYBRID",
-        "old_spread_authority": null,
-        "old_state": "SHADOW_PARTIAL",
-        "old_total_authority": null,
-        "spread_authority": null,
-        "spread_model_id": null,
-        "total_authority": "HYBRID_REFRESHED_SOURCES",
-        "total_model_id": "standard_total_sp_massey_dratings_v1"
-      },
-      "refresh_id": "theodds_20261206T094901Z",
-      "season": 2026,
-      "side": null,
-      "significance": "OPERATIONAL",
-      "source": null,
-      "source_system": "projection_adapter",
-      "underlying_event_ids": [
-        "wre_76a772608d4657bede83daf8"
-      ],
-      "week": 12
     }
   ],
   "game_activity_index_status": "FAST_EVENTS_UPDATED",
   "latest_refresh_event_ids": [
-    "wrp_c0e8b7b473d820291384d2ac",
-    "wrp_b9dc9a75d56a5e24504ada3d",
-    "wrp_94ab31ba0d2cbc842e07bbaf",
-    "wrp_86e7a004fc5c53e9b4b68bc4",
-    "wrp_7d3a4d49e7b1cc4efb92f2a5",
-    "wrp_6cf3a215576a47117dc7c1c5",
-    "wrp_35300f510cc69833568f1f83",
-    "wrp_d8b68651eb04e0d4d0bb9e19"
+    "wrp_e72016d0118e963f2caaaf20",
+    "wrp_8e64d3598a63d5466a0be0db",
+    "wrp_ef31afc9d3301782e10c22fd"
   ],
-  "latest_refresh_id": "theodds_20261206T201356Z",
-  "new_event_count": 8,
+  "latest_refresh_id": "theodds_20261206T202817Z",
+  "new_event_count": 3,
   "opening_markets": {
     "g1": {
       "pinnacle_spread": {
@@ -49581,12 +49708,426 @@
     }
   },
   "pipeline_refreshes": {
-    "market": "2026-12-06T20:13:56.340576+00:00",
-    "model": "2026-12-06T19:40:16.608528+00:00",
+    "market": "2026-12-06T20:28:17.495394+00:00",
+    "model": "2026-12-06T20:19:58.111208+00:00",
     "postgame": "2026-12-06T13:13:24.330942+00:00"
   },
-  "public_event_count": 87200,
+  "public_event_count": 87207,
   "recent_change_events": [
+    {
+      "away_team": "Oregon",
+      "book": "FanDuel",
+      "correlation_id": "theodds_20261206T202817Z",
+      "created_at": "2026-12-06T20:28:26.109572Z",
+      "cycle_id": "2026_WK99_PREP",
+      "detected_at": "2026-12-06T20:28:26.109572Z",
+      "display_priority": 92,
+      "entity_id": "bowl-2026-alamo-bowl|spread|best",
+      "entity_type": "game_market",
+      "event_id": "wrp_e72016d0118e963f2caaaf20",
+      "event_timestamp": "2026-12-06T20:28:26.109572Z",
+      "event_type": "BEST_SPREAD_CHANGED",
+      "event_version": 1,
+      "game_id": "bowl-2026-alamo-bowl",
+      "home_team": "Houston",
+      "idempotency_key": "BEST_SPREAD_CHANGED|bowl-2026-alamo-bowl|spread|best|9056c909b5a3500cb6d7d5a877718f81cca6d69025618a8d136a4d7b7b383347|79660372d68886375dcb00a9a99739b3952d84739ac17ff600fca14c99ad1e8f",
+      "market": "spread",
+      "metadata": {
+        "move_classifications": [
+          "LINE_MOVE",
+          "PRICE_CHANGE"
+        ],
+        "new_best": {
+          "best_edge": 4.3,
+          "best_side": "away",
+          "book": "FanDuel",
+          "line": -3.5,
+          "market": "spread",
+          "price": -120,
+          "quote_timestamp": "2026-12-06T20:27:39Z",
+          "selection_source": "LATEST_FAST_PULL"
+        },
+        "new_book": "FanDuel",
+        "old_best": {
+          "best_edge": 3.3,
+          "best_side": "away",
+          "book": "FanDuel",
+          "line": -4.5,
+          "market": "spread",
+          "price": -108,
+          "quote_timestamp": "2026-12-06T20:25:33Z",
+          "selection_source": "LATEST_FAST_PULL"
+        },
+        "old_book": "FanDuel",
+        "primary_classification": "LINE_MOVE"
+      },
+      "new_line": -3.5,
+      "new_price": -120,
+      "observed_at": "2026-12-06T20:28:26.109572Z",
+      "old_line": -4.5,
+      "old_price": -108,
+      "payload": {
+        "move_classifications": [
+          "LINE_MOVE",
+          "PRICE_CHANGE"
+        ],
+        "new_best": {
+          "best_edge": 4.3,
+          "best_side": "away",
+          "book": "FanDuel",
+          "line": -3.5,
+          "market": "spread",
+          "price": -120,
+          "quote_timestamp": "2026-12-06T20:27:39Z",
+          "selection_source": "LATEST_FAST_PULL"
+        },
+        "new_book": "FanDuel",
+        "old_best": {
+          "best_edge": 3.3,
+          "best_side": "away",
+          "book": "FanDuel",
+          "line": -4.5,
+          "market": "spread",
+          "price": -108,
+          "quote_timestamp": "2026-12-06T20:25:33Z",
+          "selection_source": "LATEST_FAST_PULL"
+        },
+        "old_book": "FanDuel",
+        "primary_classification": "LINE_MOVE"
+      },
+      "refresh_id": "theodds_20261206T202817Z",
+      "season": 2026,
+      "side": "away",
+      "significance": "ACTIONABLE",
+      "source": null,
+      "source_system": "war_room_matrix_observer",
+      "underlying_event_ids": [
+        "wre_9f979669e9517f005be7d74c"
+      ],
+      "week": 99
+    },
+    {
+      "away_team": "Oregon",
+      "book": "FanDuel",
+      "correlation_id": "theodds_20261206T202817Z",
+      "created_at": "2026-12-06T20:28:26.109572Z",
+      "cycle_id": "2026_WK99_PREP",
+      "detected_at": "2026-12-06T20:28:26.109572Z",
+      "display_priority": 95,
+      "entity_id": "bowl-2026-alamo-bowl|spread|edge",
+      "entity_type": "game_edge",
+      "event_id": "wrp_8e64d3598a63d5466a0be0db",
+      "event_timestamp": "2026-12-06T20:28:26.109572Z",
+      "event_type": "EDGE_ACTIONABLE_CHANGED",
+      "event_version": 1,
+      "game_id": "bowl-2026-alamo-bowl",
+      "home_team": "Houston",
+      "idempotency_key": "EDGE_ACTIONABLE_CHANGED|bowl-2026-alamo-bowl|spread|edge|spread|3.3|4.3|away|away|theodds_20261206T202817Z",
+      "market": "spread",
+      "metadata": {
+        "new_book": "FanDuel",
+        "new_edge": 4.3,
+        "new_side": "away",
+        "old_book": "FanDuel",
+        "old_edge": 3.3,
+        "old_side": "away"
+      },
+      "new_line": -3.5,
+      "new_price": -120,
+      "observed_at": "2026-12-06T20:28:26.109572Z",
+      "old_line": -4.5,
+      "old_price": -108,
+      "payload": {
+        "new_book": "FanDuel",
+        "new_edge": 4.3,
+        "new_side": "away",
+        "old_book": "FanDuel",
+        "old_edge": 3.3,
+        "old_side": "away"
+      },
+      "refresh_id": "theodds_20261206T202817Z",
+      "season": 2026,
+      "side": "away",
+      "significance": "ACTIONABLE",
+      "source": null,
+      "source_system": "war_room_matrix_observer",
+      "underlying_event_ids": [
+        "wre_3a31b5ace2bbcd065313f3df"
+      ],
+      "week": 99
+    },
+    {
+      "away_team": "Texas State",
+      "book": "FanDuel",
+      "correlation_id": "theodds_20261206T202119Z",
+      "created_at": "2026-12-06T20:22:07.351532Z",
+      "cycle_id": "2026_WK99_PREP",
+      "detected_at": "2026-12-06T20:22:07.351532Z",
+      "display_priority": 92,
+      "entity_id": "bowl-2026-famous-idaho-potato-bowl|spread|best",
+      "entity_type": "game_market",
+      "event_id": "wrp_b11d40b040581f36d2efeaca",
+      "event_timestamp": "2026-12-06T20:22:07.351532Z",
+      "event_type": "BEST_SPREAD_CHANGED",
+      "event_version": 1,
+      "game_id": "bowl-2026-famous-idaho-potato-bowl",
+      "home_team": "Western Michigan",
+      "idempotency_key": "BEST_SPREAD_CHANGED|bowl-2026-famous-idaho-potato-bowl|spread|best|c39752fd7a4905a8639903b007918deb35513bba7113bded7d68153cfd04f6c6|93f6e8e5bb007572f7c7d2a77c19be0316a20597112b8b9c740fbd5ffe00fd46",
+      "market": "spread",
+      "metadata": {
+        "move_classifications": [
+          "PRICE_CHANGE"
+        ],
+        "new_best": {
+          "best_edge": 1.2,
+          "best_side": "away",
+          "book": "FanDuel",
+          "line": -6.5,
+          "market": "spread",
+          "price": -128,
+          "quote_timestamp": "2026-12-06T20:21:10Z",
+          "selection_source": "LATEST_FAST_PULL"
+        },
+        "new_book": "FanDuel",
+        "old_best": {
+          "best_edge": 1.2,
+          "best_side": "away",
+          "book": "FanDuel",
+          "line": -6.5,
+          "market": "spread",
+          "price": -115,
+          "quote_timestamp": "2026-12-06T20:13:51Z",
+          "selection_source": "LATEST_FAST_PULL"
+        },
+        "old_book": "FanDuel",
+        "primary_classification": "PRICE_CHANGE"
+      },
+      "new_line": -6.5,
+      "new_price": -128,
+      "observed_at": "2026-12-06T20:22:07.351532Z",
+      "old_line": -6.5,
+      "old_price": -115,
+      "payload": {
+        "move_classifications": [
+          "PRICE_CHANGE"
+        ],
+        "new_best": {
+          "best_edge": 1.2,
+          "best_side": "away",
+          "book": "FanDuel",
+          "line": -6.5,
+          "market": "spread",
+          "price": -128,
+          "quote_timestamp": "2026-12-06T20:21:10Z",
+          "selection_source": "LATEST_FAST_PULL"
+        },
+        "new_book": "FanDuel",
+        "old_best": {
+          "best_edge": 1.2,
+          "best_side": "away",
+          "book": "FanDuel",
+          "line": -6.5,
+          "market": "spread",
+          "price": -115,
+          "quote_timestamp": "2026-12-06T20:13:51Z",
+          "selection_source": "LATEST_FAST_PULL"
+        },
+        "old_book": "FanDuel",
+        "primary_classification": "PRICE_CHANGE"
+      },
+      "refresh_id": "theodds_20261206T202119Z",
+      "season": 2026,
+      "side": "away",
+      "significance": "ACTIONABLE",
+      "source": null,
+      "source_system": "war_room_matrix_observer",
+      "underlying_event_ids": [
+        "wre_c0c0b8d5b9caa67ad7060d8a"
+      ],
+      "week": 99
+    },
+    {
+      "away_team": "Oregon",
+      "book": "FanDuel",
+      "correlation_id": "theodds_20261206T202119Z",
+      "created_at": "2026-12-06T20:22:07.351532Z",
+      "cycle_id": "2026_WK99_PREP",
+      "detected_at": "2026-12-06T20:22:07.351532Z",
+      "display_priority": 92,
+      "entity_id": "bowl-2026-alamo-bowl|spread|best",
+      "entity_type": "game_market",
+      "event_id": "wrp_433ba6f2ed0ee7be9b648f92",
+      "event_timestamp": "2026-12-06T20:22:07.351532Z",
+      "event_type": "BEST_SPREAD_CHANGED",
+      "event_version": 1,
+      "game_id": "bowl-2026-alamo-bowl",
+      "home_team": "Houston",
+      "idempotency_key": "BEST_SPREAD_CHANGED|bowl-2026-alamo-bowl|spread|best|cef94ada36f171118a68c104acd656fac82f55b5f3dbb2833d527bb451fd4d6d|5e6de855ca83cbb6c748cb31786c6f34032ff55b5e4efddd6c7b3a7d4248d1ab",
+      "market": "spread",
+      "metadata": {
+        "move_classifications": [
+          "PRICE_CHANGE"
+        ],
+        "new_best": {
+          "best_edge": 3.3,
+          "best_side": "away",
+          "book": "FanDuel",
+          "line": -4.5,
+          "market": "spread",
+          "price": -108,
+          "quote_timestamp": "2026-12-06T20:21:10Z",
+          "selection_source": "LATEST_FAST_PULL"
+        },
+        "new_book": "FanDuel",
+        "old_best": {
+          "best_edge": 3.3,
+          "best_side": "away",
+          "book": "FanDuel",
+          "line": -4.5,
+          "market": "spread",
+          "price": -106,
+          "quote_timestamp": "2026-12-06T20:13:51Z",
+          "selection_source": "LATEST_FAST_PULL"
+        },
+        "old_book": "FanDuel",
+        "primary_classification": "PRICE_CHANGE"
+      },
+      "new_line": -4.5,
+      "new_price": -108,
+      "observed_at": "2026-12-06T20:22:07.351532Z",
+      "old_line": -4.5,
+      "old_price": -106,
+      "payload": {
+        "move_classifications": [
+          "PRICE_CHANGE"
+        ],
+        "new_best": {
+          "best_edge": 3.3,
+          "best_side": "away",
+          "book": "FanDuel",
+          "line": -4.5,
+          "market": "spread",
+          "price": -108,
+          "quote_timestamp": "2026-12-06T20:21:10Z",
+          "selection_source": "LATEST_FAST_PULL"
+        },
+        "new_book": "FanDuel",
+        "old_best": {
+          "best_edge": 3.3,
+          "best_side": "away",
+          "book": "FanDuel",
+          "line": -4.5,
+          "market": "spread",
+          "price": -106,
+          "quote_timestamp": "2026-12-06T20:13:51Z",
+          "selection_source": "LATEST_FAST_PULL"
+        },
+        "old_book": "FanDuel",
+        "primary_classification": "PRICE_CHANGE"
+      },
+      "refresh_id": "theodds_20261206T202119Z",
+      "season": 2026,
+      "side": "away",
+      "significance": "ACTIONABLE",
+      "source": null,
+      "source_system": "war_room_matrix_observer",
+      "underlying_event_ids": [
+        "wre_bb420ab658c46fb2c247b0e4"
+      ],
+      "week": 99
+    },
+    {
+      "away_team": "Florida",
+      "book": "FanDuel",
+      "correlation_id": "theodds_20261206T202119Z",
+      "created_at": "2026-12-06T20:22:07.351532Z",
+      "cycle_id": "2026_WK99_PREP",
+      "detected_at": "2026-12-06T20:22:07.351532Z",
+      "display_priority": 92,
+      "entity_id": "bowl-2026-reliaquest-bowl|spread|best",
+      "entity_type": "game_market",
+      "event_id": "wrp_2c49ad76e853f649837f8868",
+      "event_timestamp": "2026-12-06T20:22:07.351532Z",
+      "event_type": "BEST_SPREAD_CHANGED",
+      "event_version": 1,
+      "game_id": "bowl-2026-reliaquest-bowl",
+      "home_team": "Nebraska",
+      "idempotency_key": "BEST_SPREAD_CHANGED|bowl-2026-reliaquest-bowl|spread|best|7a3985de96fc763bb9e664b271af2a1e6d429e7fafb88bd6d44651d805f5c385|0c0d41d2168922a350ffb3f4702873ea1c93530cad10d9c2f01a391719e1d0b3",
+      "market": "spread",
+      "metadata": {
+        "move_classifications": [
+          "LINE_MOVE",
+          "PRICE_CHANGE"
+        ],
+        "new_best": {
+          "best_edge": 2.567,
+          "best_side": "home",
+          "book": "FanDuel",
+          "line": 2.5,
+          "market": "spread",
+          "price": 100,
+          "quote_timestamp": "2026-12-06T20:21:10Z",
+          "selection_source": "LATEST_FAST_PULL"
+        },
+        "new_book": "FanDuel",
+        "old_best": {
+          "best_edge": 1.567,
+          "best_side": "home",
+          "book": "FanDuel",
+          "line": 1.5,
+          "market": "spread",
+          "price": -110,
+          "quote_timestamp": "2026-12-06T20:13:51Z",
+          "selection_source": "LATEST_FAST_PULL"
+        },
+        "old_book": "FanDuel",
+        "primary_classification": "LINE_MOVE"
+      },
+      "new_line": 2.5,
+      "new_price": 100,
+      "observed_at": "2026-12-06T20:22:07.351532Z",
+      "old_line": 1.5,
+      "old_price": -110,
+      "payload": {
+        "move_classifications": [
+          "LINE_MOVE",
+          "PRICE_CHANGE"
+        ],
+        "new_best": {
+          "best_edge": 2.567,
+          "best_side": "home",
+          "book": "FanDuel",
+          "line": 2.5,
+          "market": "spread",
+          "price": 100,
+          "quote_timestamp": "2026-12-06T20:21:10Z",
+          "selection_source": "LATEST_FAST_PULL"
+        },
+        "new_book": "FanDuel",
+        "old_best": {
+          "best_edge": 1.567,
+          "best_side": "home",
+          "book": "FanDuel",
+          "line": 1.5,
+          "market": "spread",
+          "price": -110,
+          "quote_timestamp": "2026-12-06T20:13:51Z",
+          "selection_source": "LATEST_FAST_PULL"
+        },
+        "old_book": "FanDuel",
+        "primary_classification": "LINE_MOVE"
+      },
+      "refresh_id": "theodds_20261206T202119Z",
+      "season": 2026,
+      "side": "home",
+      "significance": "ACTIONABLE",
+      "source": null,
+      "source_system": "war_room_matrix_observer",
+      "underlying_event_ids": [
+        "wre_a8256a7e704ff34cf7e440fa"
+      ],
+      "week": 99
+    },
     {
       "away_team": "Florida",
       "book": "FanDuel",
@@ -50806,805 +51347,19 @@
         "wre_445d459f62e8039b6d98cfc5"
       ],
       "week": 99
-    },
-    {
-      "away_team": "Virginia Tech",
-      "book": "FanDuel",
-      "correlation_id": "theodds_20261206T195341Z",
-      "created_at": "2026-12-06T19:53:50.050727Z",
-      "cycle_id": "2026_WK99_PREP",
-      "detected_at": "2026-12-06T19:53:50.050727Z",
-      "display_priority": 92,
-      "entity_id": "bowl-2026-military-bowl|spread|best",
-      "entity_type": "game_market",
-      "event_id": "wrp_badd90415cca24607d516388",
-      "event_timestamp": "2026-12-06T19:53:50.050727Z",
-      "event_type": "BEST_SPREAD_CHANGED",
-      "event_version": 1,
-      "game_id": "bowl-2026-military-bowl",
-      "home_team": "Army",
-      "idempotency_key": "BEST_SPREAD_CHANGED|bowl-2026-military-bowl|spread|best|780262909992caf7fc6bf298699a156b94b439fe9c2b93b4f0db176b6fa3f3b0|c5b504644503f6054a4431f223febdb05a27b2bdfa3c4791cec88039506ad892",
-      "market": "spread",
-      "metadata": {
-        "move_classifications": [
-          "PRICE_CHANGE"
-        ],
-        "new_best": {
-          "best_edge": 1.033,
-          "best_side": "away",
-          "book": "FanDuel",
-          "line": -2.5,
-          "market": "spread",
-          "price": -120,
-          "quote_timestamp": "2026-12-06T19:53:40Z",
-          "selection_source": "LATEST_FAST_PULL"
-        },
-        "new_book": "FanDuel",
-        "old_best": {
-          "best_edge": 1.033,
-          "best_side": "away",
-          "book": "FanDuel",
-          "line": -2.5,
-          "market": "spread",
-          "price": -116,
-          "quote_timestamp": "2026-12-06T19:50:42Z",
-          "selection_source": "LATEST_FAST_PULL"
-        },
-        "old_book": "FanDuel",
-        "primary_classification": "PRICE_CHANGE"
-      },
-      "new_line": -2.5,
-      "new_price": -120,
-      "observed_at": "2026-12-06T19:53:50.050727Z",
-      "old_line": -2.5,
-      "old_price": -116,
-      "payload": {
-        "move_classifications": [
-          "PRICE_CHANGE"
-        ],
-        "new_best": {
-          "best_edge": 1.033,
-          "best_side": "away",
-          "book": "FanDuel",
-          "line": -2.5,
-          "market": "spread",
-          "price": -120,
-          "quote_timestamp": "2026-12-06T19:53:40Z",
-          "selection_source": "LATEST_FAST_PULL"
-        },
-        "new_book": "FanDuel",
-        "old_best": {
-          "best_edge": 1.033,
-          "best_side": "away",
-          "book": "FanDuel",
-          "line": -2.5,
-          "market": "spread",
-          "price": -116,
-          "quote_timestamp": "2026-12-06T19:50:42Z",
-          "selection_source": "LATEST_FAST_PULL"
-        },
-        "old_book": "FanDuel",
-        "primary_classification": "PRICE_CHANGE"
-      },
-      "refresh_id": "theodds_20261206T195341Z",
-      "season": 2026,
-      "side": "away",
-      "significance": "ACTIONABLE",
-      "source": null,
-      "source_system": "war_room_matrix_observer",
-      "underlying_event_ids": [
-        "wre_02e41df149415c64a1bf7edc"
-      ],
-      "week": 99
-    },
-    {
-      "away_team": "Virginia Tech",
-      "book": "FanDuel",
-      "correlation_id": "theodds_20261206T194835Z",
-      "created_at": "2026-12-06T19:48:43.384731Z",
-      "cycle_id": "2026_WK99_PREP",
-      "detected_at": "2026-12-06T19:48:43.384731Z",
-      "display_priority": 92,
-      "entity_id": "bowl-2026-military-bowl|spread|best",
-      "entity_type": "game_market",
-      "event_id": "wrp_e048cee45fb2ea50df396ba8",
-      "event_timestamp": "2026-12-06T19:48:43.384731Z",
-      "event_type": "BEST_SPREAD_CHANGED",
-      "event_version": 1,
-      "game_id": "bowl-2026-military-bowl",
-      "home_team": "Army",
-      "idempotency_key": "BEST_SPREAD_CHANGED|bowl-2026-military-bowl|spread|best|3913899731609e09a91539f43a80c953d86d4c23e95c88ab6c10e4728af1a228|4ccc0ea0c6155cdab9e2dd5a06e1ee2c7af18c09f363253cf8c1551a5a76754e",
-      "market": "spread",
-      "metadata": {
-        "move_classifications": [
-          "LINE_MOVE",
-          "PRICE_CHANGE"
-        ],
-        "new_best": {
-          "best_edge": 1.033,
-          "best_side": "away",
-          "book": "FanDuel",
-          "line": -2.5,
-          "market": "spread",
-          "price": -116,
-          "quote_timestamp": "2026-12-06T19:48:28Z",
-          "selection_source": "LATEST_FAST_PULL"
-        },
-        "new_book": "FanDuel",
-        "old_best": {
-          "best_edge": 0.033,
-          "best_side": "away",
-          "book": "FanDuel",
-          "line": -3.5,
-          "market": "spread",
-          "price": 100,
-          "quote_timestamp": "2026-12-06T19:45:43Z",
-          "selection_source": "LATEST_FAST_PULL"
-        },
-        "old_book": "FanDuel",
-        "primary_classification": "LINE_MOVE"
-      },
-      "new_line": -2.5,
-      "new_price": -116,
-      "observed_at": "2026-12-06T19:48:43.384731Z",
-      "old_line": -3.5,
-      "old_price": 100,
-      "payload": {
-        "move_classifications": [
-          "LINE_MOVE",
-          "PRICE_CHANGE"
-        ],
-        "new_best": {
-          "best_edge": 1.033,
-          "best_side": "away",
-          "book": "FanDuel",
-          "line": -2.5,
-          "market": "spread",
-          "price": -116,
-          "quote_timestamp": "2026-12-06T19:48:28Z",
-          "selection_source": "LATEST_FAST_PULL"
-        },
-        "new_book": "FanDuel",
-        "old_best": {
-          "best_edge": 0.033,
-          "best_side": "away",
-          "book": "FanDuel",
-          "line": -3.5,
-          "market": "spread",
-          "price": 100,
-          "quote_timestamp": "2026-12-06T19:45:43Z",
-          "selection_source": "LATEST_FAST_PULL"
-        },
-        "old_book": "FanDuel",
-        "primary_classification": "LINE_MOVE"
-      },
-      "refresh_id": "theodds_20261206T194835Z",
-      "season": 2026,
-      "side": "away",
-      "significance": "ACTIONABLE",
-      "source": null,
-      "source_system": "war_room_matrix_observer",
-      "underlying_event_ids": [
-        "wre_1a08b58a84251ff51d161d72"
-      ],
-      "week": 99
-    },
-    {
-      "away_team": "Virginia Tech",
-      "book": "FanDuel",
-      "correlation_id": "theodds_20261206T194835Z",
-      "created_at": "2026-12-06T19:48:43.384731Z",
-      "cycle_id": "2026_WK99_PREP",
-      "detected_at": "2026-12-06T19:48:43.384731Z",
-      "display_priority": 92,
-      "entity_id": "bowl-2026-military-bowl|total|best",
-      "entity_type": "game_market",
-      "event_id": "wrp_6565b8fb7b7b1542ec86412d",
-      "event_timestamp": "2026-12-06T19:48:43.384731Z",
-      "event_type": "BEST_TOTAL_CHANGED",
-      "event_version": 1,
-      "game_id": "bowl-2026-military-bowl",
-      "home_team": "Army",
-      "idempotency_key": "BEST_TOTAL_CHANGED|bowl-2026-military-bowl|total|best|309bd5bf2a0ae06ace33210759bde799a27fd6de98e63f579df64d75cfa40c91|269820979151061fcc944e0e1d182c5b50b14f97ab5e63673825d7642f13f992",
-      "market": "total",
-      "metadata": {
-        "move_classifications": [
-          "LINE_MOVE"
-        ],
-        "new_best": {
-          "best_edge": 5.5,
-          "best_side": "over",
-          "book": "FanDuel",
-          "line": 50.5,
-          "market": "total",
-          "price": -110,
-          "quote_timestamp": "2026-12-06T19:48:28Z",
-          "selection_source": "LATEST_FAST_PULL"
-        },
-        "new_book": "FanDuel",
-        "old_best": {
-          "best_edge": 4.5,
-          "best_side": "over",
-          "book": "FanDuel",
-          "line": 51.5,
-          "market": "total",
-          "price": -110,
-          "quote_timestamp": "2026-12-06T19:45:43Z",
-          "selection_source": "LATEST_FAST_PULL"
-        },
-        "old_book": "FanDuel",
-        "primary_classification": "LINE_MOVE"
-      },
-      "new_line": 50.5,
-      "new_price": -110,
-      "observed_at": "2026-12-06T19:48:43.384731Z",
-      "old_line": 51.5,
-      "old_price": -110,
-      "payload": {
-        "move_classifications": [
-          "LINE_MOVE"
-        ],
-        "new_best": {
-          "best_edge": 5.5,
-          "best_side": "over",
-          "book": "FanDuel",
-          "line": 50.5,
-          "market": "total",
-          "price": -110,
-          "quote_timestamp": "2026-12-06T19:48:28Z",
-          "selection_source": "LATEST_FAST_PULL"
-        },
-        "new_book": "FanDuel",
-        "old_best": {
-          "best_edge": 4.5,
-          "best_side": "over",
-          "book": "FanDuel",
-          "line": 51.5,
-          "market": "total",
-          "price": -110,
-          "quote_timestamp": "2026-12-06T19:45:43Z",
-          "selection_source": "LATEST_FAST_PULL"
-        },
-        "old_book": "FanDuel",
-        "primary_classification": "LINE_MOVE"
-      },
-      "refresh_id": "theodds_20261206T194835Z",
-      "season": 2026,
-      "side": "over",
-      "significance": "ACTIONABLE",
-      "source": null,
-      "source_system": "war_room_matrix_observer",
-      "underlying_event_ids": [
-        "wre_61b31fe3d9a2b4d92f635cde"
-      ],
-      "week": 99
-    },
-    {
-      "away_team": "Virginia Tech",
-      "book": "FanDuel",
-      "correlation_id": "theodds_20261206T194835Z",
-      "created_at": "2026-12-06T19:48:43.384731Z",
-      "cycle_id": "2026_WK99_PREP",
-      "detected_at": "2026-12-06T19:48:43.384731Z",
-      "display_priority": 95,
-      "entity_id": "bowl-2026-military-bowl|total|edge",
-      "entity_type": "game_edge",
-      "event_id": "wrp_35b7411f11778c5c8bc968ee",
-      "event_timestamp": "2026-12-06T19:48:43.384731Z",
-      "event_type": "EDGE_ACTIONABLE_CHANGED",
-      "event_version": 1,
-      "game_id": "bowl-2026-military-bowl",
-      "home_team": "Army",
-      "idempotency_key": "EDGE_ACTIONABLE_CHANGED|bowl-2026-military-bowl|total|edge|total|4.5|5.5|over|over|theodds_20261206T194835Z",
-      "market": "total",
-      "metadata": {
-        "new_book": "FanDuel",
-        "new_edge": 5.5,
-        "new_side": "over",
-        "old_book": "FanDuel",
-        "old_edge": 4.5,
-        "old_side": "over"
-      },
-      "new_line": 50.5,
-      "new_price": -110,
-      "observed_at": "2026-12-06T19:48:43.384731Z",
-      "old_line": 51.5,
-      "old_price": -110,
-      "payload": {
-        "new_book": "FanDuel",
-        "new_edge": 5.5,
-        "new_side": "over",
-        "old_book": "FanDuel",
-        "old_edge": 4.5,
-        "old_side": "over"
-      },
-      "refresh_id": "theodds_20261206T194835Z",
-      "season": 2026,
-      "side": "over",
-      "significance": "ACTIONABLE",
-      "source": null,
-      "source_system": "war_room_matrix_observer",
-      "underlying_event_ids": [
-        "wre_86aa3b686ac83c2a4177e08e"
-      ],
-      "week": 99
-    },
-    {
-      "away_team": "Virginia Tech",
-      "book": "FanDuel",
-      "correlation_id": "theodds_20261206T194602Z",
-      "created_at": "2026-12-06T19:46:11.283436Z",
-      "cycle_id": "2026_WK99_PREP",
-      "detected_at": "2026-12-06T19:46:11.283436Z",
-      "display_priority": 95,
-      "entity_id": "bowl-2026-military-bowl|total|edge",
-      "entity_type": "game_edge",
-      "event_id": "wrp_c907ae78b065da06a2489b1e",
-      "event_timestamp": "2026-12-06T19:46:11.283436Z",
-      "event_type": "EDGE_ACTIONABLE_CHANGED",
-      "event_version": 1,
-      "game_id": "bowl-2026-military-bowl",
-      "home_team": "Army",
-      "idempotency_key": "EDGE_ACTIONABLE_CHANGED|bowl-2026-military-bowl|total|edge|total|3.5|4.5|over|over|theodds_20261206T194602Z",
-      "market": "total",
-      "metadata": {
-        "new_book": "FanDuel",
-        "new_edge": 4.5,
-        "new_side": "over",
-        "old_book": "FanDuel",
-        "old_edge": 3.5,
-        "old_side": "over"
-      },
-      "new_line": 51.5,
-      "new_price": -110,
-      "observed_at": "2026-12-06T19:46:11.283436Z",
-      "old_line": 52.5,
-      "old_price": -110,
-      "payload": {
-        "new_book": "FanDuel",
-        "new_edge": 4.5,
-        "new_side": "over",
-        "old_book": "FanDuel",
-        "old_edge": 3.5,
-        "old_side": "over"
-      },
-      "refresh_id": "theodds_20261206T194602Z",
-      "season": 2026,
-      "side": "over",
-      "significance": "ACTIONABLE",
-      "source": null,
-      "source_system": "war_room_matrix_observer",
-      "underlying_event_ids": [
-        "wre_cd73fd8d8ea66865ca6e8212"
-      ],
-      "week": 99
-    },
-    {
-      "away_team": "Oregon",
-      "book": "FanDuel",
-      "correlation_id": "theodds_20261206T194602Z",
-      "created_at": "2026-12-06T19:46:11.283436Z",
-      "cycle_id": "2026_WK99_PREP",
-      "detected_at": "2026-12-06T19:46:11.283436Z",
-      "display_priority": 100,
-      "entity_id": "bowl-2026-alamo-bowl|spread|edge",
-      "entity_type": "game_edge",
-      "event_id": "wrp_a81e2e018b23e095ea74ee4a",
-      "event_timestamp": "2026-12-06T19:46:11.283436Z",
-      "event_type": "EDGE_BECAME_ACTIONABLE",
-      "event_version": 1,
-      "game_id": "bowl-2026-alamo-bowl",
-      "home_team": "Houston",
-      "idempotency_key": "EDGE_BECAME_ACTIONABLE|bowl-2026-alamo-bowl|spread|edge|spread|0.3|3.3|away|away|theodds_20261206T194602Z",
-      "market": "spread",
-      "metadata": {
-        "new_book": "FanDuel",
-        "new_edge": 3.3,
-        "new_side": "away",
-        "old_book": "FanDuel",
-        "old_edge": 0.3,
-        "old_side": "away"
-      },
-      "new_line": -4.5,
-      "new_price": -110,
-      "observed_at": "2026-12-06T19:46:11.283436Z",
-      "old_line": -7.5,
-      "old_price": -110,
-      "payload": {
-        "new_book": "FanDuel",
-        "new_edge": 3.3,
-        "new_side": "away",
-        "old_book": "FanDuel",
-        "old_edge": 0.3,
-        "old_side": "away"
-      },
-      "refresh_id": "theodds_20261206T194602Z",
-      "season": 2026,
-      "side": "away",
-      "significance": "ACTIONABLE",
-      "source": null,
-      "source_system": "war_room_matrix_observer",
-      "underlying_event_ids": [
-        "wre_c17b30543f7876bd2e097876"
-      ],
-      "week": 99
-    },
-    {
-      "away_team": "Oregon",
-      "book": "FanDuel",
-      "correlation_id": "theodds_20261206T194602Z",
-      "created_at": "2026-12-06T19:46:11.283436Z",
-      "cycle_id": "2026_WK99_PREP",
-      "detected_at": "2026-12-06T19:46:11.283436Z",
-      "display_priority": 92,
-      "entity_id": "bowl-2026-alamo-bowl|spread|best",
-      "entity_type": "game_market",
-      "event_id": "wrp_9f1599c77ac59800439ce9c4",
-      "event_timestamp": "2026-12-06T19:46:11.283436Z",
-      "event_type": "BEST_SPREAD_CHANGED",
-      "event_version": 1,
-      "game_id": "bowl-2026-alamo-bowl",
-      "home_team": "Houston",
-      "idempotency_key": "BEST_SPREAD_CHANGED|bowl-2026-alamo-bowl|spread|best|2fc344c7b23b084e2f4f4f73ff5b5e7fe1126b97e8ed28cd3f0a3eed7cce4476|d898d7314fbc0534ed9ff1c66304c2f9fc68c7f6febbde50563d6480c72f8449",
-      "market": "spread",
-      "metadata": {
-        "move_classifications": [
-          "LINE_MOVE"
-        ],
-        "new_best": {
-          "best_edge": 3.3,
-          "best_side": "away",
-          "book": "FanDuel",
-          "line": -4.5,
-          "market": "spread",
-          "price": -110,
-          "quote_timestamp": "2026-12-06T19:45:43Z",
-          "selection_source": "LATEST_FAST_PULL"
-        },
-        "new_book": "FanDuel",
-        "old_best": {
-          "best_edge": 0.3,
-          "best_side": "away",
-          "book": "FanDuel",
-          "line": -7.5,
-          "market": "spread",
-          "price": -110,
-          "quote_timestamp": "2026-12-06T19:41:20Z",
-          "selection_source": "LATEST_FAST_PULL"
-        },
-        "old_book": "FanDuel",
-        "primary_classification": "LINE_MOVE"
-      },
-      "new_line": -4.5,
-      "new_price": -110,
-      "observed_at": "2026-12-06T19:46:11.283436Z",
-      "old_line": -7.5,
-      "old_price": -110,
-      "payload": {
-        "move_classifications": [
-          "LINE_MOVE"
-        ],
-        "new_best": {
-          "best_edge": 3.3,
-          "best_side": "away",
-          "book": "FanDuel",
-          "line": -4.5,
-          "market": "spread",
-          "price": -110,
-          "quote_timestamp": "2026-12-06T19:45:43Z",
-          "selection_source": "LATEST_FAST_PULL"
-        },
-        "new_book": "FanDuel",
-        "old_best": {
-          "best_edge": 0.3,
-          "best_side": "away",
-          "book": "FanDuel",
-          "line": -7.5,
-          "market": "spread",
-          "price": -110,
-          "quote_timestamp": "2026-12-06T19:41:20Z",
-          "selection_source": "LATEST_FAST_PULL"
-        },
-        "old_book": "FanDuel",
-        "primary_classification": "LINE_MOVE"
-      },
-      "refresh_id": "theodds_20261206T194602Z",
-      "season": 2026,
-      "side": "away",
-      "significance": "ACTIONABLE",
-      "source": null,
-      "source_system": "war_room_matrix_observer",
-      "underlying_event_ids": [
-        "wre_bfd9b54956d1c2eecb4930e3"
-      ],
-      "week": 99
-    },
-    {
-      "away_team": "Virginia Tech",
-      "book": "FanDuel",
-      "correlation_id": "theodds_20261206T194602Z",
-      "created_at": "2026-12-06T19:46:11.283436Z",
-      "cycle_id": "2026_WK99_PREP",
-      "detected_at": "2026-12-06T19:46:11.283436Z",
-      "display_priority": 92,
-      "entity_id": "bowl-2026-military-bowl|total|best",
-      "entity_type": "game_market",
-      "event_id": "wrp_73bb1433f13947d0d6aff06f",
-      "event_timestamp": "2026-12-06T19:46:11.283436Z",
-      "event_type": "BEST_TOTAL_CHANGED",
-      "event_version": 1,
-      "game_id": "bowl-2026-military-bowl",
-      "home_team": "Army",
-      "idempotency_key": "BEST_TOTAL_CHANGED|bowl-2026-military-bowl|total|best|65260479c13d9b3926726a4fdcc6897488adae039f6ab2885cae8c4b85a05547|309bd5bf2a0ae06ace33210759bde799a27fd6de98e63f579df64d75cfa40c91",
-      "market": "total",
-      "metadata": {
-        "move_classifications": [
-          "LINE_MOVE"
-        ],
-        "new_best": {
-          "best_edge": 4.5,
-          "best_side": "over",
-          "book": "FanDuel",
-          "line": 51.5,
-          "market": "total",
-          "price": -110,
-          "quote_timestamp": "2026-12-06T19:45:43Z",
-          "selection_source": "LATEST_FAST_PULL"
-        },
-        "new_book": "FanDuel",
-        "old_best": {
-          "best_edge": 3.5,
-          "best_side": "over",
-          "book": "FanDuel",
-          "line": 52.5,
-          "market": "total",
-          "price": -110,
-          "quote_timestamp": "2026-12-06T19:41:20Z",
-          "selection_source": "LATEST_FAST_PULL"
-        },
-        "old_book": "FanDuel",
-        "primary_classification": "LINE_MOVE"
-      },
-      "new_line": 51.5,
-      "new_price": -110,
-      "observed_at": "2026-12-06T19:46:11.283436Z",
-      "old_line": 52.5,
-      "old_price": -110,
-      "payload": {
-        "move_classifications": [
-          "LINE_MOVE"
-        ],
-        "new_best": {
-          "best_edge": 4.5,
-          "best_side": "over",
-          "book": "FanDuel",
-          "line": 51.5,
-          "market": "total",
-          "price": -110,
-          "quote_timestamp": "2026-12-06T19:45:43Z",
-          "selection_source": "LATEST_FAST_PULL"
-        },
-        "new_book": "FanDuel",
-        "old_best": {
-          "best_edge": 3.5,
-          "best_side": "over",
-          "book": "FanDuel",
-          "line": 52.5,
-          "market": "total",
-          "price": -110,
-          "quote_timestamp": "2026-12-06T19:41:20Z",
-          "selection_source": "LATEST_FAST_PULL"
-        },
-        "old_book": "FanDuel",
-        "primary_classification": "LINE_MOVE"
-      },
-      "refresh_id": "theodds_20261206T194602Z",
-      "season": 2026,
-      "side": "over",
-      "significance": "ACTIONABLE",
-      "source": null,
-      "source_system": "war_room_matrix_observer",
-      "underlying_event_ids": [
-        "wre_ee260838b7b4638a3e058f99"
-      ],
-      "week": 99
-    },
-    {
-      "away_team": "Virginia Tech",
-      "book": "FanDuel",
-      "correlation_id": "theodds_20261206T194602Z",
-      "created_at": "2026-12-06T19:46:11.283436Z",
-      "cycle_id": "2026_WK99_PREP",
-      "detected_at": "2026-12-06T19:46:11.283436Z",
-      "display_priority": 92,
-      "entity_id": "bowl-2026-military-bowl|spread|best",
-      "entity_type": "game_market",
-      "event_id": "wrp_249dbcb4ce41a7fc657b71b0",
-      "event_timestamp": "2026-12-06T19:46:11.283436Z",
-      "event_type": "BEST_SPREAD_CHANGED",
-      "event_version": 1,
-      "game_id": "bowl-2026-military-bowl",
-      "home_team": "Army",
-      "idempotency_key": "BEST_SPREAD_CHANGED|bowl-2026-military-bowl|spread|best|a0feecccd2fd05defe0ffad9b6ea825c255e1e4fbbf8fa9a89270da289532bdc|3913899731609e09a91539f43a80c953d86d4c23e95c88ab6c10e4728af1a228",
-      "market": "spread",
-      "metadata": {
-        "move_classifications": [
-          "SIDE_CHANGE",
-          "LINE_MOVE",
-          "PRICE_CHANGE"
-        ],
-        "new_best": {
-          "best_edge": 0.033,
-          "best_side": "away",
-          "book": "FanDuel",
-          "line": -3.5,
-          "market": "spread",
-          "price": 100,
-          "quote_timestamp": "2026-12-06T19:45:43Z",
-          "selection_source": "LATEST_FAST_PULL"
-        },
-        "new_book": "FanDuel",
-        "old_best": {
-          "best_edge": 2.967,
-          "best_side": "home",
-          "book": "FanDuel",
-          "line": 6.5,
-          "market": "spread",
-          "price": -115,
-          "quote_timestamp": "2026-12-06T19:41:20Z",
-          "selection_source": "LATEST_FAST_PULL"
-        },
-        "old_book": "FanDuel",
-        "primary_classification": "SIDE_CHANGE"
-      },
-      "new_line": -3.5,
-      "new_price": 100,
-      "observed_at": "2026-12-06T19:46:11.283436Z",
-      "old_line": 6.5,
-      "old_price": -115,
-      "payload": {
-        "move_classifications": [
-          "SIDE_CHANGE",
-          "LINE_MOVE",
-          "PRICE_CHANGE"
-        ],
-        "new_best": {
-          "best_edge": 0.033,
-          "best_side": "away",
-          "book": "FanDuel",
-          "line": -3.5,
-          "market": "spread",
-          "price": 100,
-          "quote_timestamp": "2026-12-06T19:45:43Z",
-          "selection_source": "LATEST_FAST_PULL"
-        },
-        "new_book": "FanDuel",
-        "old_best": {
-          "best_edge": 2.967,
-          "best_side": "home",
-          "book": "FanDuel",
-          "line": 6.5,
-          "market": "spread",
-          "price": -115,
-          "quote_timestamp": "2026-12-06T19:41:20Z",
-          "selection_source": "LATEST_FAST_PULL"
-        },
-        "old_book": "FanDuel",
-        "primary_classification": "SIDE_CHANGE"
-      },
-      "refresh_id": "theodds_20261206T194602Z",
-      "season": 2026,
-      "side": "away",
-      "significance": "ACTIONABLE",
-      "source": null,
-      "source_system": "war_room_matrix_observer",
-      "underlying_event_ids": [
-        "wre_c071735be3e5a7e2b5fd862a"
-      ],
-      "week": 99
-    },
-    {
-      "away_team": "Clemson",
-      "book": "FanDuel",
-      "correlation_id": "theodds_20261206T194602Z",
-      "created_at": "2026-12-06T19:46:11.283436Z",
-      "cycle_id": "2026_WK99_PREP",
-      "detected_at": "2026-12-06T19:46:11.283436Z",
-      "display_priority": 92,
-      "entity_id": "bowl-2026-pop-tarts-bowl|total|best",
-      "entity_type": "game_market",
-      "event_id": "wrp_1ec5009896f42358f9b1d0b9",
-      "event_timestamp": "2026-12-06T19:46:11.283436Z",
-      "event_type": "BEST_TOTAL_CHANGED",
-      "event_version": 1,
-      "game_id": "bowl-2026-pop-tarts-bowl",
-      "home_team": "Oklahoma State",
-      "idempotency_key": "BEST_TOTAL_CHANGED|bowl-2026-pop-tarts-bowl|total|best|689067507182bc51cb84c559c61f4bafe7ab5feb4313d62c651a76bbab2aa0fc|dedabbbe714d10ad4fc5ff2cbeed67d9b3b6719f6373d74baba215a29c359930",
-      "market": "total",
-      "metadata": {
-        "move_classifications": [
-          "LINE_MOVE"
-        ],
-        "new_best": {
-          "best_edge": 2.7,
-          "best_side": "over",
-          "book": "FanDuel",
-          "line": 49.5,
-          "market": "total",
-          "price": -110,
-          "quote_timestamp": "2026-12-06T19:45:43Z",
-          "selection_source": "LATEST_FAST_PULL"
-        },
-        "new_book": "FanDuel",
-        "old_best": {
-          "best_edge": 0.7,
-          "best_side": "over",
-          "book": "FanDuel",
-          "line": 51.5,
-          "market": "total",
-          "price": -110,
-          "quote_timestamp": "2026-12-06T19:41:20Z",
-          "selection_source": "LATEST_FAST_PULL"
-        },
-        "old_book": "FanDuel",
-        "primary_classification": "LINE_MOVE"
-      },
-      "new_line": 49.5,
-      "new_price": -110,
-      "observed_at": "2026-12-06T19:46:11.283436Z",
-      "old_line": 51.5,
-      "old_price": -110,
-      "payload": {
-        "move_classifications": [
-          "LINE_MOVE"
-        ],
-        "new_best": {
-          "best_edge": 2.7,
-          "best_side": "over",
-          "book": "FanDuel",
-          "line": 49.5,
-          "market": "total",
-          "price": -110,
-          "quote_timestamp": "2026-12-06T19:45:43Z",
-          "selection_source": "LATEST_FAST_PULL"
-        },
-        "new_book": "FanDuel",
-        "old_best": {
-          "best_edge": 0.7,
-          "best_side": "over",
-          "book": "FanDuel",
-          "line": 51.5,
-          "market": "total",
-          "price": -110,
-          "quote_timestamp": "2026-12-06T19:41:20Z",
-          "selection_source": "LATEST_FAST_PULL"
-        },
-        "old_book": "FanDuel",
-        "primary_classification": "LINE_MOVE"
-      },
-      "refresh_id": "theodds_20261206T194602Z",
-      "season": 2026,
-      "side": "over",
-      "significance": "ACTIONABLE",
-      "source": null,
-      "source_system": "war_room_matrix_observer",
-      "underlying_event_ids": [
-        "wre_5b1fd08c7064cb7268e5a2f2"
-      ],
-      "week": 99
     }
   ],
   "recent_change_window_minutes": 30,
   "schema_version": "war-room-activity-v1",
   "since_last_refresh": {
-    "best": 4,
+    "best": 1,
     "edge_changed": 1,
     "edge_lost": 0,
     "final": 0,
     "model": 0,
     "moves": 1,
     "new_edge": 0,
-    "open": 2,
+    "open": 0,
     "ratings": 0
   }
 }
