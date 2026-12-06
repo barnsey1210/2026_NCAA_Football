@@ -16,7 +16,7 @@ const GAME_DEFS=[
  {id:'championship',round:'championship',a:{winner:'sf_1'},b:{winner:'sf_2'},next:null,label:'National Championship'}
 ];
 const ROUND_LABELS={first:'First Round',quarterfinal:'Quarterfinals',semifinal:'Semifinals',championship:'Championship'};
-const CURRENT_CFP_FIELD={1:'Georgia',2:'Utah',3:'Wake Forest',4:'Notre Dame',5:'Texas',6:'Tennessee',7:'Miami-FL',8:'Indiana',9:'BYU',10:'Texas Tech',11:'Iowa',12:'Boise State'};
+const CURRENT_CFP_FIELD={1:'Georgia',2:'Utah',3:'Wake Forest',4:'Notre Dame',5:'Texas',6:'Tennessee',7:'Miami-FL',8:'BYU',9:'Indiana',10:'Texas Tech',11:'Iowa',12:'Boise State'};
 const CURRENT_CFP_NEXT_OUT=['USC','Alabama','UCLA','Oklahoma','Arizona','Oregon','Houston','Florida'];
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function modelSeeds(model){const out={};for(const row of model.projected_field||[])out[Number(row.seed)]=row.team||'';return out}
@@ -56,7 +56,7 @@ function init(){const modelLayout=document.querySelector('.layout');if(!modelLay
  function displayAmerican(price){const n=Number(price);return Number.isFinite(n)?`${n>0?'+':''}${n}`:'—'}
  function sourceTime(source){const meta=ratings?.source_meta?.[source]||{},raw=meta.latest_pull||meta.provider_updated_at||meta.latest_snapshot;if(!raw)return'UNAVAILABLE';const value=/^\d{4}-\d{2}-\d{2}$/.test(raw)?`${raw}T12:00:00Z`:raw;const date=new Date(value);if(Number.isNaN(date.valueOf()))return esc(raw);return date.toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZone:'America/New_York'})}
  function ratingsHealth(){const bar=document.createElement('section');bar.className='playoff-ratings-health';bar.setAttribute('aria-label','Playoff ratings and model health');bar.innerHTML=`<b>RATINGS / MODEL HEALTH</b><span class="health-model"><i></i>SPREAD <strong>3-SOURCE</strong></span><span><i></i>SP+ <small>${sourceTime('spplus')}</small></span><span><i></i>FPI <small>${sourceTime('fpi')}</small></span><span><i></i>TEAMRANKINGS <small>${sourceTime('teamrankings')}</small></span><span class="health-model"><i></i>TOTAL <strong>SP+ ONLY</strong></span><span class="health-note">Spread: SP+ / FPI / TeamRankings · Total: SP+ offense/defense</span>`;const anchor=document.querySelector('.war-room-global')||document.querySelector('.top');if(anchor)anchor.after(bar);else document.querySelector('.shell')?.prepend(bar)}
- function marketStamp(){const stamp=marketOdds?.captured_at?new Date(marketOdds.captured_at).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}):'Unavailable';return`${esc(marketOdds?.book||'Market')} · REACH CHAMPIONSHIP + TITLE · ${esc(stamp)}`}
+ function marketStamp(){const stamp=marketOdds?.captured_at?new Date(marketOdds.captured_at).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}):'Unavailable';return`${esc(marketOdds?.book||'Market')} · REACH SEMIFINAL + CHAMPIONSHIP + TITLE · ${esc(stamp)}`}
  function marketHeader(round){const market=marketOdds?.markets?.[round],available=market&&Object.keys(market.prices||{}).length;return`<a href="${esc(market?.source_url||'#')}" target="_blank" rel="noopener">${esc(market?.label||round)}</a>${available?'':'<small>NO CURRENT MARKET</small>'}`}
  function bestEdges(rows){return Object.fromEntries(['quarterfinal','semifinal','championship','title'].map(round=>{const market=marketOdds?.markets?.[round],fair=marketFairProbabilities(market),ranked=rows.map(row=>({team:row.team,edge:marketEdge(row[round],row.team,market),model:row[round],market:fair[row.team],price:market?.prices?.[row.team]})).filter(x=>Number.isFinite(x.edge)).sort((a,b)=>b.edge-a.edge);return[round,ranked[0]||null]}))}
  function edgeCell(value,team,round,best){const market=marketOdds?.markets?.[round],edge=marketEdge(value,team,market);if(!Number.isFinite(edge))return'<td class="edge-na">—</td>';const points=edge*100,top=best?.team===team,price=market?.prices?.[team],cls=`${points>=0?'edge-positive':'edge-negative'}${top?' top-round-edge':''}`;return`<td class="${cls}" title="${top?'Best simulation edge in this round. ':''}Simulation minus proportional de-vigged market probability · market ${displayAmerican(price)}"><b>${top?'★ ':''}${points>0?'+':''}${points.toFixed(1)}%</b><small>${displayAmerican(price)}</small></td>`}
@@ -95,7 +95,7 @@ if(typeof document!=='undefined')new MutationObserver(()=>document.querySelector
 
 if(typeof document!=='undefined')document.addEventListener('DOMContentLoaded',()=>{
  const customStylesheet=[...document.querySelectorAll('link[rel="stylesheet"]')].find(link=>/playoff_custom\.css/.test(link.href));
- if(customStylesheet)customStylesheet.href='playoff_custom.css?v=cfp-custom-v36';
+ if(customStylesheet)customStylesheet.href='playoff_custom.css?v=cfp-custom-v37';
  const hero=document.querySelector('.hero');
  const title=hero?.querySelector('h1');
  const intro=hero?.querySelector('p');

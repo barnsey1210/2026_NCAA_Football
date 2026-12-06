@@ -59,8 +59,8 @@ class PlayoffCustomModeTest(unittest.TestCase):
         page = (ROOT / "playoff_v2.html").read_text()
         self.assertIn("playoff_custom.css", page)
         self.assertIn("playoff_custom.js", page)
-        self.assertIn("playoff_custom.css?v=cfp-custom-v36", page)
-        self.assertIn("playoff_custom.js?v=cfp-custom-v36", page)
+        self.assertIn("playoff_custom.css?v=cfp-custom-v37", page)
+        self.assertIn("playoff_custom.js?v=cfp-custom-v37", page)
         self.assertIn("Projected CFP Field", page)
         self.assertIn("P.projected_field", page)
         self.assertIn("document.getElementById('rankings')", page)
@@ -106,12 +106,14 @@ class PlayoffCustomModeTest(unittest.TestCase):
         self.assertEqual(market["book"], "FanDuel")
         self.assertEqual(set(market["markets"]), {"quarterfinal", "semifinal", "championship", "title"})
         self.assertEqual([market["markets"][x]["slots"] for x in ("quarterfinal", "semifinal", "championship", "title")], [8, 4, 2, 1])
-        self.assertEqual(market["captured_at"][:10], "2026-12-03")
+        self.assertEqual(market["captured_at"][:10], "2026-12-06")
         self.assertEqual(market["capture_method"], "user_provided_visual_capture")
-        self.assertEqual(market["markets"]["title"]["prices"]["Georgia"], 125)
-        self.assertEqual(market["markets"]["championship"]["prices"]["Georgia"], -150)
-        self.assertEqual(len(market["markets"]["championship"]["prices"]), 12)
+        self.assertEqual(market["markets"]["title"]["prices"]["Georgia"], 115)
+        self.assertEqual(market["markets"]["championship"]["prices"]["Georgia"], -185)
+        self.assertEqual(market["markets"]["semifinal"]["prices"]["Georgia"], -550)
+        self.assertEqual(len(market["markets"]["championship"]["prices"]), 9)
         self.assertEqual(market["markets"]["quarterfinal"]["status"], "UNAVAILABLE_NOT_LISTED")
+        self.assertEqual(market["markets"]["semifinal"]["status"], "CURRENT_PARTIAL_VISUAL_CAPTURE")
         self.assertEqual(market["markets"]["quarterfinal"]["prices"], {})
         self.assertIn("NO CURRENT MARKET", self.js)
         for marker in ("edgeCell", "edge-positive", "edge-negative", "marketEdge"):
@@ -231,7 +233,7 @@ class PlayoffCustomModeTest(unittest.TestCase):
 
     def test_current_committee_field_is_the_custom_default(self):
         module = self.js
-        for seed, team in enumerate(("Georgia", "Utah", "Wake Forest", "Notre Dame", "Texas", "Tennessee", "Miami-FL", "Indiana", "BYU", "Texas Tech", "Iowa", "Boise State"), 1):
+        for seed, team in enumerate(("Georgia", "Utah", "Wake Forest", "Notre Dame", "Texas", "Tennessee", "Miami-FL", "BYU", "Indiana", "Texas Tech", "Iowa", "Boise State"), 1):
             self.assertIn(f"{seed}:'{team}'", module)
         for team in ("USC", "Alabama", "UCLA", "Oklahoma", "Arizona", "Oregon", "Houston", "Florida"):
             self.assertIn(f"'{team}'", module)
