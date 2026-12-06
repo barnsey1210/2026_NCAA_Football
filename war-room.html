@@ -2600,10 +2600,10 @@ td.model-fit-col,td.state-col{border-left:1px solid rgba(220,230,238,.42)}
 </div>
 
 <script>
-const MATRIX_URL = 'data/site/war_room_market_matrix.json?v=20261206T202816Z';
-const HEALTH_URL = 'data/site/war_room_health.json?v=20261206T202816Z';
-const ACTIVITY_URL = 'data/site/war_room_activity.json?v=20261206T202816Z';
-const MATCHUPS_CONTEXT_URL = 'data/site/matchups_public_view.json?v=20261206T202816Z';
+const MATRIX_URL = 'data/site/war_room_market_matrix.json';
+const HEALTH_URL = 'data/site/war_room_health.json';
+const ACTIVITY_URL = 'data/site/war_room_activity.json';
+const MATCHUPS_CONTEXT_URL = 'data/site/matchups_view.json';
 const LIVE_VERSION_URL = 'https://control.barnseywr.com/war-room/live/version';
 const LIVE_MATRIX_URL = 'https://control.barnseywr.com/war-room/live/market-matrix';
 const LIVE_HEALTH_URL = 'https://control.barnseywr.com/war-room/live/health';
@@ -2621,13 +2621,15 @@ let SELECTED_GAME_ACTIVITY = null;
 let ACTIVITY_VERSION = null;
 const GAME_ACTIVITY_CACHE = new Map();
 let ACTIVE_MARKET = 'spread';
-let ACTIVE_WEEK = 'AUTO';
+// Bowl season opens directly to the provisional/official postseason board.
+// A later user selection remains active for the life of the page session.
+let ACTIVE_WEEK = '99';
 let ACTIVE_SCOPE = 'FBS';
 const INITIAL_MOBILE_VIEW = window.matchMedia('(max-width:900px)').matches;
 let SORT_KEY = INITIAL_MOBILE_VIEW ? 'spread_edge' : 'best_edge';
 let SORT_DIR = 'desc';
 
-const TEAM_ABBREVIATIONS = {"Abilene Christian": "ACU", "Air Force": "AF", "Akron": "AKR", "Alabama": "ALA", "Alabama State": "ALST", "Alcorn State": "ALCN", "Arizona": "ARIZ", "Arizona State": "ASU", "Arkansas": "ARK", "Arkansas State": "ARST", "Army": "ARMY", "Auburn": "AUB", "Austin Peay": "APSU", "BYU": "BYU", "Ball State": "BALL", "Baylor": "BAY", "Bethune-Cookman": "BCU", "Boise State": "BOIS", "Boston College": "BC", "Bowling Green": "BGSU", "Bryant": "BRY", "Bucknell": "BUCK", "Buffalo": "BUF", "Cal Poly": "CP", "California": "CAL", "Campbell": "CAM", "Central Arkansas": "CARK", "Central Michigan": "CMU", "Charleston So.": "CHSO", "Charlotte": "CLT", "Chattanooga": "UTC", "Cincinnati": "CIN", "Clemson": "CLEM", "Coastal Carolina": "CCU", "Colgate": "COLG", "Colorado": "COLO", "Colorado State": "CSU", "Delaware": "DEL", "Delaware State": "DSU", "Duke": "DUKE", "Duquesne": "DUQ", "East Carolina": "ECU", "East Texas A&M": "ETAM", "Eastern Illinois": "EIU", "Eastern Kentucky": "EKU", "Eastern Michigan": "EMU", "Eastern Washington": "EWU", "Elon": "ELON", "Florida": "FLA", "Florida A&M": "FAMU", "Florida Atlantic": "FAU", "Florida International": "FIU", "Florida State": "FSU", "Fordham": "FOR", "Fresno State": "FRES", "Furman": "FUR", "Gardner-Webb": "GWEB", "Georgia": "UGA", "Georgia Southern": "GASO", "Georgia State": "GAST", "Georgia Tech": "GT", "Hampton": "HAMP", "Hawaii": "HAW", "Holy Cross": "HC", "Houston": "HOU", "Howard": "HOW", "Idaho": "IDHO", "Idaho State": "IDST", "Illinois": "ILL", "Illinois State": "ILST", "Indiana": "IU", "Indiana State": "INST", "Iowa": "IOWA", "Iowa State": "ISU", "Jacksonville State": "JXST", "James Madison": "JMU", "Kansas": "KU", "Kansas State": "KSU", "Kennesaw State": "KENN", "Kent State": "KENT", "Kentucky": "UK", "LSU": "LSU", "Lafayette": "LAF", "Lamar": "LAM", "Liberty": "LIB", "Lindenwood": "LIN", "Louisiana": "UL", "Louisiana Tech": "LT", "Louisville": "LOU", "Maine": "ME", "Marshall": "MRSH", "Maryland": "MD", "Massachusetts": "MASS", "McNeese": "MCN", "Memphis": "MEM", "Mercer": "MER", "Mercyhurst": "MERC", "Merrimack": "MRMK", "Miami-OH": "M-OH", "Michigan": "MICH", "Michigan State": "MSU", "Middle Tennessee": "MTSU", "Minnesota": "MINN", "Mississippi State": "MSST", "Missouri": "MIZ", "Missouri State": "MOST", "Monmouth": "MONM", "Montana": "MONT", "Montana State": "MTST", "Morgan State": "MORG", "Murray State": "MUR", "NC State": "NCSU", "Navy": "NAVY", "Nebraska": "NEB", "Nevada": "NEV", "New Hampshire": "UNH", "New Mexico": "UNM", "New Mexico State": "NMSU", "Nicholls": "NICH", "Norfolk State": "NORF", "North Alabama": "UNA", "North Carolina": "UNC", "North Carolina A&T": "NCAT", "North Dakota": "UND", "North Dakota State": "NDSU", "North Texas": "UNT", "Northern Arizona": "NAU", "Northern Colorado": "UNCO", "Northern Illinois": "NIU", "Northern Iowa": "UNI", "Northwestern": "NU", "Northwestern State": "NWST", "Notre Dame": "ND", "Ohio": "OHIO", "Ohio State": "OSU", "Oklahoma": "OU", "Oklahoma State": "OKST", "Old Dominion": "ODU", "Ole Miss": "MISS", "Oregon": "ORE", "Oregon State": "ORST", "Penn State": "PSU", "Pittsburgh": "PITT", "Portland State": "PRST", "Prairie View A&M": "PV", "Purdue": "PUR", "Rhode Island": "URI", "Rice": "RICE", "Richmond": "RICH", "Robert Morris": "RMU", "Rutgers": "RUTG", "SMU": "SMU", "Sacramento State": "SAC", "Sacred Heart": "SHU", "Sam Houston": "SHSU", "Samford": "SAM", "San Diego State": "SDSU", "San Jose State": "SJSU", "South Alabama": "USA", "South Carolina": "SC", "South Dakota": "SDAK", "South Dakota State": "SDST", "South Florida": "USF", "Southeast Missouri": "SEMO", "Southern": "SOU", "Southern Illinois": "SIU", "Southern Miss": "USM", "Southern Utah": "SUU", "Stanford": "STAN", "Stonehill": "STO", "Stony Brook": "STBK", "Syracuse": "SYR", "TCU": "TCU", "Tarleton State": "TAR", "Temple": "TEM", "Tennessee": "TENN", "Tennessee State": "TNST", "Tennessee Tech": "TNTC", "Texas": "TEX", "Texas A&M": "TA&M", "Texas Southern": "TXSO", "Texas State": "TXST", "Texas Tech": "TTU", "The Citadel": "CIT", "Toledo": "TOL", "Towson": "TOW", "Troy": "TROY", "Tulane": "TULN", "Tulsa": "TLSA", "UAB": "UAB", "UAlbany": "UALB", "UC Davis": "UCD", "UCF": "UCF", "UCLA": "UCLA", "UL-Monroe": "ULM", "UNLV": "UNLV", "USC": "USC", "UT Martin": "UTM", "UTEP": "UTEP", "UTSA": "UTSA", "Utah": "UTAH", "Utah State": "USU", "Utah Tech": "UTU", "VMI": "VMI", "Vanderbilt": "VAN", "Villanova": "VILL", "Virginia": "UVA", "Virginia Tech": "VT", "Wagner": "WAG", "Wake Forest": "WAKE", "Washington": "WASH", "Washington State": "WSU", "Weber State": "WEB", "West Georgia": "WGA", "West Virginia": "WVU", "Western Carolina": "WCU", "Western Illinois": "WIU", "Western Kentucky": "WKU", "Western Michigan": "WMU", "William & Mary": "W&M", "Wisconsin": "WIS", "Wofford": "WOF", "Wyoming": "WYO", "Youngstown State": "YSU"};
+const TEAM_ABBREVIATIONS = {"Abilene Christian": "ACU", "Air Force": "AF", "Akron": "AKR", "Alabama": "ALA", "Alabama State": "ALST", "Alcorn State": "ALCN", "Arizona": "ARIZ", "Arizona State": "ASU", "Arkansas": "ARK", "Arkansas State": "ARST", "Army": "ARMY", "Auburn": "AUB", "Austin Peay": "APSU", "BYU": "BYU", "Ball State": "BALL", "Baylor": "BAY", "Bethune-Cookman": "BCU", "Boise State": "BOIS", "Boston College": "BC", "Bowling Green": "BGSU", "Bryant": "BRY", "Bucknell": "BUCK", "Buffalo": "BUF", "Cal Poly": "CP", "California": "CAL", "Campbell": "CAM", "Central Arkansas": "CARK", "Central Michigan": "CMU", "Charleston So.": "CHSO", "Charlotte": "CLT", "Chattanooga": "UTC", "Cincinnati": "CIN", "Clemson": "CLEM", "Coastal Carolina": "CCU", "Colgate": "COLG", "Colorado": "COLO", "Colorado State": "CSU", "Delaware": "DEL", "Delaware State": "DSU", "Duke": "DUKE", "Duquesne": "DUQ", "East Carolina": "ECU", "East Texas A&M": "ETAM", "Eastern Illinois": "EIU", "Eastern Kentucky": "EKU", "Eastern Michigan": "EMU", "Eastern Washington": "EWU", "Elon": "ELON", "Florida": "FLA", "Florida A&M": "FAMU", "Florida Atlantic": "FAU", "Florida International": "FIU", "Florida State": "FSU", "Fordham": "FOR", "Fresno State": "FRES", "Furman": "FUR", "Gardner-Webb": "GWEB", "Georgia": "UGA", "Georgia Southern": "GASO", "Georgia State": "GAST", "Georgia Tech": "GT", "Hampton": "HAMP", "Hawaii": "HAW", "Holy Cross": "HC", "Houston": "HOU", "Howard": "HOW", "Idaho": "IDHO", "Idaho State": "IDST", "Illinois": "ILL", "Illinois State": "ILST", "Indiana": "IU", "Indiana State": "INST", "Iowa": "IOWA", "Iowa State": "ISU", "Jacksonville State": "JXST", "James Madison": "JMU", "Kansas": "KU", "Kansas State": "KSU", "Kennesaw State": "KENN", "Kent State": "KENT", "Kentucky": "UK", "LSU": "LSU", "Lafayette": "LAF", "Lamar": "LAM", "Liberty": "LIB", "Lindenwood": "LIN", "Louisiana": "UL", "Louisiana Tech": "LT", "Louisville": "LOU", "Maine": "ME", "Marshall": "MRSH", "Maryland": "MD", "Massachusetts": "MASS", "McNeese": "MCN", "Memphis": "MEM", "Mercer": "MER", "Mercyhurst": "MERC", "Merrimack": "MRMK", "Miami-OH": "M-OH", "Michigan": "MICH", "Michigan State": "MSU", "Middle Tennessee": "MTSU", "Minnesota": "MINN", "Mississippi State": "MSST", "Missouri": "MIZ", "Missouri State": "MOST", "Monmouth": "MONM", "Montana": "MONT", "Montana State": "MTST", "Morgan State": "MORG", "Murray State": "MUR", "NC State": "NCSU", "Navy": "NAVY", "Nebraska": "NEB", "Nevada": "NEV", "New Hampshire": "UNH", "New Mexico": "UNM", "New Mexico State": "NMSU", "Nicholls": "NICH", "Norfolk State": "NORF", "North Alabama": "UNA", "North Carolina": "UNC", "North Carolina A&T": "NCAT", "North Dakota": "UND", "North Dakota State": "NDSU", "North Texas": "UNT", "Northern Arizona": "NAU", "Northern Colorado": "UNCO", "Northern Illinois": "NIU", "Northern Iowa": "UNI", "Northwestern": "NU", "Northwestern State": "NWST", "Notre Dame": "ND", "Ohio": "OHIO", "Ohio State": "OSU", "Oklahoma": "OU", "Oklahoma State": "OKST", "Old Dominion": "ODU", "Ole Miss": "MISS", "Oregon": "ORE", "Oregon State": "ORST", "Penn State": "PSU", "Pittsburgh": "PITT", "Portland State": "PRST", "Prairie View A&M": "PV", "Purdue": "PUR", "Rhode Island": "URI", "Rice": "RICE", "Richmond": "RICH", "Robert Morris": "RMU", "Rutgers": "RUTG", "SMU": "SMU", "Sacramento State": "SAC", "Sacred Heart": "SHU", "Sam Houston": "SHSU", "Samford": "SAM", "San Diego State": "SDSU", "San Jose State": "SJSU", "South Alabama": "USA", "South Carolina": "SC", "South Dakota": "SDAK", "South Dakota State": "SDST", "South Florida": "USF", "Southeast Missouri": "SEMO", "Southern": "SOU", "Southern Illinois": "SIU", "Southern Miss": "USM", "Southern Utah": "SUU", "Stanford": "STAN", "Stonehill": "STO", "Stony Brook": "STBK", "Syracuse": "SYR", "TCU": "TCU", "Tarleton State": "TAR", "Temple": "TEM", "Tennessee": "TENN", "Tennessee State": "TNST", "Tennessee Tech": "TNTC", "Texas": "TEX", "Texas A&M": "TA&M", "Texas Southern": "TXSO", "Texas State": "TXST", "Texas Tech": "TTU", "The Citadel": "CIT", "Toledo": "TOL", "Towson": "TOW", "Troy": "TROY", "Tulane": "TULN", "Tulsa": "TLSA", "UAB": "UAB", "UAlbany": "UALB", "UC Davis": "UCD", "UCLA": "UCLA", "UL-Monroe": "ULM", "UNLV": "UNLV", "USC": "USC", "UT Martin": "UTM", "UTEP": "UTEP", "UTSA": "UTSA", "Utah": "UTAH", "Utah State": "USU", "Utah Tech": "UTU", "VMI": "VMI", "Vanderbilt": "VAN", "Villanova": "VILL", "Virginia": "UVA", "Virginia Tech": "VT", "Wagner": "WAG", "Wake Forest": "WAKE", "Washington": "WASH", "Washington State": "WSU", "Weber State": "WEB", "West Georgia": "WGA", "West Virginia": "WVU", "Western Carolina": "WCU", "Western Illinois": "WIU", "Western Kentucky": "WKU", "Western Michigan": "WMU", "William & Mary": "W&M", "Wisconsin": "WIS", "Wofford": "WOF", "Wyoming": "WYO", "Youngstown State": "YSU"};
 
 const BOOK_ABBR = {
   DraftKings:'DK',
@@ -2686,6 +2688,11 @@ function totalQuoteText(q){
 
 function fmtKickoffDateET(value){
   if(!value) return '—';
+
+  // A canonical date without a time is a calendar date, not midnight UTC.
+  // Parsing YYYY-MM-DD with Date() shifts it to the prior day in US time zones.
+  const dateOnly=String(value).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if(dateOnly) return `${Number(dateOnly[2])}/${Number(dateOnly[3])}`;
 
   const d = new Date(value);
   if(Number.isNaN(d.getTime())) return '—';
@@ -5489,7 +5496,9 @@ function renderSignalsPanel(game){
 function renderAvailabilityPanel(game){
   if(!game) return '<div class="context-empty">Select a bowl game to view player availability.</div>';
   const renderTeam=(team,data)=>{
-    const rows=Array.isArray(data?.players)?data.players:[];
+    const rows=Array.isArray(data?.players)
+      ? data.players.slice().sort((a,b)=>Number(b.rating||0)-Number(a.rating||0))
+      : [];
     const impact=[
       Number(data?.spread_impact||0)?`Spread ${Number(data.spread_impact)>0?'+':''}${Number(data.spread_impact).toFixed(1)}`:'',
       Number(data?.total_impact||0)?`Total ${Number(data.total_impact)>0?'+':''}${Number(data.total_impact).toFixed(1)}`:''
@@ -5497,7 +5506,7 @@ function renderAvailabilityPanel(game){
     return `<div class="availability-team-card">
       <div class="availability-team-head"><span>${esc(team)}</span><span class="availability-impact">${esc(impact)}</span></div>
       ${rows.length?rows.map(row=>`<div class="availability-player">
-        <strong>${esc(row.player)} · ${esc(row.position||'—')}</strong><span>${esc(String(row.status||'').replaceAll('_',' '))}</span>
+        <strong>${esc(row.player)} · ${esc(row.position||'—')}</strong><span>${row.rating!=null?`${esc(row.rating)} · `:''}${esc(String(row.status||'').replaceAll('_',' '))}</span>
         <small>${esc(row.reason||'')} ${row.reported_at?`· ${esc(fmtDateTimeET(row.reported_at))}`:''}</small>
       </div>`).join(''):'<div class="context-empty">No verified opt-outs reported.</div>'}
     </div>`;
@@ -5506,7 +5515,7 @@ function renderAvailabilityPanel(game){
     <div class="context-title">BOWL PLAYER AVAILABILITY</div>
     ${renderTeam(game.away_team,game.bowl_availability?.away)}
     ${renderTeam(game.home_team,game.bowl_availability?.home)}
-    <div class="context-empty">Only sourced reports are shown. Unverified rumors do not change projections.</div>
+    <div class="context-empty">Source checked ${esc(fmtDateTimeET(game.bowl_availability?.checked_at || game.bowl_availability?.source_updated_at || game.bowl_availability?.built_at))}. Only sourced reports are shown. Unverified rumors do not change projections.</div>
   </div></div>`;
 }
 
