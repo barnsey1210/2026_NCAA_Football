@@ -64,8 +64,9 @@ class BowlCommandCenterTest(unittest.TestCase):
         self.assertIn("new Date(gameCalendarDate(a) || 0).getTime()", self.page)
 
     def test_bowls_are_default_and_date_only_values_do_not_shift_timezone(self):
-        self.assertIn("let ACTIVE_WEEK = '99';", self.page)
-        self.assertIn("const dateOnly=String(value).match", self.page)
+        self.assertEqual(str(self.matrix.get("selected_week")), "99")
+        self.assertIn("if(MATRIX?.selected_week && ACTIVE_WEEK === 'AUTO')", self.page)
+        self.assertIn("const dateOnly=raw.match", self.page)
 
     def test_availability_is_freshness_labeled_and_rating_sorted(self):
         availability = json.loads((ROOT / "data/site/bowl_player_availability_2026.json").read_text())
