@@ -59,8 +59,8 @@ class PlayoffCustomModeTest(unittest.TestCase):
         page = (ROOT / "playoff_v2.html").read_text()
         self.assertIn("playoff_custom.css", page)
         self.assertIn("playoff_custom.js", page)
-        self.assertIn("playoff_custom.css?v=cfp-custom-v38", page)
-        self.assertIn("playoff_custom.js?v=cfp-custom-v38", page)
+        self.assertIn("playoff_custom.css?v=cfp-custom-v39", page)
+        self.assertIn("playoff_custom.js?v=cfp-custom-v39", page)
         self.assertIn("Projected CFP Field", page)
         self.assertIn("P.projected_field", page)
         self.assertIn("document.getElementById('rankings')", page)
@@ -234,7 +234,7 @@ class PlayoffCustomModeTest(unittest.TestCase):
 
     def test_current_committee_field_is_the_custom_default(self):
         module = self.js
-        for seed, team in enumerate(("Georgia", "Utah", "Wake Forest", "Notre Dame", "Texas", "Tennessee", "Miami-FL", "BYU", "Indiana", "Texas Tech", "Iowa", "Boise State"), 1):
+        for seed, team in enumerate(("Georgia", "Utah", "Notre Dame", "Wake Forest", "Texas", "Tennessee", "Miami-FL", "BYU", "Indiana", "Texas Tech", "Iowa", "Boise State"), 1):
             self.assertIn(f"{seed}:'{team}'", module)
         for team in ("USC", "Alabama", "UCLA", "Oklahoma", "Arizona", "Oregon", "Houston", "Florida"):
             self.assertIn(f"'{team}'", module)

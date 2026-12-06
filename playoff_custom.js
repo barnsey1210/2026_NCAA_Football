@@ -16,7 +16,7 @@ const GAME_DEFS=[
  {id:'championship',round:'championship',a:{winner:'sf_1'},b:{winner:'sf_2'},next:null,label:'National Championship'}
 ];
 const ROUND_LABELS={first:'First Round',quarterfinal:'Quarterfinals',semifinal:'Semifinals',championship:'Championship'};
-const CURRENT_CFP_FIELD={1:'Georgia',2:'Utah',3:'Wake Forest',4:'Notre Dame',5:'Texas',6:'Tennessee',7:'Miami-FL',8:'BYU',9:'Indiana',10:'Texas Tech',11:'Iowa',12:'Boise State'};
+const CURRENT_CFP_FIELD={1:'Georgia',2:'Utah',3:'Notre Dame',4:'Wake Forest',5:'Texas',6:'Tennessee',7:'Miami-FL',8:'BYU',9:'Indiana',10:'Texas Tech',11:'Iowa',12:'Boise State'};
 const CURRENT_CFP_NEXT_OUT=['USC','Alabama','UCLA','Oklahoma','Arizona','Oregon','Houston','Florida'];
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function modelSeeds(model){const out={};for(const row of model.projected_field||[])out[Number(row.seed)]=row.team||'';return out}
@@ -96,7 +96,7 @@ if(typeof document!=='undefined')new MutationObserver(()=>document.querySelector
 
 if(typeof document!=='undefined')document.addEventListener('DOMContentLoaded',()=>{
  const customStylesheet=[...document.querySelectorAll('link[rel="stylesheet"]')].find(link=>/playoff_custom\.css/.test(link.href));
- if(customStylesheet)customStylesheet.href='playoff_custom.css?v=cfp-custom-v38';
+ if(customStylesheet)customStylesheet.href='playoff_custom.css?v=cfp-custom-v39';
  const hero=document.querySelector('.hero');
  const title=hero?.querySelector('h1');
  const intro=hero?.querySelector('p');
