@@ -3405,6 +3405,7 @@ def main():
             "neutral_site": game.get("neutral_site"),
             "bowl_name": game.get("bowl_name"),
             "assignment_status": game.get("assignment_status"),
+            **{field: game[field] for field in ("live_status", "live_away_score", "live_home_score") if field in game},
             "provider_game_ids": sorted(
                 x
                 for x in provider_ids.get(gid, set())

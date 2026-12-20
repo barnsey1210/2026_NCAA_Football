@@ -16,10 +16,23 @@ class BowlCommandCenterTest(unittest.TestCase):
 
     def test_bowl_board_is_loaded_as_one_scope(self):
         self.assertEqual(self.board["week_label"], "Bowls")
-        self.assertEqual(len(self.board["games"]), 40)
+        self.assertEqual(len(self.board["games"]), 44)
         rows = [row for row in self.matrix["games"] if str(row.get("week")) == "99"]
         self.assertEqual(len(rows), len(self.board["games"]))
         self.assertTrue(all(row.get("bowl_name") for row in rows))
+
+    def test_completed_cfp_scores_and_quarterfinals_reach_matrix(self):
+        cfp = {row["game_id"]: row for row in self.matrix["games"] if row["game_id"].startswith("cfp-2026-")}
+        finals = {"indiana-byu": (21, 31), "iowa-tennessee": (25, 24),
+                  "boise-state-texas": (18, 44), "texas-tech-miami": (33, 35)}
+        for matchup, score in finals.items():
+            row = cfp[f"cfp-2026-first-round-{matchup}"]
+            self.assertEqual(row["live_status"], "final")
+            self.assertEqual((row["live_away_score"], row["live_home_score"]), score)
+        for bowl in ("fiesta", "cotton", "peach", "rose"):
+            row = cfp[f"cfp-2026-quarterfinal-{bowl}"]
+            self.assertTrue(row["neutral_site"])
+            self.assertEqual(row["assignment_status"], "OFFICIAL")
 
     def test_only_fully_confirmed_assignments_are_published(self):
         self.assertEqual(self.board["board_status"], "OFFICIAL")
